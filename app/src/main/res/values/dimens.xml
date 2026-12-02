@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <dimen name="keyboard_padding">8dp</dimen>
+    <dimen name="keyboard_touch_target">48dp</dimen>
+    <dimen name="keyboard_listen_size">64dp</dimen>
+    <dimen name="keyboard_max_height">400dp</dimen>
+    <fraction name="keyboard_max_screen_height">80%</fraction>
+    <integer name="backspace_repeat_interval_ms">70</integer>
+    <dimen name="setup_inset">16dp</dimen>
+</resources>

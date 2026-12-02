@@ -1,0 +1,15 @@
+<resources>
+    <string name="workspace_qr_aim">Scan the invitation QR shown on your desktop for the pairing option you selected.</string>
+    <string name="workspace_qr_wrong">This QR is for a different pairing option. Use the invitation shown for the option you selected.</string>
+    <string name="workspace_qr_denied">Allow camera access to scan the invitation.</string>
+    <string name="workspace_qr_camera_failed">Camera unavailable. Retry, or cancel and return to workspace settings.</string>
+    <string name="workspace_qr_retry">Retry camera</string>
+    <string name="workspace_qr_permissions">Camera permission</string>
+    <string name="workspace_qr_scanning">Camera is scanning. Center the whole QR code and its white border.</string>
+    <string name="workspace_qr_closer">Move closer until the whole QR and its border nearly fill the preview. Hold still and tap Focus on code.</string>
+    <string name="workspace_qr_focus">Focus on code</string>
+    <string name="workspace_qr_no_frames">The camera preview is open, but the scanner has received no frames. Tap Retry camera.</string>
+    <string name="workspace_qr_decode_failed">The scanner could not process the camera image. Tap Retry camera.</string>
+    <string name="workspace_qr_zoom_in">Zoom in</string>
+    <string name="workspace_qr_zoom_out">Zoom out</string>
+</resources>

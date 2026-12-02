@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "id": "translatepsy-euronano-base-memory",
+  "name": "TranslatePsy EuroNano Base-Memory \u2014 QVAC",
+  "license": "Apache-2.0",
+  "licenseSource": "https://huggingface.co/qvac/TranslatePsy-EuroNano/blob/3a5e1e4e2f7001ff5cfd79785bef03cf19281b73/README.md",
+  "languages": [
+    "en",
+    "de",
+    "es",
+    "fr",
+    "it",
+    "pt",
+    "fi",
+    "cs",
+    "nl",
+    "sv"
+  ],
+  "description": "Dedicated INT8 translator. About 65 MB including both directions and vocabularies; non-English pairs use English as pivot. Pixel quality not yet verified.",
+  "files": [
+    {
+      "id": "en-model",
+      "source": "https://huggingface.co/qvac/TranslatePsy-EuroNano/resolve/3a5e1e4e2f7001ff5cfd79785bef03cf19281b73/en-xx/BaseMemory/intgemm/model.intgemm.alphas.bin",
+      "size": 31561963,
+      "sha256": "6532976b0900332294e3e8e9c16ccd19282aeedac23fcbfce73437e64702b2c3",
+      "fileSuffix": ".intgemm.alphas.bin"
+    },
+    {
+      "id": "en-vocab",
+      "source": "https://huggingface.co/qvac/TranslatePsy-EuroNano/resolve/3a5e1e4e2f7001ff5cfd79785bef03cf19281b73/en-xx/BaseMemory/intgemm/vocab.spm",
+      "size": 805243,
+      "sha256": "44d03c7e8fbd64771e7ab88c47199b95634555350e859ac7fdcd9de1390a578a",
+      "fileSuffix": ".spm"
+    },
+    {
+      "id": "xx-model",
+      "source": "https://huggingface.co/qvac/TranslatePsy-EuroNano/resolve/3a5e1e4e2f7001ff5cfd79785bef03cf19281b73/xx-en/BaseMemory/intgemm/model.intgemm.alphas.bin",
+      "size": 31561963,
+      "sha256": "d47039eec08617973972416ca82f46d6d53bb487a961475d6baf9a80e67fbe35",
+      "fileSuffix": ".intgemm.alphas.bin"
+    },
+    {
+      "id": "xx-vocab",
+      "source": "https://huggingface.co/qvac/TranslatePsy-EuroNano/resolve/3a5e1e4e2f7001ff5cfd79785bef03cf19281b73/xx-en/BaseMemory/intgemm/vocab.spm",
+      "size": 797567,
+      "sha256": "3b776103596574e80910de6cb0f4126f08d00549c7e92dd2eba043909c297932",
+      "fileSuffix": ".spm"
+    }
+  ]
+}

@@ -1,0 +1,468 @@
+{
+  "schemaVersion": 2,
+  "scope": "Independent source, declaration and attribution evidence. This is not legal approval or a clean native build qualification.",
+  "packages": [
+    {
+      "package": "autobee",
+      "version": "2.13.3",
+      "sourceVerified": true,
+      "sourceEvidence": {
+        "reviewedOn": "2026-11-19",
+        "repository": "https://github.com/holepunchto/autobee",
+        "npmIntegrity": "sha512-SqQ0RQAUzNUyhRJJTpWRoF93dGFkk7QZ4NXj4Ip7iyDPRknr1uMviefd6rDO9o5LGQs0IL+N/0U/NqUtyxqDyg==",
+        "npmIntegrityVerified": true,
+        "npmTarSha256": "196ff5d0feee73fd906783a21b3bf00d5a6e588c8965187ec0f4f672bd580373",
+        "sourceArchiveSha256": "fc379ad1a8cd55806277564deaac9ad7fb3c2e1f830c52c65f1d8440ba6e68c7",
+        "npmGitHead": "c95966618a4589974e3a2a14cbdbe73dc93c7407",
+        "verifiedSourceCommit": "c95966618a4589974e3a2a14cbdbe73dc93c7407",
+        "allPublishedFilesMatch": true,
+        "publishedFiles": [
+          "lib/apply-calls.js",
+          "lib/apply-view.js",
+          "lib/asserts.js",
+          "lib/boot.js",
+          "encoding/compat.js",
+          "lib/constants.js",
+          "lib/encoding.js",
+          "lib/encryption.js",
+          "lib/fast-forward.js",
+          "encoding/spec/autobee/index.js",
+          "index.js",
+          "encoding/legacy.js",
+          "lib/migrations.js",
+          "lib/promotions.js",
+          "lib/remap.js",
+          "lib/system.js",
+          "lib/topo.js",
+          "lib/triggers.js",
+          "lib/trusted.js",
+          "lib/updates.js",
+          "lib/witness.js",
+          "lib/writers.js",
+          "package.json",
+          "encoding/spec/autobee/schema.json",
+          "README.md"
+        ]
+      },
+      "licenseDeclared": "Apache-2.0",
+      "upstreamNotices": [],
+      "upstreamNoticeSearch": "No standalone LICENSE, COPYING or NOTICE, or copyright lines found in the exact published files and verified public source tree.",
+      "derivedAttributions": [],
+      "canonicalLicense": "Apache-2.0",
+      "reviewDisposition": {
+        "status": "attribution-evidence-recorded",
+        "reason": "Canonical Apache-2.0 terms are included. No upstream NOTICE was found to preserve; absent NOTICE alone does not make source unverified or establish a violation.",
+        "legalApproval": false
+      }
+    },
+    {
+      "package": "corestore",
+      "version": "7.16.1",
+      "sourceVerified": true,
+      "sourceEvidence": {
+        "reviewedOn": "2026-11-19",
+        "repository": "https://github.com/holepunchto/corestore",
+        "npmIntegrity": "sha512-Zk2lirmXxNKxdKp7aqObnPxQKUzc+DmAfzff45EZDxSeW2k8UbXlEEPrg35Xme5OC6E/ZkZgSZaAe3Ki9NI44w==",
+        "npmIntegrityVerified": true,
+        "npmTarSha256": "1d339526146c3f0f00b050466760a70151f52cf43683bd4ff04d03d08042913f",
+        "sourceArchiveSha256": "444da037621403e3305ee1f3a9419fb856049ee90e067563e759e770c4c167f0",
+        "npmGitHead": "95598ed10ac21d2cda6faa5c0c508d2996426e20",
+        "verifiedSourceCommit": "95598ed10ac21d2cda6faa5c0c508d2996426e20",
+        "allPublishedFilesMatch": true,
+        "publishedFiles": [
+          "lib/audit.js",
+          "index.js",
+          "lib/notify.js",
+          "package.json",
+          "README.md"
+        ]
+      },
+      "licenseDeclared": "MIT",
+      "upstreamNotices": [],
+      "upstreamNoticeSearch": "No standalone LICENSE, COPYING or NOTICE, or copyright lines found in the exact published files and verified public source tree.",
+      "derivedAttributions": [],
+      "canonicalLicense": null,
+      "reviewDisposition": {
+        "status": "awaiting-copyright-review",
+        "reason": "Upstream declares MIT but usable upstream copyright text is absent; preserve this unresolved review without inventing a holder or year.",
+        "legalApproval": false
+      }
+    },
+    {
+      "package": "get-mime-type",
+      "version": "2.0.2",
+      "sourceVerified": true,
+      "sourceEvidence": {
+        "reviewedOn": "2026-11-19",
+        "repository": "https://github.com/holepunchto/get-mime-type",
+        "npmIntegrity": "sha512-pTrc0SYvnFGSri+yjvEIq/m/cg2Ti7Vlrlki13RDicWJzLQgKTCDt8Rhdo80vhEzanOGjbpa+KLYjOiJcA26tQ==",
+        "npmIntegrityVerified": true,
+        "npmTarSha256": "7eade30486e7f03379214e2badfbbc17f82ee0ea48133903dbf2ed0baff5f133",
+        "sourceArchiveSha256": "345227506d715cde7bdd02b3749a634739041b2c53d70b566075827f9eaaa60a",
+        "npmGitHead": "a5b2229cb0e2175d3fde3aa41106975dc70b4335",
+        "verifiedSourceCommit": "a5b2229cb0e2175d3fde3aa41106975dc70b4335",
+        "allPublishedFilesMatch": true,
+        "publishedFiles": [
+          "index.js",
+          "package.json",
+          "README.md"
+        ]
+      },
+      "licenseDeclared": "Apache-2.0",
+      "upstreamNotices": [],
+      "upstreamNoticeSearch": "No standalone LICENSE, COPYING or NOTICE, or copyright lines found in the exact published files and verified public source tree.",
+      "derivedAttributions": [
+        "mime-db@1.54.0"
+      ],
+      "canonicalLicense": "Apache-2.0",
+      "reviewDisposition": {
+        "status": "attribution-evidence-recorded",
+        "reason": "Canonical Apache-2.0 terms are included. No upstream NOTICE was found to preserve; absent NOTICE alone does not make source unverified or establish a violation.",
+        "legalApproval": false
+      }
+    },
+    {
+      "package": "hyperbee2",
+      "version": "2.21.4",
+      "sourceVerified": true,
+      "sourceEvidence": {
+        "reviewedOn": "2026-11-19",
+        "repository": "https://github.com/holepunchto/hyperbee2",
+        "npmIntegrity": "sha512-oS0KDdh0BZVose/EsgJ9RFW/yj3pEva8p7kluRi4YKXOAdDz/La9dstEo/ULklyjbkljaV7XMqwj8T6qUk9OYQ==",
+        "npmIntegrityVerified": true,
+        "npmTarSha256": "6df864ac96e794033b53976f0924260e0df6a28465348e63d7bc46d705de47ce",
+        "sourceArchiveSha256": "b7e8d795a76cb8734901b851376fc1aea26f68ee133be871b1d440cef25de8b8",
+        "npmGitHead": "db1159cba16cd73bfa97ec17e00adb9b694f7bb0",
+        "verifiedSourceCommit": "db1159cba16cd73bfa97ec17e00adb9b694f7bb0",
+        "allPublishedFilesMatch": true,
+        "publishedFiles": [
+          "lib/cache.js",
+          "lib/changes.js",
+          "lib/compat.js",
+          "lib/compression.js",
+          "lib/context.js",
+          "lib/copy.js",
+          "lib/diff.js",
+          "lib/download.js",
+          "lib/encoding.js",
+          "index.js",
+          "spec/hyperschema/index.js",
+          "lib/inflate.js",
+          "lib/mappings.js",
+          "lib/ranges.js",
+          "lib/session-config.js",
+          "lib/stream.js",
+          "lib/tree.js",
+          "lib/write.js",
+          "package.json",
+          "spec/hyperschema/schema.json",
+          "README.md"
+        ]
+      },
+      "licenseDeclared": "Apache-2.0",
+      "upstreamNotices": [],
+      "upstreamNoticeSearch": "No standalone LICENSE, COPYING or NOTICE, or copyright lines found in the exact published files and verified public source tree.",
+      "derivedAttributions": [],
+      "canonicalLicense": "Apache-2.0",
+      "reviewDisposition": {
+        "status": "attribution-evidence-recorded",
+        "reason": "Canonical Apache-2.0 terms are included. No upstream NOTICE was found to preserve; absent NOTICE alone does not make source unverified or establish a violation.",
+        "legalApproval": false
+      }
+    },
+    {
+      "package": "noise-curve-ed",
+      "version": "2.1.0",
+      "sourceVerified": true,
+      "sourceEvidence": {
+        "reviewedOn": "2026-11-19",
+        "repository": "https://github.com/holepunchto/noise-curve-ed",
+        "npmIntegrity": "sha512-zAzJx+VwZM3w6EA1hTmDhJfvAnCeBQn/1FAeZ0LtGxCcCtlAK/uJXQVF/eDVUOaAZ286lHlx77WJ+qj9SmsRRg==",
+        "npmIntegrityVerified": true,
+        "npmTarSha256": "63aa1eea385c552ab6d46388b7e5b36a9d563e96c173f76b071e395b57c8b1a4",
+        "sourceArchiveSha256": "dfdb971e1ff2481a2b5adeeacf83e83550954c214ff0573952c1186ef6bc709f",
+        "npmGitHead": "759e631531bb64e32428b5684fc615758ae806f5",
+        "verifiedSourceCommit": "c58b822af403fd1966d46c6f5e116932cba3c1eb",
+        "allPublishedFilesMatch": true,
+        "publishedFiles": [
+          "index.js",
+          "test.js",
+          "package.json",
+          "README.md"
+        ],
+        "sourceMappingReason": "Published gitHead unavailable; exact public v2.1.0 tag matches every published file.",
+        "sourceTag": "v2.1.0"
+      },
+      "licenseDeclared": "ISC",
+      "upstreamNotices": [],
+      "upstreamNoticeSearch": "No standalone LICENSE, COPYING or NOTICE, or copyright lines found in the exact published files and verified public source tree.",
+      "derivedAttributions": [],
+      "canonicalLicense": null,
+      "reviewDisposition": {
+        "status": "awaiting-copyright-review",
+        "reason": "Upstream declares ISC but usable upstream copyright text is absent; preserve this unresolved review without inventing a holder or year.",
+        "legalApproval": false
+      }
+    },
+    {
+      "package": "varint",
+      "version": "5.0.0",
+      "sourceVerified": true,
+      "sourceEvidence": {
+        "reviewedOn": "2026-11-19",
+        "repository": "git://github.com/chrisdickinson/varint",
+        "npmIntegrity": "sha512-gC13b/bWrqQoKY2EmROCZ+AR0jitc6DnDGaQ6Ls9QpKmuSgJB1eQ7H3KETtQm7qSdMWMKCmsshyCmUwMLh3OAA==",
+        "npmIntegrityVerified": true,
+        "npmTarSha256": "2f5ad77956c234f61b7438342a4018d9c51cfa037a3a458c7a0536d6b42613ea",
+        "sourceArchiveSha256": "e44d50e499149f046b594041fd437ab4a5caa9703689ca88ee2d1a41764861eb",
+        "npmGitHead": "30e24d424c278a4d4ee33d4a00910fc12af95e2b",
+        "verifiedSourceCommit": "30e24d424c278a4d4ee33d4a00910fc12af95e2b",
+        "allPublishedFilesMatch": true,
+        "publishedFiles": [
+          "package.json",
+          "README.md",
+          "bench.js",
+          "decode.js",
+          "encode.js",
+          "index.js",
+          "length.js",
+          "test.js"
+        ]
+      },
+      "licenseDeclared": "MIT",
+      "upstreamNotices": [],
+      "upstreamNoticeSearch": "No standalone LICENSE, COPYING or NOTICE, or copyright lines found in the exact published files and verified public source tree.",
+      "derivedAttributions": [],
+      "canonicalLicense": null,
+      "reviewDisposition": {
+        "status": "awaiting-copyright-review",
+        "reason": "Upstream declares MIT but usable upstream copyright text is absent; preserve this unresolved review without inventing a holder or year.",
+        "legalApproval": false
+      }
+    },
+    {
+      "package": "@hyperswarm/secret-stream",
+      "version": "6.9.2",
+      "sourceVerified": true,
+      "sourceEvidence": {
+        "reviewedOn": "2026-12-01",
+        "repository": "https://github.com/holepunchto/hyperswarm-secret-stream",
+        "verifiedSourceCommit": "553bd082904aaeb68b0a63b8a8b2c482db4d36e7",
+        "npmIntegrity": "sha512-BE6tC6QxN6JBxUSsEbdr5Clo0MidouzLIywDNOGaaACsogJAGjRetJtJ7gjG7KXGXTBDybByArMAMHZ7ftjNSA==",
+        "npmIntegrityVerified": true,
+        "allPublishedFilesMatch": true,
+        "matchedFiles": 6
+      },
+      "licenseDeclared": "Apache-2.0",
+      "upstreamNotices": [
+        {
+          "file": "LICENSE",
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+          "origin": "npm-tarball"
+        }
+      ],
+      "derivedAttributions": [],
+      "reviewDisposition": {
+        "status": "upstream-documents-preserved",
+        "reason": "Original documents are preserved; source and legal approval are separate qualifications.",
+        "legalApproval": false
+      }
+    },
+    {
+      "package": "bare-net",
+      "version": "2.3.3",
+      "sourceVerified": true,
+      "sourceEvidence": {
+        "reviewedOn": "2026-12-01",
+        "repository": "https://github.com/holepunchto/bare-net",
+        "verifiedSourceCommit": "4c570300d9f583c4cdf33571d2d4fc76e2c3c64a",
+        "npmIntegrity": "sha512-q1noXFJKn+eNi6vXYv2Y+5FTnn+o7qpli4m2lUZTdK8cBjVs2zGaykuzTUIa29v70eOsQI9OAIyYwN3ODHtFaQ==",
+        "npmIntegrityVerified": true,
+        "allPublishedFilesMatch": true,
+        "matchedFiles": 9
+      },
+      "licenseDeclared": "Apache-2.0",
+      "upstreamNotices": [
+        {
+          "file": "LICENSE",
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+          "origin": "npm-tarball"
+        }
+      ],
+      "derivedAttributions": [],
+      "reviewDisposition": {
+        "status": "upstream-documents-preserved",
+        "reason": "Original documents are preserved; source and legal approval are separate qualifications.",
+        "legalApproval": false
+      }
+    },
+    {
+      "package": "dht-rpc",
+      "version": "6.28.0",
+      "sourceVerified": true,
+      "sourceEvidence": {
+        "reviewedOn": "2026-12-01",
+        "repository": "https://github.com/holepunchto/dht-rpc",
+        "verifiedSourceCommit": "f20d6a66b17e8479b0f554a5aa1f17e22d50e00e",
+        "npmIntegrity": "sha512-vOwuQKWbqvwRzxBJ+nwXXjI4d/4T0keKLDMjfq8C2KwM7xCBSToRIKYuwhrA9D5cV8Hxct1h1TLJ+O4e6Z+AgA==",
+        "npmIntegrityVerified": true,
+        "allPublishedFilesMatch": true,
+        "matchedFiles": 11
+      },
+      "licenseDeclared": "MIT",
+      "upstreamNotices": [
+        {
+          "file": "LICENSE",
+          "sha256": "df3f958807726cf08bdd2e6a1e3b566dbfbbc51415a4e05124f16b11000a3eb1",
+          "origin": "npm-tarball"
+        }
+      ],
+      "derivedAttributions": [],
+      "reviewDisposition": {
+        "status": "upstream-documents-preserved",
+        "reason": "Original documents are preserved; source and legal approval are separate qualifications.",
+        "legalApproval": false
+      }
+    },
+    {
+      "package": "hypercore-crypto",
+      "version": "3.7.0",
+      "sourceVerified": true,
+      "sourceEvidence": {
+        "reviewedOn": "2026-12-01",
+        "repository": "https://github.com/mafintosh/hypercore-crypto",
+        "verifiedSourceCommit": "e2e0fdcc2521027ee49c58d50d60c42edb9466a0",
+        "npmIntegrity": "sha512-SWxobptQf2V/+ZLCCDRTXqFzGfTPIkNIuDyLKXpEMfcpJ1/ec94N9aWgylHcWOHmRt14ng/KR7z0BugebWHK9Q==",
+        "npmIntegrityVerified": true,
+        "allPublishedFilesMatch": true,
+        "matchedFiles": 4
+      },
+      "licenseDeclared": "MIT",
+      "upstreamNotices": [
+        {
+          "file": "LICENSE",
+          "sha256": "2281f2db407bdbb54f069eec38128b2dee2c0c952f52b786ef1faecb81767b3c",
+          "origin": "npm-tarball"
+        }
+      ],
+      "derivedAttributions": [],
+      "reviewDisposition": {
+        "status": "upstream-documents-preserved",
+        "reason": "Original documents are preserved; source and legal approval are separate qualifications.",
+        "legalApproval": false
+      }
+    },
+    {
+      "package": "hyperdht",
+      "version": "6.37.0",
+      "sourceVerified": true,
+      "sourceEvidence": {
+        "reviewedOn": "2026-12-01",
+        "repository": "https://github.com/holepunchto/hyperdht",
+        "verifiedSourceCommit": "8ec8bd2200e26388a10a31b41eb90bf80745f077",
+        "npmIntegrity": "sha512-JWRcjdzygBJ8Gy9JZPanzTP0HW01yIpuyBXGKU/BjmAgE4FguPjbafAZkX3OGRzFpHXCNnX4Zx5+2sjohpw+Ag==",
+        "npmIntegrityVerified": true,
+        "allPublishedFilesMatch": true,
+        "matchedFiles": 29
+      },
+      "licenseDeclared": "MIT",
+      "upstreamNotices": [
+        {
+          "file": "LICENSE",
+          "sha256": "dcf3831b3c8f90d1a3d749639bdcbd70a3a225101e261afbc757b9b80cf36a11",
+          "origin": "npm-tarball"
+        }
+      ],
+      "derivedAttributions": [],
+      "reviewDisposition": {
+        "status": "upstream-documents-preserved",
+        "reason": "Original documents are preserved; source and legal approval are separate qualifications.",
+        "legalApproval": false
+      }
+    },
+    {
+      "package": "hyperswarm",
+      "version": "4.17.2",
+      "sourceVerified": true,
+      "sourceEvidence": {
+        "reviewedOn": "2026-12-01",
+        "repository": "https://github.com/holepunchto/hyperswarm",
+        "verifiedSourceCommit": "17d9f4254c2c79845a5daac74393489e837b925e",
+        "npmIntegrity": "sha512-yKTNgHjijwrmSj5neC2Lu5JyKDvj9gZK/zkVLySP6J2M7nF+uvFMoxzRlWKKjdySfZVHZXPLfhk4xAnpqibm5A==",
+        "npmIntegrityVerified": true,
+        "allPublishedFilesMatch": true,
+        "matchedFiles": 9
+      },
+      "licenseDeclared": "MIT",
+      "upstreamNotices": [
+        {
+          "file": "LICENSE",
+          "sha256": "1946b68bc870f8d43b061ba081b5129d30d5f8ee1d7542c1e25112bf872281bc",
+          "origin": "npm-tarball"
+        }
+      ],
+      "derivedAttributions": [],
+      "reviewDisposition": {
+        "status": "upstream-documents-preserved",
+        "reason": "Original documents are preserved; source and legal approval are separate qualifications.",
+        "legalApproval": false
+      }
+    },
+    {
+      "package": "noise-handshake",
+      "version": "4.2.0",
+      "sourceVerified": true,
+      "sourceEvidence": {
+        "reviewedOn": "2026-12-01",
+        "repository": "https://github.com/holepunchto/noise-handshake",
+        "verifiedSourceCommit": "dc1f9c4398fa4335bbfdca5c4af25fdfdba86057",
+        "npmIntegrity": "sha512-9O/VTNX/E2/AToyMTTDU0J/4WhaXMTdqc2DHs9vf+snoZ0cenSBq0dNYTVV1snYYEkmo6QeRrYMxtqtoYnY+LA==",
+        "npmIntegrityVerified": true,
+        "allPublishedFilesMatch": true,
+        "matchedFiles": 9
+      },
+      "licenseDeclared": "Apache-2.0",
+      "upstreamNotices": [
+        {
+          "file": "LICENSE",
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+          "origin": "npm-tarball"
+        }
+      ],
+      "derivedAttributions": [],
+      "reviewDisposition": {
+        "status": "upstream-documents-preserved",
+        "reason": "Original documents are preserved; source and legal approval are separate qualifications.",
+        "legalApproval": false
+      }
+    }
+  ],
+  "canonicalLicenses": [
+    {
+      "license": "Apache-2.0",
+      "file": "Apache-2.0.txt",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "url": "https://www.apache.org/licenses/LICENSE-2.0.txt"
+    }
+  ],
+  "derivedAttributions": [
+    {
+      "id": "mime-db@1.54.0",
+      "package": "get-mime-type",
+      "version": "2.0.2",
+      "derivedPackage": "mime-db",
+      "derivedVersion": "1.54.0",
+      "licenseDeclared": "MIT",
+      "file": "mime-db-1.54.0-LICENSE.txt",
+      "sha256": "cc1dfd4dafa27271e8212cd3b274eeb3f262e40a6fdab36ddc3f9696f706f58b",
+      "url": "https://github.com/jshttp/mime-db/blob/v1.54.0/LICENSE",
+      "revision": "5207a32f76e77ed2f63421641449f8addeacb0a5",
+      "npmIntegrity": "sha512-aU5EJuIN2WDemCcAp2vFBfp/m4EAhWJnUNSSw0ixs7/kXbd6Pg64EmwJkNdFhB8aWt1sH2CTXrLxo/iAGV3oPQ==",
+      "npmTarSha256": "2b21054e65d0eabd58c5002d2713e968dd47b15700bfed4b7281a344ded1c420",
+      "reconstructedFile": "index.js",
+      "reconstructedSha256": "0257e6b1ed062ac68c914bba2cf183857da2339e92cda932cd47fcb89dd3e6d6",
+      "reconstructedBytesMatch": true,
+      "attributionScope": "MIT copyright and permission notice belongs to the generated MIME data, not authorship of get-mime-type."
+    }
+  ]
+}

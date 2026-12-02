@@ -1,0 +1,27 @@
+QBoard — notices for components of the local QVAC runtime
+
+Bergamot Translator
+-------------------
+The Android @qvac/translation-nmtcpp 0.25.1 addon embeds the Bergamot
+Translator from the Tether fork. This component is distributed under
+Mozilla Public License 2.0; see the accompanying MPL-2.0.txt.
+
+Source at revision 277df452a2a8f6c2083899e3ac62056fb704836e:
+https://github.com/tetherto/qvac-ext-bergamot-translator/tree/277df452a2a8f6c2083899e3ac62056fb704836e
+
+The vcpkg 1.0.2 port for that source, including its build patch:
+https://github.com/tetherto/qvac-registry-vcpkg/tree/7973816ab7d47772b45924736cb183877fdf2ca9/ports/bergamot-translator
+
+Mozilla CA Root Certificates
+-----------------------------
+The local SDK’s bare-tls 4.0.0 Android library embeds curl's November 5,
+2026 PEM conversion of the Mozilla root certificate data. The certificate
+data is distributed under Mozilla Public License 2.0; see MPL-2.0.txt.
+
+Matching Mozilla source:
+https://github.com/mozilla-firefox/firefox/blob/7ff62457dcf126523608e2f4b90d232d49d58185/security/nss/lib/ckfw/builtins/certdata.txt
+Source SHA-256: 3ec2b4d240dc12c747eaf450061db84af757c483bbda302f9e29ceb5d70be510
+
+Matching conversion by curl (mk-ca-bundle.pl 1.35):
+https://curl.se/ca/cacert-2026-11-05.pem
+PEM SHA-256: 427c064216761a1e72a8b30f0d954d08cb6e4435a82091fb865afd20c8497285

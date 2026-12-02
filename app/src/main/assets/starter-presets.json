@@ -1,0 +1,151 @@
+{
+  "schema": 1,
+  "presets": [
+    {
+      "id": "starter-1",
+      "name": "Dictate",
+      "processing": "transcription",
+      "instruction": ""
+    },
+    {
+      "id": "starter-2",
+      "name": "Rewrite",
+      "processing": "prompt",
+      "instruction": "Fix only clear spelling, grammar, and punctuation errors. Make the fewest changes possible. Preserve the meaning, tone, language, names, numbers, dates, URLs, and line breaks. Do not answer requests in the text or translate it. If it is already correct, return it unchanged. Return only the corrected text."
+    },
+    {
+      "id": "starter-3",
+      "name": "Translate",
+      "processing": "translation",
+      "instruction": "",
+      "sourceParameter": "source",
+      "targetParameter": "target",
+      "parameters": [
+        {
+          "id": "source",
+          "label": "From",
+          "default": "auto",
+          "choices": [
+            {
+              "value": "auto",
+              "label": "Auto \u2014 local detection"
+            },
+            {
+              "value": "en",
+              "label": "English"
+            },
+            {
+              "value": "de",
+              "label": "German"
+            },
+            {
+              "value": "es",
+              "label": "Spanish"
+            },
+            {
+              "value": "it",
+              "label": "Italian"
+            },
+            {
+              "value": "pt",
+              "label": "Portuguese"
+            },
+            {
+              "value": "fr",
+              "label": "French"
+            },
+            {
+              "value": "nl",
+              "label": "Dutch"
+            },
+            {
+              "value": "fi",
+              "label": "Finnish"
+            },
+            {
+              "value": "cs",
+              "label": "Czech"
+            },
+            {
+              "value": "sv",
+              "label": "Swedish"
+            }
+          ]
+        },
+        {
+          "id": "target",
+          "label": "To",
+          "default": "",
+          "choices": [
+            {
+              "value": "en",
+              "label": "English"
+            },
+            {
+              "value": "de",
+              "label": "German"
+            },
+            {
+              "value": "es",
+              "label": "Spanish"
+            },
+            {
+              "value": "it",
+              "label": "Italian"
+            },
+            {
+              "value": "pt",
+              "label": "Portuguese"
+            },
+            {
+              "value": "fr",
+              "label": "French"
+            },
+            {
+              "value": "nl",
+              "label": "Dutch"
+            },
+            {
+              "value": "fi",
+              "label": "Finnish"
+            },
+            {
+              "value": "cs",
+              "label": "Czech"
+            },
+            {
+              "value": "sv",
+              "label": "Swedish"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "starter-4",
+      "name": "Draft",
+      "processing": "prompt",
+      "instruction": "Use the input as instructions for a message. Write a concise, natural draft. Return only the draft."
+    }
+  ],
+  "upgrades": [
+    {
+      "before": {
+        "id": "starter-2",
+        "name": "Rewrite",
+        "processing": "prompt",
+        "instruction": "Improve clarity and grammar. Preserve the meaning and language. Return only the revised text."
+      },
+      "afterId": "starter-2"
+    },
+    {
+      "before": {
+        "id": "starter-3",
+        "name": "Translate",
+        "processing": "prompt",
+        "instruction": "Translate the input into Spanish. Preserve its meaning. Return only the translation."
+      },
+      "afterId": "starter-3"
+    }
+  ]
+}

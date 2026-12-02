@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Network and camera permissions belong to the SDK/workspace capability overlays. -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <application
+        android:name=".capture.CaptureApplication"
+        android:allowBackup="false"
+        android:fullBackupContent="false"
+        android:dataExtractionRules="@xml/mock_data_extraction"
+        android:icon="@drawable/mock_icon"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/QvacKeyboardTheme"
+        android:usesCleartextTraffic="false">
+        <activity android:name=".settings.SettingsActivity" android:exported="true" android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <!-- Earlier installations may still open Settings by its original component name. -->
+        <activity-alias
+            android:name="org.example.qvackeyboard.mock.MockSetupActivity"
+            android:targetActivity="org.example.qvackeyboard.settings.SettingsActivity"
+            android:exported="true" />
+        <service android:name=".capture.LocalSpeechInputMethodService"
+            android:enabled="${qvacDevelopmentEnabled}"
+            android:label="@string/speech_name"
+            android:permission="android.permission.BIND_INPUT_METHOD"
+            android:exported="true">
+            <intent-filter><action android:name="android.view.InputMethod" /></intent-filter>
+            <meta-data android:name="android.view.im" android:resource="@xml/mock_input_method" />
+        </service>
+    </application>
+</manifest>

@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "corePackage": "@qvac/core",
+  "coreVersion": "1.0.0",
+  "coreRepository": "https://github.com/tetherto/qvac-core.git",
+  "coreSourceSha256": "a5224213d5adf08b88bced8568d4a29982de0286696064efcfccca9157d20a74",
+  "coreSendSha256": "4b30267ce6ea83c88a597a94c54dcfefbbbf552151b96f96597039caf670a63c",
+  "coreLicenseSha256": "27d1883a67024e6b19c8c60f104820d0776517fa4309d1d6fe5c836760af36ea",
+  "coreNoticeSha256": "9cc3e383372631f2b8b118e1e6300e461ae979c4956e467b48bde50a4e031fcb",
+  "compatibilityPatch": "delegation-only-mobile-guest-v2",
+  "narrowedImports": [
+    {
+      "path": "dist-lib/lib/core/video/frames.js",
+      "sha256": "c6c57a55526737f41d015cdbfd894187d379d46d7df8abc4ea0878a6d5880cc1",
+      "replacements": [
+        {
+          "from": "import('bare-ffmpeg')",
+          "to": "Promise.reject(new Error('PHONE_MEDIA_NOT_SUPPORTED'))"
+        },
+        {
+          "from": "import('bare-media')",
+          "to": "Promise.reject(new Error('PHONE_MEDIA_NOT_SUPPORTED'))"
+        }
+      ]
+    },
+    {
+      "path": "dist-lib/lib/core/pdf/rasterize.js",
+      "sha256": "b0f30339d2ac2c2aaf23f28687e59a2a7a1aee603bfab374959a4845fc1e369a",
+      "replacements": [
+        {
+          "from": "import('bare-pdfium')",
+          "to": "Promise.reject(new Error('PHONE_MEDIA_NOT_SUPPORTED'))"
+        }
+      ]
+    }
+  ],
+  "unsupportedGuestModules": [
+    {
+      "path": "dist-lib/lib/core/image/normalize.js",
+      "sha256": "3d0dd6a663822efc39a02ee59fdce87714c1452e3fa48664cf89def55ab4ccd7",
+      "adapter": "normalize-image.mjs"
+    },
+    {
+      "path": "dist-lib/lib/core/files/preview/image.js",
+      "sha256": "58396d277269a9ca43846d1657dbb7bded3d7e483d900e2390226a6777dc0bad",
+      "adapter": "preview-encoder.mjs"
+    }
+  ],
+  "sdkVersion": "0.24.2",
+  "androidAbi": "arm64-v8a",
+  "upstreamMobileApi": false
+}

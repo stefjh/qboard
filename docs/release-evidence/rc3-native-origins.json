@@ -1,0 +1,1263 @@
+{
+  "candidate": "io.github.stefjh.qboard 1.0.0-rc3 (102)",
+  "apk_sha256": "931805dbed74db82d89e3d5a105fc4261c2ad176888c62b1f847f66b2c9fb513",
+  "abi": "arm64-v8a",
+  "ndk": "29.0.14206865",
+  "inputs": {
+    "@qvac/asr-ggml-android-arm64@0.12.1": {
+      "origin": "npm",
+      "archive": "https://registry.npmjs.org/@qvac/asr-ggml-android-arm64/-/asr-ggml-android-arm64-0.12.1.tgz",
+      "archive_integrity": "sha512-x81FrIFqj3AH4OButugLFtLupE9oy1jkvJLkzZLYpAtz436ZX1jpKYP7hlLAFKepk/9ruevVnVjAfIO8vqxpMA==",
+      "attestations": "https://registry.npmjs.org/-/npm/v1/attestations/@qvac%2fasr-ggml-android-arm64@0.12.1",
+      "workflow_source": "https://github.com/tetherto/qvac/blob/aa64ad8a90b2dbbfb11a04597b20aa52c87b2eaf/.github/workflows/on-merge-nx.yml",
+      "workflow_run": "https://github.com/tetherto/qvac/actions/runs/42815931021/attempts/1",
+      "vcpkg_manifest": "https://github.com/tetherto/qvac/blob/aa64ad8a90b2dbbfb11a04597b20aa52c87b2eaf/packages/asr-ggml/vcpkg.json",
+      "vcpkg_registries": [
+        {
+          "repository": "https://github.com/tetherto/qvac-registry-vcpkg.git",
+          "baseline": "e31be272ecdf9f20970302ebf8a2943d47803001"
+        },
+        {
+          "repository": "https://github.com/microsoft/vcpkg",
+          "baseline": "16c71a39e5a0fc0bdb3fad03beef8f38ee00ee3b"
+        }
+      ],
+      "cmake_source": "https://github.com/tetherto/qvac/blob/aa64ad8a90b2dbbfb11a04597b20aa52c87b2eaf/packages/asr-ggml/CMakeLists.txt",
+      "cmake_sha256": "0e9904c5d8177d7955cddbc635299c649da62123ef5316264666b4bcb031e735",
+      "declared_license": "Apache-2.0",
+      "published_notice_sha256": {
+        "package/LICENSE": "115146ca883126909247c429e0691b4f0a6c237e155036a4200cd224215a56df",
+        "package/NOTICE": "73d9056602d027ef12a9b124f5ec9d221282c14e9b29ab4e4a739f314724fc3a"
+      }
+    },
+    "@qvac/fabric-android-arm64@0.29.2": {
+      "origin": "npm",
+      "archive": "https://registry.npmjs.org/@qvac/fabric-android-arm64/-/fabric-android-arm64-0.29.2.tgz",
+      "archive_integrity": "sha512-OwwNlfKo6Qoz3lELeTp5JyJw/Dpk/9qbkaQoWimuttXQfgg8HmAwxIMiXNwPF5aqpL8b3YZq357G0bMbfDaNxg==",
+      "attestations": "https://registry.npmjs.org/-/npm/v1/attestations/@qvac%2ffabric-android-arm64@0.29.2",
+      "workflow_source": "https://github.com/tetherto/qvac/blob/a9e1e35a6c95a218e90403b9d38a3311a4e13021/.github/workflows/on-merge-nx.yml",
+      "workflow_run": "https://github.com/tetherto/qvac/actions/runs/43484029206/attempts/1",
+      "vcpkg_manifest": "https://github.com/tetherto/qvac/blob/a9e1e35a6c95a218e90403b9d38a3311a4e13021/packages/fabric/vcpkg.json",
+      "vcpkg_registries": [
+        {
+          "repository": "https://github.com/tetherto/qvac-registry-vcpkg.git",
+          "baseline": "4986a4db124a5183e175c25649e5941c2ef08517"
+        },
+        {
+          "repository": "https://github.com/microsoft/vcpkg",
+          "baseline": "16c71a39e5a0fc0bdb3fad03beef8f38ee00ee3b"
+        }
+      ],
+      "cmake_source": "https://github.com/tetherto/qvac/blob/a9e1e35a6c95a218e90403b9d38a3311a4e13021/packages/fabric/CMakeLists.txt",
+      "cmake_sha256": "9c5fa8a7206dbe699d59d5e91b3f17429d09948a50a2d0a3e89abef47bf92222",
+      "declared_license": "Apache-2.0",
+      "published_notice_sha256": {
+        "package/LICENSE": "115146ca883126909247c429e0691b4f0a6c237e155036a4200cd224215a56df",
+        "package/NOTICE": "5551ee7c5549103a2ece847654c40a1f2d35d8ca3c999659470c782e2eeb2566"
+      }
+    },
+    "@qvac/llm-llamacpp@0.70.1": {
+      "origin": "npm",
+      "archive": "https://registry.npmjs.org/@qvac/llm-llamacpp/-/llm-llamacpp-0.70.1.tgz",
+      "archive_integrity": "sha512-eXyhJqN/WCpPIsLWvF+d7MWtnxRRPNfEGs5GHt00qFBIpPoDX3PHObJwzVKVsDLDmEXb3Gsp+gkDnXIx9+PVog==",
+      "attestations": "https://registry.npmjs.org/-/npm/v1/attestations/@qvac%2fllm-llamacpp@0.70.1",
+      "workflow_source": "https://github.com/tetherto/qvac/blob/7200f0dfd02e736ad005ddcf287b2321c65d51a5/.github/workflows/on-merge-nx.yml",
+      "workflow_run": "https://github.com/tetherto/qvac/actions/runs/43036798911/attempts/5",
+      "vcpkg_manifest": "https://github.com/tetherto/qvac/blob/7200f0dfd02e736ad005ddcf287b2321c65d51a5/packages/llm-llamacpp/vcpkg.json",
+      "vcpkg_registries": [
+        {
+          "repository": "https://github.com/tetherto/qvac-registry-vcpkg.git",
+          "baseline": "30625091829370017e7ad64830744ac44f09b9da"
+        },
+        {
+          "repository": "https://github.com/microsoft/vcpkg",
+          "baseline": "16c71a39e5a0fc0bdb3fad03beef8f38ee00ee3b"
+        }
+      ],
+      "cmake_source": "https://github.com/tetherto/qvac/blob/7200f0dfd02e736ad005ddcf287b2321c65d51a5/packages/llm-llamacpp/CMakeLists.txt",
+      "cmake_sha256": "dc4f28f63e96a013e7d323f559f1650c10a79c9ad0774764389278ec316dfee5",
+      "declared_license": "Apache-2.0",
+      "published_notice_sha256": {
+        "package/LICENSE": "115146ca883126909247c429e0691b4f0a6c237e155036a4200cd224215a56df",
+        "package/NOTICE": "0af9c41fcbd86afe442b23100afd81e2c7f95ac5a893ce441d9f83a46fc91d6f"
+      }
+    },
+    "@qvac/translation-nmtcpp@0.25.1": {
+      "origin": "npm",
+      "archive": "https://registry.npmjs.org/@qvac/translation-nmtcpp/-/translation-nmtcpp-0.25.1.tgz",
+      "archive_integrity": "sha512-YuNpZeEibVhuQpgomshEBFbiLjohpgRLYFrxWEj8ZT2MwOcwADDvP6I6eXneZPdzdvEknwVdZLQO7/dZM36fXA==",
+      "attestations": "https://registry.npmjs.org/-/npm/v1/attestations/@qvac%2ftranslation-nmtcpp@0.25.1",
+      "workflow_source": "https://github.com/tetherto/qvac/blob/7200f0dfd02e736ad005ddcf287b2321c65d51a5/.github/workflows/on-merge-nx.yml",
+      "workflow_run": "https://github.com/tetherto/qvac/actions/runs/43036774532/attempts/5",
+      "vcpkg_manifest": "https://github.com/tetherto/qvac/blob/7200f0dfd02e736ad005ddcf287b2321c65d51a5/packages/translation-nmtcpp/vcpkg.json",
+      "vcpkg_registries": [
+        {
+          "repository": "https://github.com/tetherto/qvac-registry-vcpkg.git",
+          "baseline": "1b499699dc209ed0fbc17649f6174335ce5a2743"
+        },
+        {
+          "repository": "https://github.com/microsoft/vcpkg",
+          "baseline": "16c71a39e5a0fc0bdb3fad03beef8f38ee00ee3b"
+        },
+        {
+          "repository": "https://github.com/microsoft/vcpkg",
+          "baseline": "61d7eaeb094a6acbc23d9c2e54de9208175fda47"
+        }
+      ],
+      "cmake_source": "https://github.com/tetherto/qvac/blob/7200f0dfd02e736ad005ddcf287b2321c65d51a5/packages/translation-nmtcpp/CMakeLists.txt",
+      "cmake_sha256": "599f1e92b6eec32d1468df41ecac23d00e0ff3882e65664338023f14f01aefec",
+      "declared_license": "Apache-2.0",
+      "published_notice_sha256": {
+        "package/LICENSE": "115146ca883126909247c429e0691b4f0a6c237e155036a4200cd224215a56df",
+        "package/NOTICE": "f2484f256facdbc79ac76638e7842016220da7a2d5f4bb630aaced2ddad582d3"
+      }
+    },
+    "Android NDK@29.0.14206865": {
+      "origin": "ndk",
+      "archive": "android-ndk-r29-linux.zip",
+      "archive_integrity": "sha256:4abbbcdc842f3d4879206e9695d52709603e52dd68d3c1fff04b3b5e7a308ecf",
+      "url": "https://dl.google.com/android/repository/android-ndk-r29-linux.zip",
+      "google_index_sha1": "87e2bb7e9be5d6a1c6cdf5ec40dd4e0c6d07c30b",
+      "archive_member": "android-ndk-r29/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib/aarch64-linux-android/libc++_shared.so"
+    },
+    "androidx.camera:camera-core@1.7.0": {
+      "origin": "verified-maven",
+      "archive": "camera-core-1.7.0.aar",
+      "archive_integrity": "sha256:049523079931c0e65438f8ce91fa29de0c2736ef80e76f624afbcba50738b159",
+      "url": "https://dl.google.com/dl/android/maven2/androidx/camera/camera-core/1.7.0/camera-core-1.7.0.aar"
+    },
+    "bare-buffer@3.7.1": {
+      "origin": "npm",
+      "archive": "https://registry.npmjs.org/bare-buffer/-/bare-buffer-3.7.1.tgz",
+      "archive_integrity": "sha512-cIjZnSO+y89ykVX9x96OVnA6tGORBn7vGJ/e3PCbBHMEyfMNG/ixzOS0lLa6saMlWcs69bSKjxFyDwjK152OMg==",
+      "attestations": "https://registry.npmjs.org/-/npm/v1/attestations/bare-buffer@3.7.1",
+      "workflow_source": "https://github.com/holepunchto/bare-buffer/blob/69b5544fc7d1813e19c48252423d505df24d0cfe/.github/workflows/publish.yml",
+      "workflow_run": "https://github.com/holepunchto/bare-buffer/actions/runs/33618435073/attempts/2",
+      "cmake_source": "https://github.com/holepunchto/bare-buffer/blob/69b5544fc7d1813e19c48252423d505df24d0cfe/CMakeLists.txt",
+      "cmake_sha256": "4befbdd23368a29f23524151aad3faa05be81f3331b01c9d20e4c488d1d2f475",
+      "direct_cmake_github_references": [
+        "github:holepunchto/libbase64#078ad06",
+        "github:holepunchto/libhex#a4a2c84",
+        "github:holepunchto/libutf#dca86e6"
+      ],
+      "declared_license": "Apache-2.0",
+      "published_notice_sha256": {
+        "package/LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+      }
+    },
+    "bare-buffer@3.7.2": {
+      "origin": "npm",
+      "archive": "https://registry.npmjs.org/bare-buffer/-/bare-buffer-3.7.2.tgz",
+      "archive_integrity": "sha512-kI35SYpVg0JCk+a+gkUEJZY39mt+g71y1NRwBrEj7SbxLnwngYYMf0T/kouYIujlJwelvPZ9TTbBCbCSPw059Q==",
+      "attestations": "https://registry.npmjs.org/-/npm/v1/attestations/bare-buffer@3.7.2",
+      "workflow_source": "https://github.com/holepunchto/bare-buffer/blob/b1a6b6cf993c76b9adb11184093ab5dcde424280/.github/workflows/publish.yml",
+      "workflow_run": "https://github.com/holepunchto/bare-buffer/actions/runs/43386298461/attempts/1",
+      "cmake_source": "https://github.com/holepunchto/bare-buffer/blob/b1a6b6cf993c76b9adb11184093ab5dcde424280/CMakeLists.txt",
+      "cmake_sha256": "642458eca31827e2fdad0d424abe0a14471b99e47a4d85b00a6486677d45efb2",
+      "direct_cmake_github_references": [
+        "github:holepunchto/libbase64#f466fb8",
+        "github:holepunchto/libhex#5611279",
+        "github:holepunchto/libutf#a7f9f6b"
+      ],
+      "declared_license": "Apache-2.0",
+      "published_notice_sha256": {
+        "package/LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+      }
+    },
+    "bare-cpu-info@0.1.1": {
+      "origin": "npm",
+      "archive": "https://registry.npmjs.org/bare-cpu-info/-/bare-cpu-info-0.1.1.tgz",
+      "archive_integrity": "sha512-IeOV9Dq2O9EmcHx5tv+2tfkGS5l4hcK9LL6p8EFc3CHNQ3xK3/hJn2T43YNxqTQn/38FkPJACfRybZqAMS1pJw==",
+      "attestations": "https://registry.npmjs.org/-/npm/v1/attestations/bare-cpu-info@0.1.1",
+      "workflow_source": "https://github.com/holepunchto/bare-cpu-info/blob/7e95c28e703ee7f691b5cfd62b9052bbae8b8a64/.github/workflows/publish.yml",
+      "workflow_run": "https://github.com/holepunchto/bare-cpu-info/actions/runs/29568908817/attempts/1",
+      "cmake_source": "https://github.com/holepunchto/bare-cpu-info/blob/7e95c28e703ee7f691b5cfd62b9052bbae8b8a64/CMakeLists.txt",
+      "cmake_sha256": "d6d469cdab651406f1c2cb4d20a556a435b6b2ececf7438502e890a04396b5b6",
+      "direct_cmake_github_references": [
+        "github:holepunchto/libcpuinfo#87b0dd6"
+      ],
+      "declared_license": "Apache-2.0",
+      "published_notice_sha256": {
+        "package/LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+      }
+    },
+    "bare-crypto@1.15.4": {
+      "origin": "npm",
+      "archive": "https://registry.npmjs.org/bare-crypto/-/bare-crypto-1.15.4.tgz",
+      "archive_integrity": "sha512-4luuiLnxIJvM7ZyyW6pXbaaGoQDZcIkfcVZrPzJ3oIpdi2UIP37dROmzBWqI2lnrzfKoQlKWM8ryHmyG2svViw==",
+      "attestations": "https://registry.npmjs.org/-/npm/v1/attestations/bare-crypto@1.15.4",
+      "workflow_source": "https://github.com/holepunchto/bare-crypto/blob/f0e501baff4125e4b2cb26984ead7af8d5a722c5/.github/workflows/publish.yml",
+      "workflow_run": "https://github.com/holepunchto/bare-crypto/actions/runs/36418273443/attempts/1",
+      "cmake_source": "https://github.com/holepunchto/bare-crypto/blob/f0e501baff4125e4b2cb26984ead7af8d5a722c5/CMakeLists.txt",
+      "cmake_sha256": "27a354b215394ac0bfa3cef1887296d138567c93ffe217e0c8b90b9db6d2c898",
+      "direct_cmake_github_references": [
+        "github:google/boringssl#0.20260211.0"
+      ],
+      "declared_license": "Apache-2.0",
+      "published_notice_sha256": {
+        "package/LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+      }
+    },
+    "bare-dns@2.3.1": {
+      "origin": "npm",
+      "archive": "https://registry.npmjs.org/bare-dns/-/bare-dns-2.3.1.tgz",
+      "archive_integrity": "sha512-NRGJE+OkJV2v3JEdAC2hBdUSNgeyOS9gUpLNLuVOT0aDmB/IZ59lK+zotKJ5yFnz6rZ0/4y3+9MOOLkemGv1Ig==",
+      "attestations": "https://registry.npmjs.org/-/npm/v1/attestations/bare-dns@2.3.1",
+      "workflow_source": "https://github.com/holepunchto/bare-dns/blob/4abf35dd3dc658a7c947cfe0fb644383725fe60d/.github/workflows/publish.yml",
+      "workflow_run": "https://github.com/holepunchto/bare-dns/actions/runs/40101331124/attempts/1",
+      "cmake_source": "https://github.com/holepunchto/bare-dns/blob/4abf35dd3dc658a7c947cfe0fb644383725fe60d/CMakeLists.txt",
+      "cmake_sha256": "48a1c83e8c707d55e7e2a48e93ad46f49342dd0534af50cef7fd353f7ff2dac3",
+      "direct_cmake_github_references": [
+        "github:c-ares/c-ares@1.34.9",
+        "github:holepunchto/libintrusive#3903632"
+      ],
+      "declared_license": "Apache-2.0",
+      "published_notice_sha256": {
+        "package/LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+      }
+    },
+    "bare-dns@2.3.2": {
+      "origin": "npm",
+      "archive": "https://registry.npmjs.org/bare-dns/-/bare-dns-2.3.2.tgz",
+      "archive_integrity": "sha512-mGqIdDKqoh1jyAWMFbBmz3dPc/fDvWvFX/AxvHqRLIa35p5GnUDCZ+EGbrS//Uo8SRk71YvIYr7Q/w+ybrCFQA==",
+      "attestations": "https://registry.npmjs.org/-/npm/v1/attestations/bare-dns@2.3.2",
+      "workflow_source": "https://github.com/holepunchto/bare-dns/blob/76f0eefd4bb4e64cf95fadb92ac5a9c58ae69d6e/.github/workflows/publish.yml",
+      "workflow_run": "https://github.com/holepunchto/bare-dns/actions/runs/43025286805/attempts/1",
+      "cmake_source": "https://github.com/holepunchto/bare-dns/blob/76f0eefd4bb4e64cf95fadb92ac5a9c58ae69d6e/CMakeLists.txt",
+      "cmake_sha256": "e13859ae8e33c23ff5f97f57ea1ccefc07bdf8887cd94645434f75d1dece4254",
+      "direct_cmake_github_references": [
+        "github:c-ares/c-ares@1.34.9",
+        "github:holepunchto/libintrusive#3903632"
+      ],
+      "declared_license": "Apache-2.0",
+      "published_notice_sha256": {
+        "package/LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+      }
+    },
+    "bare-fs@4.8.4": {
+      "origin": "npm",
+      "archive": "https://registry.npmjs.org/bare-fs/-/bare-fs-4.8.4.tgz",
+      "archive_integrity": "sha512-MPC2eyrpbk3A873sK4y6rk+Iv4o2enxTjHZ8zH3HO0mjrpm5XjnguY2XmfidIsDV6vnjpbMBKUAJpV0ISD2SsQ==",
+      "attestations": "https://registry.npmjs.org/-/npm/v1/attestations/bare-fs@4.8.4",
+      "workflow_source": "https://github.com/holepunchto/bare-fs/blob/2f15e370d47cee68758bb7d1fcabc2ee1c37a28b/.github/workflows/publish.yml",
+      "workflow_run": "https://github.com/holepunchto/bare-fs/actions/runs/37979617271/attempts/1",
+      "cmake_source": "https://github.com/holepunchto/bare-fs/blob/2f15e370d47cee68758bb7d1fcabc2ee1c37a28b/CMakeLists.txt",
+      "cmake_sha256": "315f068bba525452bab701b30518c59832e230b3b4ac7addd6acc44b24a11b6e",
+      "declared_license": "Apache-2.0",
+      "published_notice_sha256": {
+        "package/LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+      }
+    },
+    "bare-gpu-info@0.1.3": {
+      "origin": "npm",
+      "archive": "https://registry.npmjs.org/bare-gpu-info/-/bare-gpu-info-0.1.3.tgz",
+      "archive_integrity": "sha512-07MtOL76BV4v0F3bP12w5URR/4ZiXAg1YiW8SmLRnQ08GWcvuiCO8CeUTxSY4M/VUqZZzMMxhHDGC7n333iGDA==",
+      "attestations": "https://registry.npmjs.org/-/npm/v1/attestations/bare-gpu-info@0.1.3",
+      "workflow_source": "https://github.com/holepunchto/bare-gpu-info/blob/ed8b617a3e650ff99f232e22532f417c4dea31b4/.github/workflows/publish.yml",
+      "workflow_run": "https://github.com/holepunchto/bare-gpu-info/actions/runs/42210706686/attempts/1",
+      "cmake_source": "https://github.com/holepunchto/bare-gpu-info/blob/ed8b617a3e650ff99f232e22532f417c4dea31b4/CMakeLists.txt",
+      "cmake_sha256": "a14abd58ddc83d3ff8034c245d5bf4eef63f8be304d01b2104223b324b81c3e0",
+      "direct_cmake_github_references": [
+        "github:holepunchto/libgpuinfo#dc05926"
+      ],
+      "declared_license": "Apache-2.0",
+      "published_notice_sha256": {
+        "package/LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+      }
+    },
+    "bare-hrtime@2.1.2": {
+      "origin": "npm",
+      "archive": "https://registry.npmjs.org/bare-hrtime/-/bare-hrtime-2.1.2.tgz",
+      "archive_integrity": "sha512-ePu0axonbewvuUv9TFqjfvnZTaw+mL4JNx1q79dw8T3DIQEjqHs+pXyj92ghepa8K14KLtX3GdUuAVB+faaGDw==",
+      "attestations": "https://registry.npmjs.org/-/npm/v1/attestations/bare-hrtime@2.1.2",
+      "workflow_source": "https://github.com/holepunchto/bare-hrtime/blob/f0672d20b113e7d6c329466fd6fd8901dad89661/.github/workflows/publish.yml",
+      "workflow_run": "https://github.com/holepunchto/bare-hrtime/actions/runs/33481377107/attempts/2",
+      "cmake_source": "https://github.com/holepunchto/bare-hrtime/blob/f0672d20b113e7d6c329466fd6fd8901dad89661/CMakeLists.txt",
+      "cmake_sha256": "c9b52d9290b8a7b5fa7d6a96a4f908119d1fbcd2bab0ddfaf998370b5fddcfdd",
+      "declared_license": "Apache-2.0",
+      "published_notice_sha256": {
+        "package/LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+      }
+    },
+    "bare-inspect@3.1.10": {
+      "origin": "npm",
+      "archive": "https://registry.npmjs.org/bare-inspect/-/bare-inspect-3.1.10.tgz",
+      "archive_integrity": "sha512-Qu01XZNTIT2/bS9k7c6A3OXuAzBnWwDCejGri76BUltdFqVe6Et/IxVOSSbcDpreSSWwqQ5pAu/bxFE6hPDWRQ==",
+      "attestations": "https://registry.npmjs.org/-/npm/v1/attestations/bare-inspect@3.1.10",
+      "workflow_source": "https://github.com/holepunchto/bare-inspect/blob/36c73abc8f385b54e661d193a503d99225997e51/.github/workflows/publish.yml",
+      "workflow_run": "https://github.com/holepunchto/bare-inspect/actions/runs/33501381887/attempts/2",
+      "cmake_source": "https://github.com/holepunchto/bare-inspect/blob/36c73abc8f385b54e661d193a503d99225997e51/CMakeLists.txt",
+      "cmake_sha256": "215b6dfb39e10a398f957e4811d5de8be1145f185a569be48653f7c3963e148b",
+      "declared_license": "Apache-2.0",
+      "published_notice_sha256": {
+        "package/LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+      }
+    },
+    "bare-inspect@3.1.11": {
+      "origin": "npm",
+      "archive": "https://registry.npmjs.org/bare-inspect/-/bare-inspect-3.1.11.tgz",
+      "archive_integrity": "sha512-/PIv+imyeQolmrK/HuLyFQhT0Y+w1Fjn/+12HndQdJuFtbQGta/Dc+m4fn/gVC1HILA5GG4daru/GMTN5Roo7g==",
+      "attestations": "https://registry.npmjs.org/-/npm/v1/attestations/bare-inspect@3.1.11",
+      "workflow_source": "https://github.com/holepunchto/bare-inspect/blob/c794c3c2e06c7f3cecb6e8eb1d67933590735288/.github/workflows/publish.yml",
+      "workflow_run": "https://github.com/holepunchto/bare-inspect/actions/runs/43454979987/attempts/1",
+      "cmake_source": "https://github.com/holepunchto/bare-inspect/blob/c794c3c2e06c7f3cecb6e8eb1d67933590735288/CMakeLists.txt",
+      "cmake_sha256": "215b6dfb39e10a398f957e4811d5de8be1145f185a569be48653f7c3963e148b",
+      "declared_license": "Apache-2.0",
+      "published_notice_sha256": {
+        "package/LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+      }
+    },
+    "bare-os@3.9.4": {
+      "origin": "npm",
+      "archive": "https://registry.npmjs.org/bare-os/-/bare-os-3.9.4.tgz",
+      "archive_integrity": "sha512-8ktmRKEyGd9FcTKT2iiYel2bBAUanxHCOQXb+SkU/rddYkLweTgcz+nD0slw3rIuRGVRJMGFCeobvUJtkLB1wQ==",
+      "attestations": "https://registry.npmjs.org/-/npm/v1/attestations/bare-os@3.9.4",
+      "workflow_source": "https://github.com/holepunchto/bare-os/blob/5bacb8aabe95ac62137aa7ea67ff549453dbfc24/.github/workflows/publish.yml",
+      "workflow_run": "https://github.com/holepunchto/bare-os/actions/runs/41621041552/attempts/1",
+      "cmake_source": "https://github.com/holepunchto/bare-os/blob/5bacb8aabe95ac62137aa7ea67ff549453dbfc24/CMakeLists.txt",
+      "cmake_sha256": "dc030a660340445131fed43374a4b8f8f49e0f6b6488bcb32d250d8f67e664d0",
+      "declared_license": "Apache-2.0",
+      "published_notice_sha256": {
+        "package/LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+      }
+    },
+    "bare-path@3.1.2": {
+      "origin": "npm",
+      "archive": "https://registry.npmjs.org/bare-path/-/bare-path-3.1.2.tgz",
+      "archive_integrity": "sha512-ZyKbsuuqK6Ag0K8pX6V5Txq6XeJRvY+wXucnFGRjiyVYP9YWDpIQugk/b+enRYrEYBJaqLzghRQpXPMR7341Nw==",
+      "attestations": "https://registry.npmjs.org/-/npm/v1/attestations/bare-path@3.1.2",
+      "workflow_source": "https://github.com/holepunchto/bare-path/blob/d7496b17df97c2f7b0562abf2b63cf31b984ea00/.github/workflows/publish.yml",
+      "workflow_run": "https://github.com/holepunchto/bare-path/actions/runs/33479046828/attempts/1",
+      "cmake_source": "https://github.com/holepunchto/bare-path/blob/d7496b17df97c2f7b0562abf2b63cf31b984ea00/CMakeLists.txt",
+      "cmake_sha256": "38319382b46920dff0eb60ce667ce4e31f06810575042872b6066627a7dd6a54",
+      "declared_license": "Apache-2.0",
+      "published_notice_sha256": {
+        "package/LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "package/NOTICE": "fd4098360de4b9fb2e003ac7c852e8c86f264a1d6e27c47128e8c8075c81249b"
+      }
+    },
+    "bare-path@3.1.3": {
+      "origin": "npm",
+      "archive": "https://registry.npmjs.org/bare-path/-/bare-path-3.1.3.tgz",
+      "archive_integrity": "sha512-8r+FVU/o4zcFmpCDqbqAYhHHbtXPP+cyZKo7DRGRWc7OLlNs4TMaSQEpXL/sIdzyEG0M7RHw4B7xYMGrTc+qrg==",
+      "attestations": "https://registry.npmjs.org/-/npm/v1/attestations/bare-path@3.1.3",
+      "workflow_source": "https://github.com/holepunchto/bare-path/blob/2281a902c48a5481ad4d83ce5540fa1d65248542/.github/workflows/publish.yml",
+      "workflow_run": "https://github.com/holepunchto/bare-path/actions/runs/43194130272/attempts/1",
+      "cmake_source": "https://github.com/holepunchto/bare-path/blob/2281a902c48a5481ad4d83ce5540fa1d65248542/CMakeLists.txt",
+      "cmake_sha256": "38319382b46920dff0eb60ce667ce4e31f06810575042872b6066627a7dd6a54",
+      "declared_license": "Apache-2.0",
+      "published_notice_sha256": {
+        "package/LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "package/NOTICE": "fd4098360de4b9fb2e003ac7c852e8c86f264a1d6e27c47128e8c8075c81249b"
+      }
+    },
+    "bare-performance@2.1.1": {
+      "origin": "npm",
+      "archive": "https://registry.npmjs.org/bare-performance/-/bare-performance-2.1.1.tgz",
+      "archive_integrity": "sha512-nVlulswnYgXS2Fkbk4ZIKgfIWY/rmeG8ljM9aryPYClgPNzpOgOSLQzVSgU/K+ReLJHq7fEUQ9SBdjEs1QTIfw==",
+      "attestations": "https://registry.npmjs.org/-/npm/v1/attestations/bare-performance@2.1.1",
+      "workflow_source": "https://github.com/holepunchto/bare-performance/blob/1586fbbd64c8877d0c3ad6b3cc484886e2e4b588/.github/workflows/publish.yml",
+      "workflow_run": "https://github.com/holepunchto/bare-performance/actions/runs/28867984325/attempts/1",
+      "cmake_source": "https://github.com/holepunchto/bare-performance/blob/1586fbbd64c8877d0c3ad6b3cc484886e2e4b588/CMakeLists.txt",
+      "cmake_sha256": "b7dfc1f3828285ec6387c61142bb517650981607c8bf1a9373ddde2ebc7f2712",
+      "direct_cmake_github_references": [
+        "github:HdrHistogram/HdrHistogram_c#0.11.9",
+        "github:madler/zlib@1.3.1"
+      ],
+      "declared_license": "Apache-2.0",
+      "published_notice_sha256": {
+        "package/LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+      }
+    },
+    "bare-pipe@4.4.0": {
+      "origin": "npm",
+      "archive": "https://registry.npmjs.org/bare-pipe/-/bare-pipe-4.4.0.tgz",
+      "archive_integrity": "sha512-fUOLSyMvXvpOoQq/3VN/bmb/mPsfg6JQllLt3cOWbRMEX9uKvq1hSafdYlu4yb7JYIwA8P/ttdIh0RaOy0fGMg==",
+      "attestations": "https://registry.npmjs.org/-/npm/v1/attestations/bare-pipe@4.4.0",
+      "workflow_source": "https://github.com/holepunchto/bare-pipe/blob/8378e1d55de20e72eada0c50ad22c67671c4c39b/.github/workflows/publish.yml",
+      "workflow_run": "https://github.com/holepunchto/bare-pipe/actions/runs/38566547381/attempts/1",
+      "cmake_source": "https://github.com/holepunchto/bare-pipe/blob/8378e1d55de20e72eada0c50ad22c67671c4c39b/CMakeLists.txt",
+      "cmake_sha256": "22e89c37903dd3359bab877c143d0fb6bcb5681b7775cbe09ed48bf3eac1eadc",
+      "declared_license": "Apache-2.0",
+      "published_notice_sha256": {
+        "package/LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+      }
+    },
+    "bare-tcp@2.6.1": {
+      "origin": "npm",
+      "archive": "https://registry.npmjs.org/bare-tcp/-/bare-tcp-2.6.1.tgz",
+      "archive_integrity": "sha512-8f8UFP7O27gIGaVWJPysQ2am8LSD6YCuVSbnTbOrQjUD0RkWEZexvi2Q66P99MLxSephlyjoU0mLxWmozRJMnA==",
+      "attestations": "https://registry.npmjs.org/-/npm/v1/attestations/bare-tcp@2.6.1",
+      "workflow_source": "https://github.com/holepunchto/bare-tcp/blob/5ba63dea8844d3d39cf2a87a86e42130c32cf3a5/.github/workflows/publish.yml",
+      "workflow_run": "https://github.com/holepunchto/bare-tcp/actions/runs/33170848310/attempts/2",
+      "cmake_source": "https://github.com/holepunchto/bare-tcp/blob/5ba63dea8844d3d39cf2a87a86e42130c32cf3a5/CMakeLists.txt",
+      "cmake_sha256": "8075521a648e3765f66deda18d0db58e78c06e7c8caccc554d5498ac0bace27d",
+      "declared_license": "Apache-2.0",
+      "published_notice_sha256": {
+        "package/LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+      }
+    },
+    "bare-tls@3.2.0": {
+      "origin": "npm",
+      "archive": "https://registry.npmjs.org/bare-tls/-/bare-tls-3.2.0.tgz",
+      "archive_integrity": "sha512-aPdeROdlokqfaPhrLCxsdURV2pvxOfsM7zkWBaTXwUWLZyFSTXZyIJTiPamcMLdF9L7NtUzZ/CWvT4yj7HAhUw==",
+      "attestations": "https://registry.npmjs.org/-/npm/v1/attestations/bare-tls@3.2.0",
+      "workflow_source": "https://github.com/holepunchto/bare-tls/blob/01aee7c18954a242f80f751b5a22a77f96182007/.github/workflows/publish.yml",
+      "workflow_run": "https://github.com/holepunchto/bare-tls/actions/runs/40296222498/attempts/1",
+      "cmake_source": "https://github.com/holepunchto/bare-tls/blob/01aee7c18954a242f80f751b5a22a77f96182007/CMakeLists.txt",
+      "cmake_sha256": "f8ae84e1a36bc2ab97361abcea6508848e2c4a339444c2ed9d085e28e88a8b3c",
+      "direct_cmake_github_references": [
+        "github:google/boringssl#0.20260211.0"
+      ],
+      "declared_license": "Apache-2.0",
+      "published_notice_sha256": {
+        "package/LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+      }
+    },
+    "bare-tls@4.0.0": {
+      "origin": "npm",
+      "archive": "https://registry.npmjs.org/bare-tls/-/bare-tls-4.0.0.tgz",
+      "archive_integrity": "sha512-UR21jYB9vIMdhmCiNz24YXT8aisIv2ZpTt/kxg7sYPPXPSmPF9huHZOk/6hMXBLJF7ks41LFz5Siuh2m6s2NsQ==",
+      "attestations": "https://registry.npmjs.org/-/npm/v1/attestations/bare-tls@4.0.0",
+      "workflow_source": "https://github.com/holepunchto/bare-tls/blob/02ebc040992d45b493b039f3fc3fbddd6d8ff84c/.github/workflows/publish.yml",
+      "workflow_run": "https://github.com/holepunchto/bare-tls/actions/runs/43414093870/attempts/1",
+      "cmake_source": "https://github.com/holepunchto/bare-tls/blob/02ebc040992d45b493b039f3fc3fbddd6d8ff84c/CMakeLists.txt",
+      "cmake_sha256": "7dbc35f601bdfad00d3d47b63e304f3ac9d73f677c458fa77c357bd159cd4fbb",
+      "direct_cmake_github_references": [
+        "github:google/boringssl#0.20260211.0"
+      ],
+      "declared_license": "Apache-2.0",
+      "published_notice_sha256": {
+        "package/LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+      }
+    },
+    "bare-type@1.4.0": {
+      "origin": "npm",
+      "archive": "https://registry.npmjs.org/bare-type/-/bare-type-1.4.0.tgz",
+      "archive_integrity": "sha512-6anDbVGruQLK8m6zxlCPNkUuxXnzChT1aOmJbFRjEGn8MWZqviFP6vGi9NAnG8aRXyRAfXIGLlBJwYGa4Ylcug==",
+      "attestations": "https://registry.npmjs.org/-/npm/v1/attestations/bare-type@1.4.0",
+      "workflow_source": "https://github.com/holepunchto/bare-type/blob/fe0d873c9989d822a4ed9b0ed616ba8713284da2/.github/workflows/publish.yml",
+      "workflow_run": "https://github.com/holepunchto/bare-type/actions/runs/35832560281/attempts/1",
+      "cmake_source": "https://github.com/holepunchto/bare-type/blob/fe0d873c9989d822a4ed9b0ed616ba8713284da2/CMakeLists.txt",
+      "cmake_sha256": "f33898bb12b04aabf59c9dc4b42a2cb78478065bc84363a2f7112e9e2053a54c",
+      "declared_license": "Apache-2.0",
+      "published_notice_sha256": {
+        "package/LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+      }
+    },
+    "bare-url@2.5.6": {
+      "origin": "npm",
+      "archive": "https://registry.npmjs.org/bare-url/-/bare-url-2.5.6.tgz",
+      "archive_integrity": "sha512-iqkXHkW65De+BT14nHLiBFbNuJ/DdMrZaVNJ1IXPctpK6b1olUJ5Qmy8QBvwROajTiGztso2n82kFEvCsNG7Rg==",
+      "attestations": "https://registry.npmjs.org/-/npm/v1/attestations/bare-url@2.5.6",
+      "workflow_source": "https://github.com/holepunchto/bare-url/blob/194dd970681f64dd56897fb12dfa52eec1cfaf9b/.github/workflows/publish.yml",
+      "workflow_run": "https://github.com/holepunchto/bare-url/actions/runs/41810418338/attempts/1",
+      "cmake_source": "https://github.com/holepunchto/bare-url/blob/194dd970681f64dd56897fb12dfa52eec1cfaf9b/CMakeLists.txt",
+      "cmake_sha256": "32e247f9e5dfc2b7d3b36f212f648b37dada075189a75a48e17a180d5531ed35",
+      "direct_cmake_github_references": [
+        "github:holepunchto/libidna#1471406",
+        "github:holepunchto/libnormalize#0e81f65",
+        "github:holepunchto/libpunycode#e91ee34",
+        "github:holepunchto/liburl#2efedc5",
+        "github:holepunchto/libutf#a1ceca8"
+      ],
+      "declared_license": "Apache-2.0",
+      "published_notice_sha256": {
+        "package/LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+      }
+    },
+    "bare-url@2.5.7": {
+      "origin": "npm",
+      "archive": "https://registry.npmjs.org/bare-url/-/bare-url-2.5.7.tgz",
+      "archive_integrity": "sha512-pWAiECRdNYPJAXYKVOb4HuTQedQyRjtGBUu86kO/vOt4GM7e45PghHXQ/Erm5NumaDSWNBzehIfpc768esW7gA==",
+      "attestations": "https://registry.npmjs.org/-/npm/v1/attestations/bare-url@2.5.7",
+      "workflow_source": "https://github.com/holepunchto/bare-url/blob/e714c479f841bfb3974b19e6c8ea54d8eeff978b/.github/workflows/publish.yml",
+      "workflow_run": "https://github.com/holepunchto/bare-url/actions/runs/43386367851/attempts/1",
+      "cmake_source": "https://github.com/holepunchto/bare-url/blob/e714c479f841bfb3974b19e6c8ea54d8eeff978b/CMakeLists.txt",
+      "cmake_sha256": "ad8bdc75c064708826bf5e2582c62aee3197c477e7a3f539670129203c6ef1b7",
+      "direct_cmake_github_references": [
+        "github:holepunchto/libidna#071a545",
+        "github:holepunchto/libnormalize#bf5337f",
+        "github:holepunchto/libpunycode#35fc8e7",
+        "github:holepunchto/liburl#fe905f7",
+        "github:holepunchto/libutf#a7f9f6b"
+      ],
+      "declared_license": "Apache-2.0",
+      "published_notice_sha256": {
+        "package/LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+      }
+    },
+    "bare-zlib@1.4.1": {
+      "origin": "npm",
+      "archive": "https://registry.npmjs.org/bare-zlib/-/bare-zlib-1.4.1.tgz",
+      "archive_integrity": "sha512-CsnQl+XyLaUecB9/OUpjqmemung10M7J2UNXz+6NAVrZAI3HC9c5Kxw34aI0jaU9+gb2yUCD31hOrtPZlnE3bA==",
+      "attestations": "https://registry.npmjs.org/-/npm/v1/attestations/bare-zlib@1.4.1",
+      "workflow_source": "https://github.com/holepunchto/bare-zlib/blob/05950aa9005d64a05082532a519d8c09ff4d4989/.github/workflows/publish.yml",
+      "workflow_run": "https://github.com/holepunchto/bare-zlib/actions/runs/29072483420/attempts/1",
+      "cmake_source": "https://github.com/holepunchto/bare-zlib/blob/05950aa9005d64a05082532a519d8c09ff4d4989/CMakeLists.txt",
+      "cmake_sha256": "08c276d9fe02bdf01b2fe7021988dde11dbc539ea95f12da5917bd33b1936a0b",
+      "direct_cmake_github_references": [
+        "github:madler/zlib@1.3.2"
+      ],
+      "declared_license": "Apache-2.0",
+      "published_notice_sha256": {
+        "package/LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+      }
+    },
+    "com.github.holepunchto.bare-kit-kotlin:bare-kit-kotlin-android@v0.2.2": {
+      "origin": "verified-maven",
+      "archive": "bare-kit-kotlin-android-v0.2.2.aar",
+      "archive_integrity": "sha256:94311c7ec81682bdce3387961433b50f98b1e518598164cfa51ee3a999004c8e",
+      "build_source": "https://github.com/holepunchto/bare-kit-kotlin/blob/d7b3d2a1e1d49f15632767078598f355f3ec69e2/build.gradle.kts",
+      "host_source_status": "The Kotlin build normally downloads BareKit binaries. Qualify their native build and linked engine separately.",
+      "prebuild_url": "https://github.com/holepunchto/bare-kit-kotlin/releases/download/v0.2.2/prebuilds.zip",
+      "prebuild_sha256": "a694ba742926393bb4878ff606ee3e09c2ce7e30548e382f8112d29d807998d9",
+      "prebuild_member": "prebuilds/android/arm64-v8a/libbare-kit.so",
+      "prebuild_member_sha256": "590254e07151b8f888589c2a4a6aa1c51db0612ed716270df84e361f0da8f0bc"
+    },
+    "fs-native-extensions@1.5.3": {
+      "origin": "npm",
+      "archive": "https://registry.npmjs.org/fs-native-extensions/-/fs-native-extensions-1.5.3.tgz",
+      "archive_integrity": "sha512-pl39uoPqAdANcule683Wghiw3UlQc+tDagBtKT8ltKaK/Jxu9cDL5sMjca+4eTgrHnn3I7qRO5jPG/658GOsdg==",
+      "attestations": "https://registry.npmjs.org/-/npm/v1/attestations/fs-native-extensions@1.5.3",
+      "workflow_source": "https://github.com/holepunchto/fs-native-extensions/blob/8abcff878845fc0137360d76b1a821728ed8e0bf/.github/workflows/publish.yml",
+      "workflow_run": "https://github.com/holepunchto/fs-native-extensions/actions/runs/40836263737/attempts/1",
+      "cmake_source": "https://github.com/holepunchto/fs-native-extensions/blob/8abcff878845fc0137360d76b1a821728ed8e0bf/CMakeLists.txt",
+      "cmake_sha256": "bfde41457758ea5f4feae95b3cef462ca47958dcf496eddb41063a21d04cd81e",
+      "direct_cmake_github_references": [
+        "github:libuv/libuv@1.51.0"
+      ],
+      "declared_license": "Apache-2.0",
+      "published_notice_sha256": {
+        "package/LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+      }
+    },
+    "io.tether:qvac-sdk-android-speech@0.24.2": {
+      "origin": "built-from-pinned-sdk",
+      "archive": "qvac-sdk-android-speech-0.24.2.aar",
+      "archive_integrity": "sha256:db8e8ec005d5366e901760cda0f2b63e42aaa7d849f2cc0c7245f3214026b52d",
+      "source": "https://github.com/tetherto/qvac/tree/9d48978649988e0488e4c6e8b394a970a40ffa6e/packages/sdk-kotlin/android-barekit/src/main/cpp",
+      "patch_sha256": "4834c5170a9fca008433d18db57e2f6cdf3bc99daadc5eadc508ec8afa71b25c"
+    },
+    "quickbit-native@2.4.9": {
+      "origin": "npm",
+      "archive": "https://registry.npmjs.org/quickbit-native/-/quickbit-native-2.4.9.tgz",
+      "archive_integrity": "sha512-qATuRZw3TN5JajRZs02SlolPLutmUJ4kpxF7ZWdbLnWu0Ifl0XVD9H44JdT1T+HvRDdC9fZinXticJJ7+BR7hg==",
+      "attestations": "https://registry.npmjs.org/-/npm/v1/attestations/quickbit-native@2.4.9",
+      "workflow_source": "https://github.com/holepunchto/quickbit-native/blob/b5285a5c0e7d19dba197a2ad3e60bbab581bb2fb/.github/workflows/publish.yml",
+      "workflow_run": "https://github.com/holepunchto/quickbit-native/actions/runs/36005233093/attempts/1",
+      "cmake_source": "https://github.com/holepunchto/quickbit-native/blob/b5285a5c0e7d19dba197a2ad3e60bbab581bb2fb/CMakeLists.txt",
+      "cmake_sha256": "3b872c582357bbf6a0465a7ccfa83b13455d22dc95b545b2cd78354fb624cb79",
+      "direct_cmake_github_references": [
+        "github:holepunchto/libjstl#7e31e67",
+        "github:holepunchto/libquickbit#5ecf908"
+      ],
+      "declared_license": "Apache-2.0",
+      "published_notice_sha256": {
+        "package/LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+      }
+    },
+    "rabin-native@2.0.1": {
+      "origin": "npm",
+      "archive": "https://registry.npmjs.org/rabin-native/-/rabin-native-2.0.1.tgz",
+      "archive_integrity": "sha512-c728X0zScvjiGG8ps5TWahAKKIfW5ZrMsMtrnseL0WkJKvBz9K7rsoWjgBSvEsw/0nEjTJ+RxQ53Fy1VmbtVbw==",
+      "attestations": "https://registry.npmjs.org/-/npm/v1/attestations/rabin-native@2.0.1",
+      "workflow_source": "https://github.com/holepunchto/rabin-native/blob/a28ee84d0fc06b2cbb1187206edb466e5ac742ae/.github/workflows/publish.yml",
+      "workflow_run": "https://github.com/holepunchto/rabin-native/actions/runs/40530250317/attempts/1",
+      "cmake_source": "https://github.com/holepunchto/rabin-native/blob/a28ee84d0fc06b2cbb1187206edb466e5ac742ae/CMakeLists.txt",
+      "cmake_sha256": "c0e44ebc938378b30c2d5ddf12fd5931afbb8537e3c280818f994de4cdaaab32",
+      "direct_cmake_github_references": [
+        "github:holepunchto/librabin#2e4f70b"
+      ],
+      "declared_license": "Apache-2.0",
+      "published_notice_sha256": {
+        "package/LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+      }
+    },
+    "rocksdb-native@3.19.3": {
+      "origin": "npm",
+      "archive": "https://registry.npmjs.org/rocksdb-native/-/rocksdb-native-3.19.3.tgz",
+      "archive_integrity": "sha512-dd9hQLtB1Mj0+Rd7StnioSPZHoo1j4VXgr0ZRTU7/GHUTCtU9JBbLBCGxCyo+bx930gkAVEftk0TnWey6I1X0w==",
+      "attestations": "https://registry.npmjs.org/-/npm/v1/attestations/rocksdb-native@3.19.3",
+      "workflow_source": "https://github.com/holepunchto/rocksdb-native/blob/befe780af006a640d0dd3da84dba5fa75adda647/.github/workflows/publish.yml",
+      "workflow_run": "https://github.com/holepunchto/rocksdb-native/actions/runs/41081577782/attempts/1",
+      "cmake_source": "https://github.com/holepunchto/rocksdb-native/blob/befe780af006a640d0dd3da84dba5fa75adda647/CMakeLists.txt",
+      "cmake_sha256": "491d535b87fe9f72264aa8687cd4db98ca5a252152a35008ab80a4a4cd94e219",
+      "direct_cmake_github_references": [
+        "github:holepunchto/libjstl#7777016",
+        "github:holepunchto/librocksdb#94d4ba2"
+      ],
+      "declared_license": "Apache-2.0",
+      "published_notice_sha256": {
+        "package/LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+      }
+    },
+    "rocksdb-native@3.19.5": {
+      "origin": "npm",
+      "archive": "https://registry.npmjs.org/rocksdb-native/-/rocksdb-native-3.19.5.tgz",
+      "archive_integrity": "sha512-e7U5eHjQxc8OU25VJs93b9Qg9aMqIjAJZDrXRo9ORpD2bOkpLlVm4ZhE086L0uys/M4zupz3LlScqf+2LyGIsw==",
+      "attestations": "https://registry.npmjs.org/-/npm/v1/attestations/rocksdb-native@3.19.5",
+      "workflow_source": "https://github.com/holepunchto/rocksdb-native/blob/b8d81c5cf442a8140381e857964d70d20cae1a0f/.github/workflows/publish.yml",
+      "workflow_run": "https://github.com/holepunchto/rocksdb-native/actions/runs/43413159729/attempts/1",
+      "cmake_source": "https://github.com/holepunchto/rocksdb-native/blob/b8d81c5cf442a8140381e857964d70d20cae1a0f/CMakeLists.txt",
+      "cmake_sha256": "27946e06b8ddb4ad6cf42c3a2f71ed8e93d751e20311d89f4470c855afda4a0a",
+      "direct_cmake_github_references": [
+        "github:holepunchto/libjstl#7777016",
+        "github:holepunchto/librocksdb#2030346"
+      ],
+      "declared_license": "Apache-2.0",
+      "published_notice_sha256": {
+        "package/LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+      }
+    },
+    "simdle-native@1.3.10": {
+      "origin": "npm",
+      "archive": "https://registry.npmjs.org/simdle-native/-/simdle-native-1.3.10.tgz",
+      "archive_integrity": "sha512-fl1vIL4PcEyhMTgqnquYxAqeosr39rZKpKrUOoaPlPg3NjGj0rPzheUwS4/wEgbIkHx3xZ2PWFuvFksUFxbpyA==",
+      "attestations": "https://registry.npmjs.org/-/npm/v1/attestations/simdle-native@1.3.10",
+      "workflow_source": "https://github.com/holepunchto/simdle-native/blob/f40950b32928644a281a9ca92d0682923ff126e4/.github/workflows/publish.yml",
+      "workflow_run": "https://github.com/holepunchto/simdle-native/actions/runs/40536334151/attempts/1",
+      "cmake_source": "https://github.com/holepunchto/simdle-native/blob/f40950b32928644a281a9ca92d0682923ff126e4/CMakeLists.txt",
+      "cmake_sha256": "db6694feb63c7bb3aa105752d1421c3e735ecb26f35b91057f48caeed119c01b",
+      "direct_cmake_github_references": [
+        "github:holepunchto/libjstl#1890183",
+        "github:holepunchto/libsimdle#014ad4e"
+      ],
+      "declared_license": "Apache-2.0",
+      "published_notice_sha256": {
+        "package/LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+      }
+    },
+    "sodium-native@5.2.0": {
+      "origin": "npm",
+      "archive": "https://registry.npmjs.org/sodium-native/-/sodium-native-5.2.0.tgz",
+      "archive_integrity": "sha512-ntJqNSc9bWmWqcJkx8NA5eS0HUwQnmDlluUzoKCOQUWey8i7LXptk+E/qo2T2RPO9uK2br+3N0zYQme8qPXG+g==",
+      "attestations": "https://registry.npmjs.org/-/npm/v1/attestations/sodium-native@5.2.0",
+      "workflow_source": "https://github.com/holepunchto/sodium-native/blob/869dd2ce3073bf7e73f6cf6546659413dacc330d/.github/workflows/publish.yml",
+      "workflow_run": "https://github.com/holepunchto/sodium-native/actions/runs/38866871347/attempts/1",
+      "cmake_source": "https://github.com/holepunchto/sodium-native/blob/869dd2ce3073bf7e73f6cf6546659413dacc330d/CMakeLists.txt",
+      "cmake_sha256": "90c3718e83defee955426edf15464a3f000b796bec29198c5b514d54e37f68d4",
+      "direct_cmake_github_references": [
+        "github:holepunchto/libjstl#1890183",
+        "github:jedisct1/libsodium#79a59b7"
+      ],
+      "declared_license": "MIT",
+      "published_notice_sha256": {
+        "package/LICENSE": "d22e9fb4f2f5653f94293ca187811d1c115e3a79dc4f8c26707f37d5e477224a"
+      }
+    },
+    "sodium-native@5.2.1": {
+      "origin": "npm",
+      "archive": "https://registry.npmjs.org/sodium-native/-/sodium-native-5.2.1.tgz",
+      "archive_integrity": "sha512-F/8A2cvcWF1cxFa8Ipv39fWKx/DMmAfOXQETF0b4X2sdBtgZlR+E0Lqj3cFeZU9Z78Au20TFfJc2MUcqBR9eJA==",
+      "attestations": "https://registry.npmjs.org/-/npm/v1/attestations/sodium-native@5.2.1",
+      "workflow_source": "https://github.com/holepunchto/sodium-native/blob/ebf58d62342e651d89974e11ba271c5cfc888284/.github/workflows/publish.yml",
+      "workflow_run": "https://github.com/holepunchto/sodium-native/actions/runs/42695229338/attempts/1",
+      "cmake_source": "https://github.com/holepunchto/sodium-native/blob/ebf58d62342e651d89974e11ba271c5cfc888284/CMakeLists.txt",
+      "cmake_sha256": "90c3718e83defee955426edf15464a3f000b796bec29198c5b514d54e37f68d4",
+      "direct_cmake_github_references": [
+        "github:holepunchto/libjstl#1890183",
+        "github:jedisct1/libsodium#79a59b7"
+      ],
+      "declared_license": "MIT",
+      "published_notice_sha256": {
+        "package/LICENSE": "d22e9fb4f2f5653f94293ca187811d1c115e3a79dc4f8c26707f37d5e477224a"
+      }
+    },
+    "udx-native@1.22.2": {
+      "origin": "npm",
+      "archive": "https://registry.npmjs.org/udx-native/-/udx-native-1.22.2.tgz",
+      "archive_integrity": "sha512-59E2JluCQkNFECtihiUtPI2/H1B83p92pT4Bwa6EHhuvkDQNEsMtnNa0GN4M/5nqiKMVvqmugbA8ZhpnjHd89A==",
+      "attestations": "https://registry.npmjs.org/-/npm/v1/attestations/udx-native@1.22.2",
+      "workflow_source": "https://github.com/holepunchto/udx-native/blob/c183c120cedc980e43d59ed63057af5e9995df50/.github/workflows/publish.yml",
+      "workflow_run": "https://github.com/holepunchto/udx-native/actions/runs/44288313888/attempts/1",
+      "cmake_source": "https://github.com/holepunchto/udx-native/blob/c183c120cedc980e43d59ed63057af5e9995df50/CMakeLists.txt",
+      "cmake_sha256": "a3bc5bd50bf4b2a2e9a4a9ae9c3e95cf5d213085860089dad51fbb9b762bf48c",
+      "direct_cmake_github_references": [
+        "github:holepunchto/libjstl#7e31e67",
+        "github:holepunchto/libudx#040a316"
+      ],
+      "declared_license": "Apache-2.0",
+      "published_notice_sha256": {
+        "package/LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+      }
+    }
+  },
+  "libraries": [
+    {
+      "path": "lib/arm64-v8a/libbare-buffer.3.7.1.so",
+      "sha256": "fd659fcd4446adaa660d443e9468af4a50cda27ab78e48bc189bc44975f47a1a",
+      "input": "bare-buffer@3.7.1",
+      "archive_member": "package/prebuilds/android-arm64/bare-buffer.bare",
+      "member_sha256": "cae8293e0e18aa1b66de497ccd128094a0cb2c86faad733548e14e8b70a905cc",
+      "android_link": "bare-link@4.0.1",
+      "after_link_sha256": "fd659fcd4446adaa660d443e9468af4a50cda27ab78e48bc189bc44975f47a1a"
+    },
+    {
+      "path": "lib/arm64-v8a/libbare-buffer.3.7.2.so",
+      "sha256": "59342a62b5cefee35a39d0da37627e8148fbfc6dcbbb3f19c6edbe5e328d48ef",
+      "input": "bare-buffer@3.7.2",
+      "archive_member": "package/prebuilds/android-arm64/bare-buffer.bare",
+      "member_sha256": "ee0d8b7f986ba2b7bbe6e44c48a04a61421d6913b05af5b82e4151f353f77fe9",
+      "android_link": "bare-link@4.4.0",
+      "after_link_sha256": "939dc454d55134ddcaf425b635924988936cb26e2d5738feb84e5e0547bbb237",
+      "ndk_strip": "--strip-unneeded"
+    },
+    {
+      "path": "lib/arm64-v8a/libbare-cpu-info.0.1.1.so",
+      "sha256": "f7d7dff83c8fee9de38f8da8f72ae37ff1963d3e414e8db4d394d40c2697c78e",
+      "input": "bare-cpu-info@0.1.1",
+      "archive_member": "package/prebuilds/android-arm64/bare-cpu-info.bare",
+      "member_sha256": "bee8cc38ee73776e79406dcf7576eddb1d33be51accb0d3d732fc8d6135de988",
+      "android_link": "bare-link@4.4.0",
+      "after_link_sha256": "e278404ff962336ec2c51ae1697340a664bf1cc9a827bf107e00e310936d18de",
+      "ndk_strip": "--strip-unneeded"
+    },
+    {
+      "path": "lib/arm64-v8a/libbare-crypto.1.15.4.so",
+      "sha256": "091689b50aff066dcefc3712c952ff1d61cd3d43c08c83bb5a7e203c88f2c1ac",
+      "input": "bare-crypto@1.15.4",
+      "archive_member": "package/prebuilds/android-arm64/bare-crypto.bare",
+      "member_sha256": "35951e25193b748254a511b2ab802b80cd0bd7b134a33bbcef631a861624140e",
+      "android_link": "bare-link@4.4.0",
+      "after_link_sha256": "b65d5bc6ee38ca40def856ab0c379bc1c3f873e4a91874f58316875fba0d3098",
+      "ndk_strip": "--strip-unneeded"
+    },
+    {
+      "path": "lib/arm64-v8a/libbare-dns.2.3.1.so",
+      "sha256": "f71b622a2c4f08c2cb5c7ebceec29f38a3b7984537a2842317f1c47f98c41a94",
+      "input": "bare-dns@2.3.1",
+      "archive_member": "package/prebuilds/android-arm64/bare-dns.bare",
+      "member_sha256": "30c9972a73a82edd70399c6ecee512bbb3014a47e7ab4f33368c2693e698f85f",
+      "android_link": "bare-link@4.0.1",
+      "after_link_sha256": "f71b622a2c4f08c2cb5c7ebceec29f38a3b7984537a2842317f1c47f98c41a94"
+    },
+    {
+      "path": "lib/arm64-v8a/libbare-dns.2.3.2.so",
+      "sha256": "16d613e8d68ac510b0294169238544aa3f58358f3523127ac14b3df0a24de2d4",
+      "input": "bare-dns@2.3.2",
+      "archive_member": "package/prebuilds/android-arm64/bare-dns.bare",
+      "member_sha256": "7ded9277328d067182b33543e7688b2cc46d9bbf94cd4dc3b22710fd2835fc1c",
+      "android_link": "bare-link@4.4.0",
+      "after_link_sha256": "6099eaf6f4a77892fbcdf68dcd4998a9a22e4ff83c071efc4211e507964df3ad",
+      "ndk_strip": "--strip-unneeded"
+    },
+    {
+      "path": "lib/arm64-v8a/libbare-fs.4.8.4.so",
+      "sha256": "98948a61b33a1bed6c3a0cd85a4ddf93802c3b2fd1d83d14dc95314c9efa9459",
+      "input": "bare-fs@4.8.4",
+      "archive_member": "package/prebuilds/android-arm64/bare-fs.bare",
+      "member_sha256": "68bfa687eb1b77d16c84e74654821ccc65e0a998540e0f98e37ce8a9d61404e6",
+      "android_link": "bare-link@4.4.0",
+      "after_link_sha256": "bfb200b2199fc28a24af4d06a9722143018dd03695d89981d1c93a093ac13a97",
+      "ndk_strip": "--strip-unneeded"
+    },
+    {
+      "path": "lib/arm64-v8a/libbare-gpu-info.0.1.3.so",
+      "sha256": "1f3381bbf69905d4492b0a232f04769feae9f26cc7455fb8ba553b4be472292f",
+      "input": "bare-gpu-info@0.1.3",
+      "archive_member": "package/prebuilds/android-arm64/bare-gpu-info.bare",
+      "member_sha256": "98202211ccd2d17873605519477985af5d6b800562676f6309ea143c3ef41581",
+      "android_link": "bare-link@4.4.0",
+      "after_link_sha256": "448cdaa35773d0c76c0da735f189d10b0365416fb0489548f533dfa1a64a4350",
+      "ndk_strip": "--strip-unneeded"
+    },
+    {
+      "path": "lib/arm64-v8a/libbare-hrtime.2.1.2.so",
+      "sha256": "446bbb007e070280f60e191c8e63836450c10153e852519998ac48c1aa48c738",
+      "input": "bare-hrtime@2.1.2",
+      "archive_member": "package/prebuilds/android-arm64/bare-hrtime.bare",
+      "member_sha256": "b30976af73222862cbf2b43b37fce30a9704ab774c7bf32f4fb235bb51bc93c2",
+      "android_link": "bare-link@4.4.0",
+      "after_link_sha256": "df254867a743a917945f096f8f177f67d390cb51ca88dba8b12dba426804ddff",
+      "ndk_strip": "--strip-unneeded"
+    },
+    {
+      "path": "lib/arm64-v8a/libbare-inspect.3.1.10.so",
+      "sha256": "bb1b4d67a22a7e3cdd2050447eb241f405f231e4089625e63135702e6e4c6d3c",
+      "input": "bare-inspect@3.1.10",
+      "archive_member": "package/prebuilds/android-arm64/bare-inspect.bare",
+      "member_sha256": "ab35b9c005812ea77a2ba11c12ebdcf5b12e14e308e98dd29bec55beb037d297",
+      "android_link": "bare-link@4.0.1",
+      "after_link_sha256": "bb1b4d67a22a7e3cdd2050447eb241f405f231e4089625e63135702e6e4c6d3c"
+    },
+    {
+      "path": "lib/arm64-v8a/libbare-inspect.3.1.11.so",
+      "sha256": "c3aa11cc3a5554d9c2ff48a96f892042c754c7418d47c8d39a176cfa77af17cc",
+      "input": "bare-inspect@3.1.11",
+      "archive_member": "package/prebuilds/android-arm64/bare-inspect.bare",
+      "member_sha256": "91da7bf66352fa373b879c39be9b04e0a07ed9dd56480b6021bf7a8b70b05ad4",
+      "android_link": "bare-link@4.4.0",
+      "after_link_sha256": "4a6c72f1a0765c04ecae30d956093b4a9050bcdb9700b207af32e176f0a57cd8",
+      "ndk_strip": "--strip-unneeded"
+    },
+    {
+      "path": "lib/arm64-v8a/libbare-kit.so",
+      "sha256": "590254e07151b8f888589c2a4a6aa1c51db0612ed716270df84e361f0da8f0bc",
+      "input": "com.github.holepunchto.bare-kit-kotlin:bare-kit-kotlin-android@v0.2.2",
+      "archive_member": "jni/arm64-v8a/libbare-kit.so",
+      "member_sha256": "590254e07151b8f888589c2a4a6aa1c51db0612ed716270df84e361f0da8f0bc"
+    },
+    {
+      "path": "lib/arm64-v8a/libbare-os.3.9.4.so",
+      "sha256": "01a67da933896b31c09a898024d9ec748e50663a243e06d10332170dd149e1c5",
+      "input": "bare-os@3.9.4",
+      "archive_member": "package/prebuilds/android-arm64/bare-os.bare",
+      "member_sha256": "ab4fe69d8c7b2d1eafe4db68eb89dbdca463b46ecb8e851edaa3884424399148",
+      "android_link": "bare-link@4.4.0",
+      "after_link_sha256": "e44342922d8c26ee2930651a429dffb12aa90c132144a8c61e892c02981da23a",
+      "ndk_strip": "--strip-unneeded"
+    },
+    {
+      "path": "lib/arm64-v8a/libbare-path.3.1.2.so",
+      "sha256": "ea61d479e4bb38fcdcde758bab750d926cb6ab762a91dd339291ec63a5be2b4c",
+      "input": "bare-path@3.1.2",
+      "archive_member": "package/prebuilds/android-arm64/bare-path.bare",
+      "member_sha256": "9671c6d04bace38edbfce1348a08bd4a000e35598f9c7e9dc7b0f50863215437",
+      "android_link": "bare-link@4.0.1",
+      "after_link_sha256": "ea61d479e4bb38fcdcde758bab750d926cb6ab762a91dd339291ec63a5be2b4c"
+    },
+    {
+      "path": "lib/arm64-v8a/libbare-path.3.1.3.so",
+      "sha256": "e5d45ac373ebc0fffb27515a89493688e472ce278cc84087b108a4168a01bb6b",
+      "input": "bare-path@3.1.3",
+      "archive_member": "package/prebuilds/android-arm64/bare-path.bare",
+      "member_sha256": "f3c1395a5cab1ab8534d9a16c159f94afb43de415955eda70fcb9201a314934b",
+      "android_link": "bare-link@4.4.0",
+      "after_link_sha256": "74ebbd930fc6759bcae49e868a4140dc4bc1c9d099d9e6e665fe4643bb53ef33",
+      "ndk_strip": "--strip-unneeded"
+    },
+    {
+      "path": "lib/arm64-v8a/libbare-performance.2.1.1.so",
+      "sha256": "ffff3bf1a845ecdc27bb9322f6fd64b3b43c265a943173de0c2da12c71cf4144",
+      "input": "bare-performance@2.1.1",
+      "archive_member": "package/prebuilds/android-arm64/bare-performance.bare",
+      "member_sha256": "e4344f2f7495ac31ab61769d3dd991c849468aada4f48cd9d860e1e961154cb4",
+      "android_link": "bare-link@4.4.0",
+      "after_link_sha256": "062ab4ff23579e84df412022f6b912b5b84c3b0bd6af399293a35e8a22030633",
+      "ndk_strip": "--strip-unneeded"
+    },
+    {
+      "path": "lib/arm64-v8a/libbare-pipe.4.4.0.so",
+      "sha256": "91733b2e47c31cf61f0e0a7f51588e92a80d31cbf4ef93404aa2b73e7ad9e2a2",
+      "input": "bare-pipe@4.4.0",
+      "archive_member": "package/prebuilds/android-arm64/bare-pipe.bare",
+      "member_sha256": "f12889d3ed6140f8939180f4abe93290e61cf19c1547a26a7f52c2e4498d15cc",
+      "android_link": "bare-link@4.4.0",
+      "after_link_sha256": "03a3636d1792a5932f436456ef43a50d3651815fefda4d4ef06ce3f296c1404f",
+      "ndk_strip": "--strip-unneeded"
+    },
+    {
+      "path": "lib/arm64-v8a/libbare-tcp.2.6.1.so",
+      "sha256": "4ad1f519427e4340bc56eeaa3b0877f6dc16b53e89aaf6f89cd461f3d2c82b61",
+      "input": "bare-tcp@2.6.1",
+      "archive_member": "package/prebuilds/android-arm64/bare-tcp.bare",
+      "member_sha256": "8a49af76e0b743278f34a3309240f82a04df9c16a9ef4776e99782d652e27ed4",
+      "android_link": "bare-link@4.4.0",
+      "after_link_sha256": "b482183533b711928ab270e9d7d1014e04759bf98a894ad2e0ad6882e54acd33",
+      "ndk_strip": "--strip-unneeded"
+    },
+    {
+      "path": "lib/arm64-v8a/libbare-tls.3.2.0.so",
+      "sha256": "daade6bceb7049d4549718e632f87d83bee86518d25a3c56a4345c02eb7dc296",
+      "input": "bare-tls@3.2.0",
+      "archive_member": "package/prebuilds/android-arm64/bare-tls.bare",
+      "member_sha256": "3ee4ac7f1586e5ada7e752fd7d3a1238bd5c1398694d3a2c635a113711c71c9f",
+      "android_link": "bare-link@4.0.1",
+      "after_link_sha256": "daade6bceb7049d4549718e632f87d83bee86518d25a3c56a4345c02eb7dc296"
+    },
+    {
+      "path": "lib/arm64-v8a/libbare-tls.4.0.0.so",
+      "sha256": "fa7d6eaf60fdeab5d7f3a41922ce671ee44edb8b990b31e1ca9ff3a032a3350f",
+      "input": "bare-tls@4.0.0",
+      "archive_member": "package/prebuilds/android-arm64/bare-tls.bare",
+      "member_sha256": "498adac5aa3449df0121f0897c0b81eaa1bb6382372835b2248752fbe807a985",
+      "android_link": "bare-link@4.4.0",
+      "after_link_sha256": "9bbf06669546782ce9c727b0df8cc334314944f33c9e5d109bfb6cb000093bb1",
+      "ndk_strip": "--strip-unneeded"
+    },
+    {
+      "path": "lib/arm64-v8a/libbare-type.1.4.0.so",
+      "sha256": "28b2a0f3468ef65f4edefdc75f16fbbb1779b54dc5d02edbb697144a4ca8b283",
+      "input": "bare-type@1.4.0",
+      "archive_member": "package/prebuilds/android-arm64/bare-type.bare",
+      "member_sha256": "266872c7ce89f0ba86d686bf81625dab1d8c65357acc5080f35996bf29adf31c",
+      "android_link": "bare-link@4.4.0",
+      "after_link_sha256": "d0f516319323142570f7696aabc2449a5039f0c3fad2096ee00e98f2800864b3",
+      "ndk_strip": "--strip-unneeded"
+    },
+    {
+      "path": "lib/arm64-v8a/libbare-url.2.5.6.so",
+      "sha256": "8c25c7b117711f72ab40f3f8750694a1c09cc88270e2f33b4869d28cb0760785",
+      "input": "bare-url@2.5.6",
+      "archive_member": "package/prebuilds/android-arm64/bare-url.bare",
+      "member_sha256": "9db2564ce0baa62399eb19df6f0e1ab6ebd7d27c5275b063661a633a25e47235",
+      "android_link": "bare-link@4.0.1",
+      "after_link_sha256": "8c25c7b117711f72ab40f3f8750694a1c09cc88270e2f33b4869d28cb0760785"
+    },
+    {
+      "path": "lib/arm64-v8a/libbare-url.2.5.7.so",
+      "sha256": "6c9a6bcca2c39d17362a27f142aea621bf4c1aff50109ff67d1613fadeadd019",
+      "input": "bare-url@2.5.7",
+      "archive_member": "package/prebuilds/android-arm64/bare-url.bare",
+      "member_sha256": "5e47337f2b9b81e2d8f722804bee2d0952ddd2fe22d2adb7204f582129049ccb",
+      "android_link": "bare-link@4.4.0",
+      "after_link_sha256": "cf7369f0fabe3dd288c1274de42c9fc15751a22cabb398560c16b0e76daa55b3",
+      "ndk_strip": "--strip-unneeded"
+    },
+    {
+      "path": "lib/arm64-v8a/libbare-zlib.1.4.1.so",
+      "sha256": "0bf288b6f4422e124d34b2144ca27aff7507088bb6e01860bb23e7075739a4a2",
+      "input": "bare-zlib@1.4.1",
+      "archive_member": "package/prebuilds/android-arm64/bare-zlib.bare",
+      "member_sha256": "626cbf294460dd8052b72994dbf49095e9b11f6cb16b1ea6be1c26674e366d6e",
+      "android_link": "bare-link@4.4.0",
+      "after_link_sha256": "9dfce05fd5043346e71a8216a5f27bd0caa520b03178906d7da1597d3a4caef5",
+      "ndk_strip": "--strip-unneeded"
+    },
+    {
+      "path": "lib/arm64-v8a/libc++_shared.so",
+      "sha256": "c4c2fe5cbcb1fba0003a31fc7ab29a9bb12df6cc187ec45a806462540e83d93b",
+      "input": "Android NDK@29.0.14206865",
+      "archive_member": "sysroot/usr/lib/aarch64-linux-android/libc++_shared.so",
+      "member_sha256": "0c52cfab2df0d957d8b346a2bdc5ae8d71feca2591924d77e1cd724d5bf74352",
+      "ndk_strip": "--strip-unneeded"
+    },
+    {
+      "path": "lib/arm64-v8a/libfs-native-extensions.1.5.3.so",
+      "sha256": "3f7b34216aa3914a0c0afb440384dfeb6bacd01ee13bbdb8829b32538d285c56",
+      "input": "fs-native-extensions@1.5.3",
+      "archive_member": "package/prebuilds/android-arm64/fs-native-extensions.bare",
+      "member_sha256": "d8f529cd7148e8c8969e4c91b02015ddfd9a24a6a1dae03fd1fbc1d6817b61c3",
+      "android_link": "bare-link@4.4.0",
+      "after_link_sha256": "2f34418a7a4b8aa3ae8b93ac2646a2ee4b3d7c57f877d34dac47b642b14f3829",
+      "ndk_strip": "--strip-unneeded"
+    },
+    {
+      "path": "lib/arm64-v8a/libimage_processing_util_jni.so",
+      "sha256": "90e98f71d13a746edc1f12e9810d55061f77d2095d220239ec9ec6917dabffed",
+      "input": "androidx.camera:camera-core@1.7.0",
+      "archive_member": "jni/arm64-v8a/libimage_processing_util_jni.so",
+      "member_sha256": "90e98f71d13a746edc1f12e9810d55061f77d2095d220239ec9ec6917dabffed"
+    },
+    {
+      "path": "lib/arm64-v8a/libquickbit-native.2.4.9.so",
+      "sha256": "4e213fd8f6108ce390eb1d1c281685b9c3e56a72f038eefc0c72f1c08c34f4b7",
+      "input": "quickbit-native@2.4.9",
+      "archive_member": "package/prebuilds/android-arm64/quickbit-native.bare",
+      "member_sha256": "1d0b90508613f6050e00afae83e59ccf67bb711aa491552b006f996081d9c076",
+      "android_link": "bare-link@4.4.0",
+      "after_link_sha256": "87b1253673c5e2e6777f4b5a15e0a9a9857dea21051120c0eacca5b5b94d0040",
+      "ndk_strip": "--strip-unneeded"
+    },
+    {
+      "path": "lib/arm64-v8a/libqvac-ggml-cpu-android_armv8.0_1.so",
+      "sha256": "a362a5400a7283d763930131f3464d008dd719ff7a05523ac120d7e3d10e27e1",
+      "input": "@qvac/fabric-android-arm64@0.29.2",
+      "archive_member": "package/prebuilds/android-arm64/qvac__fabric-android-arm64/libqvac-ggml-cpu-android_armv8.0_1.so",
+      "member_sha256": "b954bc45a9e1d9337e6e91b89e59bee9c4f4efa36aeed5ee5dedb9d437143aa6",
+      "ndk_strip": "--strip-unneeded"
+    },
+    {
+      "path": "lib/arm64-v8a/libqvac-ggml-cpu-android_armv8.2_1.so",
+      "sha256": "402227315a42f3965f47ba40ed7f5ecddcbe62e349d9405ec9fbe8d8e9d5f8ba",
+      "input": "@qvac/fabric-android-arm64@0.29.2",
+      "archive_member": "package/prebuilds/android-arm64/qvac__fabric-android-arm64/libqvac-ggml-cpu-android_armv8.2_1.so",
+      "member_sha256": "01a88d79bf68774c10c1d283a28d7d4ee3acd0940254b0296c580ce1e845b700",
+      "ndk_strip": "--strip-unneeded"
+    },
+    {
+      "path": "lib/arm64-v8a/libqvac-ggml-cpu-android_armv8.2_2.so",
+      "sha256": "359363765c0efd4e176ca1f53970d16680d5928ed384a8b1cd09d8818be6a92b",
+      "input": "@qvac/fabric-android-arm64@0.29.2",
+      "archive_member": "package/prebuilds/android-arm64/qvac__fabric-android-arm64/libqvac-ggml-cpu-android_armv8.2_2.so",
+      "member_sha256": "e7ead2b82f4356d3c0d15a3df0f0cbbcb3b0f0d3b36f34284ad81abec5e05a9e",
+      "ndk_strip": "--strip-unneeded"
+    },
+    {
+      "path": "lib/arm64-v8a/libqvac-ggml-cpu-android_armv8.6_1.so",
+      "sha256": "793cbb3bf44290381ff3c05469790552ae6567d7a904194b1d666b3be375b034",
+      "input": "@qvac/fabric-android-arm64@0.29.2",
+      "archive_member": "package/prebuilds/android-arm64/qvac__fabric-android-arm64/libqvac-ggml-cpu-android_armv8.6_1.so",
+      "member_sha256": "64f748252eb54c7ae610d023e52038c3bf8592364d6ac178e2d3cae471c52869",
+      "ndk_strip": "--strip-unneeded"
+    },
+    {
+      "path": "lib/arm64-v8a/libqvac-ggml-cpu-android_armv9.0_1.so",
+      "sha256": "b774baa3ba6ca242bd86b9524d5d816b5f0c14eb6da75527b9227c497ec73524",
+      "input": "@qvac/fabric-android-arm64@0.29.2",
+      "archive_member": "package/prebuilds/android-arm64/qvac__fabric-android-arm64/libqvac-ggml-cpu-android_armv9.0_1.so",
+      "member_sha256": "2d24e9107dcc39e29fa9d2a9257d612d86143333fd4c3f7160decdc7ea3b4ae4",
+      "ndk_strip": "--strip-unneeded"
+    },
+    {
+      "path": "lib/arm64-v8a/libqvac-ggml-cpu-android_armv9.2_1.so",
+      "sha256": "41ed14d340e53a1850ecee66d9dbade95abf54026e161d369623cf4ebd1fd6b7",
+      "input": "@qvac/fabric-android-arm64@0.29.2",
+      "archive_member": "package/prebuilds/android-arm64/qvac__fabric-android-arm64/libqvac-ggml-cpu-android_armv9.2_1.so",
+      "member_sha256": "b6a52b329495d7c982eb95f744a00cabd21f11928f34057ad0745f14425518a5",
+      "ndk_strip": "--strip-unneeded"
+    },
+    {
+      "path": "lib/arm64-v8a/libqvac-ggml-cpu-android_armv9.2_2.so",
+      "sha256": "a138ebd7c4d92cd41e2678a77c7e4ad5c54340fe3931a5afb72a7dcd06e22367",
+      "input": "@qvac/fabric-android-arm64@0.29.2",
+      "archive_member": "package/prebuilds/android-arm64/qvac__fabric-android-arm64/libqvac-ggml-cpu-android_armv9.2_2.so",
+      "member_sha256": "621a22e0794b68d13c7be84edb633d43cfd4cd0a6798332ab626d4814ca3fb2a",
+      "ndk_strip": "--strip-unneeded"
+    },
+    {
+      "path": "lib/arm64-v8a/libqvac-ggml-opencl.so",
+      "sha256": "7be4e1637dbe075d49534c851d7ce9967cc66e449edbb36bec7618d0024954b9",
+      "input": "@qvac/fabric-android-arm64@0.29.2",
+      "archive_member": "package/prebuilds/android-arm64/qvac__fabric-android-arm64/libqvac-ggml-opencl.so",
+      "member_sha256": "b1106d44b414356cd4848e50d8d0a1f178baa195549578902ec1062d5c142e3f",
+      "ndk_strip": "--strip-unneeded"
+    },
+    {
+      "path": "lib/arm64-v8a/libqvac-ggml-rpc.so",
+      "sha256": "cc93e6ef6725550c3921a92de474ffb6be38f4c479f742859a3301607236a779",
+      "input": "@qvac/fabric-android-arm64@0.29.2",
+      "archive_member": "package/prebuilds/android-arm64/qvac__fabric-android-arm64/libqvac-ggml-rpc.so",
+      "member_sha256": "f60523c13e26715ac7d07af06361a4af7d4a0915125d12c869fcb7444a11ca4f",
+      "ndk_strip": "--strip-unneeded"
+    },
+    {
+      "path": "lib/arm64-v8a/libqvac-ggml-vulkan.so",
+      "sha256": "13850a362ec2a63ce60199cbd9965f88081a6b32087180d3953355cbc42db4e4",
+      "input": "@qvac/fabric-android-arm64@0.29.2",
+      "archive_member": "package/prebuilds/android-arm64/qvac__fabric-android-arm64/libqvac-ggml-vulkan.so",
+      "member_sha256": "1cb2566d80ee546438dca3648187103cde2b15fbff5d94e103558a9d8a6857c7",
+      "ndk_strip": "--strip-unneeded"
+    },
+    {
+      "path": "lib/arm64-v8a/libqvac-kotlin-runtime.so",
+      "sha256": "c21e97bcc6656ba5dba78eb69951f4e0934ccd500e2823eb35a80d945d6a6925",
+      "input": "io.tether:qvac-sdk-android-speech@0.24.2",
+      "archive_member": "jni/arm64-v8a/libqvac-kotlin-runtime.so",
+      "member_sha256": "c21e97bcc6656ba5dba78eb69951f4e0934ccd500e2823eb35a80d945d6a6925"
+    },
+    {
+      "path": "lib/arm64-v8a/libqvac-speech-ggml-cpu-android_armv8.0_1.so",
+      "sha256": "682289ade3ac595e0a7f7807e5c9a8577cfd574c6726de7bef2a06cce344279f",
+      "input": "@qvac/asr-ggml-android-arm64@0.12.1",
+      "archive_member": "package/prebuilds/android-arm64/qvac__asr-ggml-android-arm64/libqvac-speech-ggml-cpu-android_armv8.0_1.so",
+      "member_sha256": "0f521081905db987a0388b4063bd2901f249a8a658224fc7efabb20f22f591a6",
+      "ndk_strip": "--strip-unneeded"
+    },
+    {
+      "path": "lib/arm64-v8a/libqvac-speech-ggml-cpu-android_armv8.2_1.so",
+      "sha256": "342d867bc2b3f7242c2e5b611930212259c9e5aac00705d85184362f8a3953b5",
+      "input": "@qvac/asr-ggml-android-arm64@0.12.1",
+      "archive_member": "package/prebuilds/android-arm64/qvac__asr-ggml-android-arm64/libqvac-speech-ggml-cpu-android_armv8.2_1.so",
+      "member_sha256": "a03ca7364d7176922fc26574bfad0140a24e3ff0866052770f67b914cf4ac647",
+      "ndk_strip": "--strip-unneeded"
+    },
+    {
+      "path": "lib/arm64-v8a/libqvac-speech-ggml-cpu-android_armv8.2_2.so",
+      "sha256": "25bd4ed259741de37514d8d7cc9b88884366191c268b6d40c8347269c9df3e9a",
+      "input": "@qvac/asr-ggml-android-arm64@0.12.1",
+      "archive_member": "package/prebuilds/android-arm64/qvac__asr-ggml-android-arm64/libqvac-speech-ggml-cpu-android_armv8.2_2.so",
+      "member_sha256": "d5e8ec432ff3700f0d305903a5556d69e2a2aee47bcc477fb8eae3e2af1e6c95",
+      "ndk_strip": "--strip-unneeded"
+    },
+    {
+      "path": "lib/arm64-v8a/libqvac-speech-ggml-cpu-android_armv8.6_1.so",
+      "sha256": "76106a1f3539eb2d55ac1edfc95a5c5ba57dd23d32e48185a7bb92140a5f5b60",
+      "input": "@qvac/asr-ggml-android-arm64@0.12.1",
+      "archive_member": "package/prebuilds/android-arm64/qvac__asr-ggml-android-arm64/libqvac-speech-ggml-cpu-android_armv8.6_1.so",
+      "member_sha256": "8e929eac599a39c261ed8f6829e9111c41b871d2e2046a26e8fe202b019025a0",
+      "ndk_strip": "--strip-unneeded"
+    },
+    {
+      "path": "lib/arm64-v8a/libqvac-speech-ggml-cpu-android_armv9.0_1.so",
+      "sha256": "20b215ba7a2eb4a9f3c1f3334caedd414bf203ce46f69a5c71cb33eafacd303f",
+      "input": "@qvac/asr-ggml-android-arm64@0.12.1",
+      "archive_member": "package/prebuilds/android-arm64/qvac__asr-ggml-android-arm64/libqvac-speech-ggml-cpu-android_armv9.0_1.so",
+      "member_sha256": "bce066f3c723cfd0267db46e9dc6b069f535cbabe2776ddc99806dc850ee2d04",
+      "ndk_strip": "--strip-unneeded"
+    },
+    {
+      "path": "lib/arm64-v8a/libqvac-speech-ggml-cpu-android_armv9.2_1.so",
+      "sha256": "499f22857a9a807d8349d59ea582032c2e77d295aa37adb0430fa7cc968e281a",
+      "input": "@qvac/asr-ggml-android-arm64@0.12.1",
+      "archive_member": "package/prebuilds/android-arm64/qvac__asr-ggml-android-arm64/libqvac-speech-ggml-cpu-android_armv9.2_1.so",
+      "member_sha256": "c0125d57af8f875256af124e1dd8c76c8967b6cef4c8e5d0f4d9b861ce581ec8",
+      "ndk_strip": "--strip-unneeded"
+    },
+    {
+      "path": "lib/arm64-v8a/libqvac-speech-ggml-cpu-android_armv9.2_2.so",
+      "sha256": "0ea0881d165fdacdf7df969d796aab8eca3f38d663d2e6f9ce43dddc3c22413b",
+      "input": "@qvac/asr-ggml-android-arm64@0.12.1",
+      "archive_member": "package/prebuilds/android-arm64/qvac__asr-ggml-android-arm64/libqvac-speech-ggml-cpu-android_armv9.2_2.so",
+      "member_sha256": "b9b19c7a4c4b62c1d01da00cadf54d10620a8962557be3bc19805b068fcefd75",
+      "ndk_strip": "--strip-unneeded"
+    },
+    {
+      "path": "lib/arm64-v8a/libqvac-speech-ggml-opencl.so",
+      "sha256": "4c17e332dbef146acd4965185d812cbf8fb0e786f24ce2fe1e31ffad4aad940d",
+      "input": "@qvac/asr-ggml-android-arm64@0.12.1",
+      "archive_member": "package/prebuilds/android-arm64/qvac__asr-ggml-android-arm64/libqvac-speech-ggml-opencl.so",
+      "member_sha256": "5a9a1ef8eb3fd192bfdbffb2c4ca80ef2ef4be7e6943a965c3b412f40e791a17",
+      "ndk_strip": "--strip-unneeded"
+    },
+    {
+      "path": "lib/arm64-v8a/libqvac-speech-ggml-vulkan.so",
+      "sha256": "d2989656e67760d0b14a7dda3a02d41eb7c260127075214d40ef4cedfeb7d2ae",
+      "input": "@qvac/asr-ggml-android-arm64@0.12.1",
+      "archive_member": "package/prebuilds/android-arm64/qvac__asr-ggml-android-arm64/libqvac-speech-ggml-vulkan.so",
+      "member_sha256": "81577c67fb2932a6493b0357cbdcc19334e55debe395e06b1e7691474d24acd7",
+      "ndk_strip": "--strip-unneeded"
+    },
+    {
+      "path": "lib/arm64-v8a/libqvac__asr-ggml-android-arm64.0.12.1.so",
+      "sha256": "557bd5cf0b32a159d0bb04188873d3e810281262e053613e4a9ad1c39c23fa31",
+      "input": "@qvac/asr-ggml-android-arm64@0.12.1",
+      "archive_member": "package/prebuilds/android-arm64/qvac__asr-ggml-android-arm64.bare",
+      "member_sha256": "9ccf901c0d70fe5648dc8677ddc0dbdd9d0b7edde1e54be0c4a15c8ad290da00",
+      "android_link": "bare-link@4.4.0",
+      "after_link_sha256": "d29215f5dec1cf6b46511e59fa4a96a774ef617d8f798fd1957c17bf0f28fc46",
+      "ndk_strip": "--strip-unneeded"
+    },
+    {
+      "path": "lib/arm64-v8a/libqvac__fabric-android-arm64.0.29.2.so",
+      "sha256": "5f7812a367b6be45c469f23a195b4e37ab1bd0c937ec1d009856994572d0ec4d",
+      "input": "@qvac/fabric-android-arm64@0.29.2",
+      "archive_member": "package/prebuilds/android-arm64/qvac__fabric-android-arm64.bare",
+      "member_sha256": "cb6427e8b5cc6089e9d4d3d592f141ed26be29fc8355456fc6e32fbd1a730fb7",
+      "android_link": "bare-link@4.4.0",
+      "after_link_sha256": "d21533e13f8597ed9b539ec2a0dc594c8546f169ec33494ed367b5dc98fb54e4",
+      "ndk_strip": "--strip-unneeded"
+    },
+    {
+      "path": "lib/arm64-v8a/libqvac__llm-llamacpp.0.70.1.so",
+      "sha256": "fb5d7a1a3fbde5aeef61257461cb59f3032d69c6cf55d56d5f99d6b99125b33f",
+      "input": "@qvac/llm-llamacpp@0.70.1",
+      "archive_member": "package/prebuilds/android-arm64/qvac__llm-llamacpp.bare",
+      "member_sha256": "21d69cec456dcd5461ae14cafbac9d2cdaa234897e0d9c011557857e15698c2d",
+      "android_link": "bare-link@4.4.0",
+      "after_link_sha256": "d046ad51068032f27a64366208e58abe124e43eaf119e616a321e1e036130883",
+      "ndk_strip": "--strip-unneeded"
+    },
+    {
+      "path": "lib/arm64-v8a/libqvac__translation-nmtcpp.0.25.1.so",
+      "sha256": "46801c64590e9115b3ded1d467e12066c65baeb45c40e17b7e9040a5da0a5eb8",
+      "input": "@qvac/translation-nmtcpp@0.25.1",
+      "archive_member": "package/prebuilds/android-arm64/qvac__translation-nmtcpp.bare",
+      "member_sha256": "b094518115331360bd09593724f2919db07f2bb95c991587704644c6a81e8147",
+      "android_link": "bare-link@4.4.0",
+      "after_link_sha256": "63301fc7e728deb2a9ab5e1cfab7ddee8631d38453c089301fa0bef6d6664d24",
+      "ndk_strip": "--strip-unneeded"
+    },
+    {
+      "path": "lib/arm64-v8a/librabin-native.2.0.1.so",
+      "sha256": "c0f3d729f3bc11f550dccb6211199ed149536c9fd3bda53f4a9c898aa68f2c80",
+      "input": "rabin-native@2.0.1",
+      "archive_member": "package/prebuilds/android-arm64/rabin-native.bare",
+      "member_sha256": "2dcf3f6f8a3237b885eb27d7b81bfe776a047a2ffeb87fddecc88d5999f6f40a",
+      "android_link": "bare-link@4.4.0",
+      "after_link_sha256": "d76288e188f39abc5b968194600cac417ae390727694825c91d2779ff9f7c023",
+      "ndk_strip": "--strip-unneeded"
+    },
+    {
+      "path": "lib/arm64-v8a/librocksdb-native.3.19.3.so",
+      "sha256": "c0520900adfcc4d8470c98cebaa07f16c84b2388845ac87d68985384ed6b7405",
+      "input": "rocksdb-native@3.19.3",
+      "archive_member": "package/prebuilds/android-arm64/rocksdb-native.bare",
+      "member_sha256": "7fbcfa200ab37a5d6975cd008b39fb336b10f6b1744246b43853d396a5d1a84b",
+      "android_link": "bare-link@4.0.1",
+      "after_link_sha256": "c0520900adfcc4d8470c98cebaa07f16c84b2388845ac87d68985384ed6b7405"
+    },
+    {
+      "path": "lib/arm64-v8a/librocksdb-native.3.19.5.so",
+      "sha256": "de0f6d5fb4abafecc7edaee43cba864ab9f2c2142a9dce274ec5146f219047f1",
+      "input": "rocksdb-native@3.19.5",
+      "archive_member": "package/prebuilds/android-arm64/rocksdb-native.bare",
+      "member_sha256": "b2737578a41fe30f9e35873de98defc4a5962614b02da9b70b9bceb92a6234c7",
+      "android_link": "bare-link@4.4.0",
+      "after_link_sha256": "379a08963c6039a6d416c359812ebc22a6229271ffa2423a6604709ac6845a47",
+      "ndk_strip": "--strip-unneeded"
+    },
+    {
+      "path": "lib/arm64-v8a/libsimdle-native.1.3.10.so",
+      "sha256": "9087235e0f577edd70682e1abf88bd79454d38d3c1866c812abedce2b86b0480",
+      "input": "simdle-native@1.3.10",
+      "archive_member": "package/prebuilds/android-arm64/simdle-native.bare",
+      "member_sha256": "ec3a43f585cc422023792d21f220fc864a2277ea66cdbd657ed4c72c0f7f5ca6",
+      "android_link": "bare-link@4.4.0",
+      "after_link_sha256": "096486e8936669a72a39b064df6a29371ee25858f98167d30edd28a5dc7eb0e5",
+      "ndk_strip": "--strip-unneeded"
+    },
+    {
+      "path": "lib/arm64-v8a/libsodium-native.5.2.0.so",
+      "sha256": "6c71689b0da3e4e999d0969cb798107ec28374390e7382162ed121c1ebbcf127",
+      "input": "sodium-native@5.2.0",
+      "archive_member": "package/prebuilds/android-arm64/sodium-native.bare",
+      "member_sha256": "774e666bb9b918a620c348c9e54be6ce8f0124a015b86346ca9f8b6313a5cc94",
+      "android_link": "bare-link@4.0.1",
+      "after_link_sha256": "6c71689b0da3e4e999d0969cb798107ec28374390e7382162ed121c1ebbcf127"
+    },
+    {
+      "path": "lib/arm64-v8a/libsodium-native.5.2.1.so",
+      "sha256": "e9a046967597e1aabc503f300cb1eb1f69f16c03c0744a660bcc27a96061acd0",
+      "input": "sodium-native@5.2.1",
+      "archive_member": "package/prebuilds/android-arm64/sodium-native.bare",
+      "member_sha256": "315d7483a335ee63b4ea472853fba0a45a03092e8d3849f93ab98dee04d5325e",
+      "android_link": "bare-link@4.4.0",
+      "after_link_sha256": "644b51d6a3599d5aa2da097561c085aa1ede5710b05a7db8239bb86e9ff560f6",
+      "ndk_strip": "--strip-unneeded"
+    },
+    {
+      "path": "lib/arm64-v8a/libsurface_util_jni.so",
+      "sha256": "afc5380aa70fd952f414750e95638ebe370325583319f551d9b1ac33252f217f",
+      "input": "androidx.camera:camera-core@1.7.0",
+      "archive_member": "jni/arm64-v8a/libsurface_util_jni.so",
+      "member_sha256": "afc5380aa70fd952f414750e95638ebe370325583319f551d9b1ac33252f217f"
+    },
+    {
+      "path": "lib/arm64-v8a/libudx-native.1.22.2.so",
+      "sha256": "3cc5e29a11df91965b3d90e5465093e42370a02122c69f8b8acad81f6ad120a3",
+      "input": "udx-native@1.22.2",
+      "archive_member": "package/prebuilds/android-arm64/udx-native.bare",
+      "member_sha256": "42c0e3a8cf83f8cfaa78927cc5febbbbcfff995dac9e8611ba43c55cb4745d03",
+      "android_link": "bare-link@4.4.0",
+      "after_link_sha256": "c62bfd5e41943e14d2f1c8051f955d36320f87cf98a128dd7df2eebe2bcb5d83",
+      "ndk_strip": "--strip-unneeded"
+    }
+  ],
+  "measurement": "Incoming binary origin and packaging transformation for each shipped ELF. The npm provenance records identify the publication workflows. The CMake Git references are direct text matches, not a complete native dependency closure.",
+  "linkers": {
+    "bare-link@4.4.0": "sha512-sNUyb+8WkD9pJBeueojne51Vm2QVCn3guYYEJx1f5VAFOeb1sSUGZRxOFZB56mIwYBYm7Hs38mde/Gzef3CExQ==",
+    "bare-link@4.0.1": "sha512-b8nMnBmC7rfOGakjfDrDJwgQGSey86x3OH2CA6Bu2FepCx/gy0PZzrwEViaW8+90JJz2T4r6o3QtxRebLL2n8Q=="
+  },
+  "public_commits_for_abbreviated_fetch_references": {
+    "github:holepunchto/libbase64#078ad06": "https://github.com/holepunchto/libbase64/commit/078ad06fd7edf45d4d5719b44d5af07941e96c1e",
+    "github:holepunchto/libbase64#f466fb8": "https://github.com/holepunchto/libbase64/commit/f466fb843515702bd90b6d98f377695c6d0641c7",
+    "github:holepunchto/libcpuinfo#87b0dd6": "https://github.com/holepunchto/libcpuinfo/commit/87b0dd618a10c650aaf10c27d8649432c8e6c094",
+    "github:holepunchto/libgpuinfo#dc05926": "https://github.com/holepunchto/libgpuinfo/commit/dc059261b10b7b70a421fff1e7161588b39886c9",
+    "github:holepunchto/libhex#5611279": "https://github.com/holepunchto/libhex/commit/56112798392af97ebdd007eefe6a27d54fb14d7f",
+    "github:holepunchto/libhex#a4a2c84": "https://github.com/holepunchto/libhex/commit/a4a2c8437788bf1fb384257a016d252a954b5bed",
+    "github:holepunchto/libidna#071a545": "https://github.com/holepunchto/libidna/commit/071a5453dcd76904363a6c4eb1e0f8803ff94950",
+    "github:holepunchto/libidna#1471406": "https://github.com/holepunchto/libidna/commit/1471406e1d6c36d08c71c750503536a1fb30820f",
+    "github:holepunchto/libintrusive#3903632": "https://github.com/holepunchto/libintrusive/commit/3903632b7a6d1b7b8b627d0b4f80158322e1f7e5",
+    "github:holepunchto/libjstl#1890183": "https://github.com/holepunchto/libjstl/commit/189018323a9ac6700ab7fdde76d3f53812e56b2b",
+    "github:holepunchto/libjstl#7777016": "https://github.com/holepunchto/libjstl/commit/77770164612fe05adf5ba04d6b0173fabb137ffe",
+    "github:holepunchto/libjstl#7e31e67": "https://github.com/holepunchto/libjstl/commit/7e31e679408eccad8a925eb29a2f1f6da97aae82",
+    "github:holepunchto/libnormalize#0e81f65": "https://github.com/holepunchto/libnormalize/commit/0e81f658ac4a90d129b2e9544b33c28d30b58301",
+    "github:holepunchto/libnormalize#bf5337f": "https://github.com/holepunchto/libnormalize/commit/bf5337f52b220411218d8828a8899ac219923c38",
+    "github:holepunchto/libpunycode#35fc8e7": "https://github.com/holepunchto/libpunycode/commit/35fc8e71fc1e8997791e66378a0b4129e1852159",
+    "github:holepunchto/libpunycode#e91ee34": "https://github.com/holepunchto/libpunycode/commit/e91ee3436933812ebc4bd9b80d2dc814648de855",
+    "github:holepunchto/libquickbit#5ecf908": "https://github.com/holepunchto/libquickbit/commit/5ecf90893fab9ad0a35b3bb96eeaf811a6ed1ee5",
+    "github:holepunchto/librabin#2e4f70b": "https://github.com/holepunchto/librabin/commit/2e4f70b8fa4b16cb52df525f4dc07e40fbbc150e",
+    "github:holepunchto/librocksdb#2030346": "https://github.com/holepunchto/librocksdb/commit/2030346d13cf5f696d9c87a8f3614862f06c6861",
+    "github:holepunchto/librocksdb#94d4ba2": "https://github.com/holepunchto/librocksdb/commit/94d4ba2357f0aa02a24e37d51c5a64f902460baa",
+    "github:holepunchto/libsimdle#014ad4e": "https://github.com/holepunchto/libsimdle/commit/014ad4ec6e81063632b57178f15afa8b6f5f0ebc",
+    "github:holepunchto/libudx#040a316": "https://github.com/holepunchto/libudx/commit/040a316f300aa47ed5223de53eea91d90d00748b",
+    "github:holepunchto/liburl#2efedc5": "https://github.com/holepunchto/liburl/commit/2efedc577aaece7f5cce304684a9d59cc6faa5f9",
+    "github:holepunchto/liburl#fe905f7": "https://github.com/holepunchto/liburl/commit/fe905f73b6fdc52132eea384c4533ce7aae18856",
+    "github:holepunchto/libutf#a1ceca8": "https://github.com/holepunchto/libutf/commit/a1ceca805768bba57aa80d5c1261e1cf92b59a26",
+    "github:holepunchto/libutf#a7f9f6b": "https://github.com/holepunchto/libutf/commit/a7f9f6b62d9b7ecf3c9c382aa0d50e06556239d8",
+    "github:holepunchto/libutf#dca86e6": "https://github.com/holepunchto/libutf/commit/dca86e6b11b5439db2b507b033ce7443d6fc08c9",
+    "github:jedisct1/libsodium#79a59b7": "https://github.com/jedisct1/libsodium/commit/79a59b7a0ace344ccf02e82e8609c88974e76a3b"
+  }
+}

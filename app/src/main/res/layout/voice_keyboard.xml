@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:orientation="vertical" android:padding="@dimen/keyboard_padding"
+    android:background="@color/keyboard_background" android:layoutDirection="ltr">
+    <org.example.qvackeyboard.settings.AdaptiveKeyboardToolbar android:layout_width="match_parent" android:layout_height="wrap_content">
+        <org.example.qvackeyboard.settings.CompactSpinner android:id="@+id/keyboard_flow" android:layout_width="wrap_content" android:layout_height="48dp" android:contentDescription="@string/keyboard_flow" android:tooltipText="@string/action_picker_help" />
+        <LinearLayout android:id="@+id/keyboard_parameters" android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="vertical" />
+        <LinearLayout android:id="@+id/keyboard_secondary_actions" android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal">
+            <ToggleButton android:id="@+id/keyboard_polish" style="@style/KeyboardToolbarButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minHeight="48dp" android:textOn="@string/keyboard_polish" android:textOff="@string/keyboard_polish" android:contentDescription="@string/keyboard_polish_next" android:tooltipText="@string/polish_help" />
+            <Button android:id="@+id/keyboard_settings" style="@style/KeyboardToolbarButton" android:layout_width="48dp" android:layout_height="48dp" android:background="@drawable/keyboard_settings" android:contentDescription="@string/keyboard_settings" />
+        </LinearLayout>
+        <Button android:id="@+id/keyboard_cancel" style="@style/KeyboardToolbarButton" android:layout_width="48dp" android:layout_height="48dp" android:text="@string/keyboard_cancel_symbol" android:contentDescription="@string/keyboard_cancel" android:visibility="gone" />
+        <Button android:id="@+id/keyboard_overflow" style="@style/KeyboardToolbarButton" android:layout_width="48dp" android:layout_height="48dp" android:background="@drawable/keyboard_more" android:contentDescription="@string/keyboard_more_actions" android:visibility="gone" />
+    </org.example.qvackeyboard.settings.AdaptiveKeyboardToolbar>
+    <LinearLayout android:id="@+id/keyboard_question" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:paddingTop="8dp" android:baselineAligned="false">
+        <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical" android:gravity="center">
+            <TextView android:id="@+id/keyboard_exposure" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:textSize="11sp" android:gravity="center" android:accessibilityLiveRegion="polite" />
+            <Button
+        android:id="@+id/keyboard_remote_notice"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/keyboard_remote_notice"
+        android:visibility="gone" />
+    <TextView android:id="@+id/keyboard_status" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:textColor="@color/keyboard_muted" android:textSize="12sp" android:gravity="center"
+                android:accessibilityLiveRegion="polite" />
+            <Button android:id="@+id/keyboard_ask_agent" style="@style/KeyboardToolbarButton"
+                android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp"
+                android:text="@string/agent_ask" android:textSize="11sp" android:visibility="gone"
+                android:contentDescription="@string/agent_ask_help" />
+            <Button android:id="@+id/keyboard_selection" style="@style/KeyboardToolbarButton"
+                android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:text="@string/keyboard_selection" android:textSize="11sp" android:textColor="@color/keyboard_muted" android:contentDescription="@string/selection_help" android:tooltipText="@string/selection_help" />
+        </LinearLayout>
+        <LinearLayout android:layout_width="0dp" android:layout_weight="1.6" android:layout_height="wrap_content" android:orientation="vertical" android:gravity="center">
+            <Button android:id="@+id/keyboard_listen" style="@style/KeyboardKey"
+                android:layout_width="wrap_content" android:layout_height="wrap_content" android:minWidth="@dimen/keyboard_listen_size" android:minHeight="@dimen/keyboard_listen_size"
+                android:background="@drawable/keyboard_listen" android:text="@string/listen" android:textSize="12sp"
+                android:textColor="@color/keyboard_on_accent" android:drawableTop="@drawable/keyboard_mic" android:padding="6dp" android:tooltipText="@string/listen_help" />
+            <Button android:id="@+id/keyboard_space" style="@style/KeyboardKey"
+                android:layout_width="match_parent" android:layout_height="48dp" android:background="@drawable/keyboard_space"
+                android:contentDescription="@string/space_description" />
+        </LinearLayout>
+        <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical" android:gravity="center">
+            <Button android:id="@+id/keyboard_backspace" style="@style/KeyboardKey"
+                android:layout_width="48dp" android:layout_height="48dp" android:layout_marginBottom="4dp"
+                android:background="@drawable/keyboard_backspace" android:contentDescription="@string/backspace_description" />
+            <Button android:id="@+id/keyboard_enter" style="@style/KeyboardKey"
+                android:layout_width="48dp" android:layout_height="48dp"
+                android:background="@drawable/keyboard_enter" android:contentDescription="@string/enter_description" />
+        </LinearLayout>
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
+        <Button android:id="@+id/keyboard_retry" style="@style/KeyboardToolbarButton" android:layout_width="0dp" android:layout_weight="1" android:layout_height="48dp" android:text="@string/keyboard_retry" android:visibility="gone" />
+        <Button android:id="@+id/keyboard_original" style="@style/KeyboardToolbarButton" android:layout_width="0dp" android:layout_weight="1" android:layout_height="48dp" android:text="@string/keyboard_original" android:visibility="gone" />
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
+        <TextView android:id="@+id/keyboard_model_status" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:textSize="12sp" android:textColor="@color/keyboard_muted" android:accessibilityLiveRegion="polite" android:visibility="gone" />
+        <Button android:id="@+id/keyboard_download_model" style="@style/KeyboardToolbarButton" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="@string/keyboard_download_model" android:visibility="gone" />
+    </LinearLayout>
+</LinearLayout>

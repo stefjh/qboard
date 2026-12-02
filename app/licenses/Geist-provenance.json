@@ -1,0 +1,18 @@
+{
+  "revision": "a2357c1398c81d88ff84823a2f50af3152ee8733",
+  "license": "OFL-1.1",
+  "files": [
+    {
+      "file": "font/geist.ttf",
+      "source": "https://raw.githubusercontent.com/vercel/geist-font/a2357c1398c81d88ff84823a2f50af3152ee8733/fonts/Geist/variable/Geist%5Bwght%5D.ttf",
+      "bytes": 169056,
+      "sha256": "73894e0448cae90a92b6c2f8732b7bb9acb7b94c418bff559dad4a18e1de9659"
+    },
+    {
+      "file": "src/main/assets/licenses/Geist-OFL.txt",
+      "source": "https://raw.githubusercontent.com/vercel/geist-font/a2357c1398c81d88ff84823a2f50af3152ee8733/OFL.txt",
+      "bytes": 4383,
+      "sha256": "c683bfbcc7e087f5d37a54ef628f10387c451a83ddc459b151403a164ac46c90"
+    }
+  ]
+}

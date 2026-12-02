@@ -1,0 +1,21 @@
+QBoard
+Copyright 2026 Steffen Härting and QBoard contributors
+
+QBoard's original source code and documentation are licensed under the Apache
+License, Version 2.0. See LICENSE. Third-party software, fonts and downloaded
+models retain their own licenses; this notice does not relicense them.
+
+QVAC SDK and related components
+Copyright 2026 Tether Data, S.A. de C.V.
+The SDK's LICENSE and NOTICE are retained in the runtime assets when included.
+See docs/THIRD-PARTY.md for component scope and outstanding source audit work.
+
+Geist font
+Copyright 2024 The Geist Project Authors
+Distributed under SIL Open Font License 1.1. The upstream license and exact
+font provenance are retained in app/src/main/assets/licenses/Geist-OFL.txt
+and app/licenses/Geist-provenance.json.
+
+QV.AC, QVAC, Tether and third-party names identify compatible software.
+QBoard is an independent project. This license grants no third-party trademark
+rights or claim of affiliation, endorsement or certification.

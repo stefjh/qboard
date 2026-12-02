@@ -1,0 +1,43 @@
+{
+  "repository": "https://github.com/tetherto/qvac.git",
+  "revision": "9d48978649988e0488e4c6e8b394a970a40ffa6e",
+  "sdkVersion": "0.24.2",
+  "sdkArtifact": "io.tether:qvac-sdk-android-speech",
+  "androidNdk": "29.0.14206865",
+  "addonAbi": "arm64-v8a",
+  "npmOverrides": {
+    "zod": "4.6.6"
+  },
+  "workerProfile": {
+    "plugins": [
+      "@qvac/sdk/whispercpp-transcription/plugin",
+      "@qvac/sdk/parakeet-transcription/plugin",
+      "@qvac/sdk/moss-transcribe/plugin",
+      "@qvac/sdk/llamacpp-completion/plugin",
+      "@qvac/sdk/nmtcpp-translation/plugin"
+    ],
+    "includeAudioDecoder": false,
+    "loggerLevel": "off",
+    "loggerConsoleOutput": false
+  },
+  "npmInputs": {
+    "manifest": {
+      "path": "gradle/qvac-sdk/package.json",
+      "sha256": "73eb15725ee582414db2162a5f01b4b48b80e23a9e087de2d12bca61dcad89ad"
+    },
+    "lock": {
+      "path": "gradle/qvac-sdk/package-lock.json",
+      "sha256": "fce108df89ff9db7ec70817eae35b7e547d5f936c9bc4e8c0ebefc7592c2dd57"
+    },
+    "patch": {
+      "path": "gradle/qvac-sdk/locked-install.patch",
+      "sha256": "4834c5170a9fca008433d18db57e2f6cdf3bc99daadc5eadc508ec8afa71b25c"
+    },
+    "upstreamFiles": {
+      "packages/sdk-kotlin/package.json": "8a7a1f9f34ef7648f6a9032e7a4f2714ef6490fdbd99d6f751940d9f09c7db6f",
+      "packages/sdk-kotlin/android-barekit/build.gradle.kts": "83a60cc53eb123b9541d69043c0446772136b2da77645ba18941774f0a7ec564",
+      "packages/sdk-kotlin/scripts/prepare-runtime.mjs": "4dccc2984f3b4d7f99c30d65cd9002cc87f919df33a119d1da4733e6381196f6",
+      "packages/sdk-kotlin/android-barekit/src/main/cpp/CMakeLists.txt": "948aec04d38850cbbf1f62a1d58fc3ade193fa6a6a3ce64e424d64d2f642c4e2"
+    }
+  }
+}

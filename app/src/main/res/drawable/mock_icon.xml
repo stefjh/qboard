@@ -1,0 +1,6 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="48dp" android:height="48dp" android:viewportWidth="48" android:viewportHeight="48">
+    <!-- Independent mock icon, not QVAC's logo. -->
+    <path android:fillColor="#0B1014" android:pathData="M0,0H48V48H0Z" />
+    <path android:fillColor="#48D6A4" android:pathData="M12,16H36V32H12Z" />
+    <path android:fillColor="#0B1014" android:pathData="M16,20H20V24H16ZM22,20H26V24H22ZM28,20H32V24H28ZM18,27H30V29H18Z" />
+</vector>

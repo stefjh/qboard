@@ -1,0 +1,132 @@
+--- a/packages/sdk-kotlin/android-barekit/build.gradle.kts
++++ b/packages/sdk-kotlin/android-barekit/build.gradle.kts
+@@ -123,9 +123,10 @@
+ val npmCi by tasks.registering(Exec::class) {
+     description = "Install pinned QVAC Android runtime dependencies"
+     workingDir(runtimeRoot)
+-    commandLine("npm", "install", "--ignore-scripts", "--legacy-peer-deps", "--no-package-lock")
++    commandLine("npm", "ci", "--ignore-scripts", "--legacy-peer-deps")
+     inputs.files(
+         runtimeRoot.file("package.json"),
++        runtimeRoot.file("package-lock.json"),
+     )
+     outputs.dir(runtimeRoot.dir("node_modules"))
+ }
+--- a/packages/sdk-kotlin/scripts/prepare-runtime.mjs
++++ b/packages/sdk-kotlin/scripts/prepare-runtime.mjs
+@@ -1,6 +1,5 @@
+ import fs from 'node:fs/promises'
+ import fsSync from 'node:fs'
+-import os from 'node:os'
+ import path from 'node:path'
+ import { createHash } from 'node:crypto'
+ import { execFileSync } from 'node:child_process'
+@@ -73,7 +72,8 @@
+ 
+ // Split addons ship their native code in per-platform packages, installed at
+ // each meta's version before bundling.
+-await ensureHostPrebuilds(host, modulesRoot)
++// QBoard installs the selected Android peers through its reviewed npm lock.
++// The bundler verifies this profile; do not fetch binaries for unused plugins.
+ 
+ // Resolve addons, prebuilds and the bundle from the tree the worker is built
+ // from: the workspace SDK when present, else the installed @qvac/sdk. These
+@@ -205,86 +205,3 @@
+   }
+ }
+ 
+-/**
+- * Install the per-platform packages every split addon under `modulesRoot`
+- * names for `host` in its `#host-addon` map, at the meta's installed version.
+- * Consumers declare the mobile ones as optional peers, which npm does not
+- * install. Installed into `modulesRoot`, which the bundler's lookup from any
+- * package under it reaches, and not recorded in package.json.
+- */
+-async function ensureHostPrebuilds(host, modulesRoot) {
+-  const specs = new Set()
+-  for (const meta of await installedQvacPackages(modulesRoot)) {
+-    const platformPackage = platformPackageForHost(meta, host)
+-    if (platformPackage === null || typeof meta.version !== 'string') continue
+-    if ((await readInstalledVersion(platformPackage, modulesRoot)) === meta.version) continue
+-    specs.add(`${platformPackage}@${meta.version}`)
+-  }
+-  if (specs.size === 0) return
+-  console.log(`Installing ${host} platform packages: ${[...specs].join(', ')}`)
+-  await installPrebuilds(modulesRoot, [...specs])
+-}
+-
+-/**
+- * The @qvac packages reachable from `modulesRoot`'s dependencies, found the way
+- * the bundler resolves them: up the (unresolved) symlinked path, so a pnpm
+- * layout's transitive addons (fabric under its consumers) are included.
+- */
+-async function installedQvacPackages(modulesRoot) {
+-  const found = new Map()
+-  const queue = [modulesRoot]
+-  while (queue.length > 0) {
+-    const dir = queue.shift()
+-    let pkg
+-    try {
+-      pkg = JSON.parse(await fs.readFile(path.join(dir, 'package.json'), 'utf8'))
+-    } catch {
+-      continue
+-    }
+-    const names = Object.keys({
+-      ...pkg.dependencies,
+-      ...pkg.optionalDependencies,
+-      ...pkg.peerDependencies
+-    }).filter((name) => name.startsWith('@qvac/'))
+-    for (const name of names) {
+-      const depDir = lookupPackageDir(dir, name)
+-      if (depDir === null || found.has(depDir)) continue
+-      try {
+-        found.set(depDir, JSON.parse(await fs.readFile(path.join(depDir, 'package.json'), 'utf8')))
+-      } catch {
+-        continue
+-      }
+-      queue.push(depDir)
+-    }
+-  }
+-  return [...found.values()]
+-}
+-
+-function lookupPackageDir(fromDir, name) {
+-  for (let dir = fromDir; ; dir = path.dirname(dir)) {
+-    const candidate = path.join(dir, 'node_modules', ...name.split('/'))
+-    if (fsSync.existsSync(path.join(candidate, 'package.json'))) return candidate
+-    if (path.dirname(dir) === dir) return null
+-  }
+-}
+-
+-async function installPrebuilds(modulesRoot, specs) {
+-  const staging = await fs.mkdtemp(path.join(os.tmpdir(), 'qvac-prebuilds-'))
+-  try {
+-    await fs.writeFile(path.join(staging, 'package.json'), '{"private":true}\n')
+-    execFileSync(
+-      'npm',
+-      ['install', '--ignore-scripts', '--no-package-lock', '--legacy-peer-deps', ...specs],
+-      { cwd: staging, stdio: 'inherit' }
+-    )
+-    for (const spec of specs) {
+-      const name = spec.slice(0, spec.lastIndexOf('@'))
+-      await fs.cp(packageDir(staging, name), packageDir(modulesRoot, name), {
+-        recursive: true,
+-        force: true
+-      })
+-    }
+-  } finally {
+-    await fs.rm(staging, { recursive: true, force: true })
+-  }
+-}
+--- a/packages/sdk-kotlin/android-barekit/src/main/cpp/CMakeLists.txt
++++ b/packages/sdk-kotlin/android-barekit/src/main/cpp/CMakeLists.txt
+@@ -3,3 +3,9 @@
+ 
+ add_library(qvac-kotlin-runtime SHARED runtime.cpp)
+ target_compile_features(qvac-kotlin-runtime PRIVATE cxx_std_17)
++
++# Keep the linker build ID independent of temporary source, build and NDK paths.
++target_compile_options(qvac-kotlin-runtime PRIVATE
++    "-ffile-prefix-map=${CMAKE_CURRENT_SOURCE_DIR}=/qvac/android/runtime"
++    "-ffile-prefix-map=${CMAKE_ANDROID_NDK}=/android-ndk"
++    "-fdebug-compilation-dir=.")

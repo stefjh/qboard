@@ -1,0 +1,1137 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-01",
+  "target": "QBoard v0.1-rc1, arm64-v8a candidate inputs",
+  "proofsArchiveSha256": "36dbf2f8cb94230bb7cbdd9aa1942580202b70b8bb099d1c10c851ae9ab5d797",
+  "trustInputs": {
+    "source": "npm CLI bundled Sigstore TUF targets",
+    "trustedRootSha256": "6494e21ea73fa7ee769f85f57d5a3e6a08725eae1e38c755fc3517c9e6bc0b66",
+    "registryKeysSha256": "160677eb6e1c7083c89b166b20f8fe4e837fb71181506aff1991b80b89184f7d"
+  },
+  "locks": {
+    "gradle/qvac-sdk": "fce108df89ff9db7ec70817eae35b7e547d5f936c9bc4e8c0ebefc7592c2dd57",
+    "native-guest": "3027820f5212f19b056d5788eaa7b505cd2525a2ec2c4c7011632170e33ab8fa"
+  },
+  "core": {
+    "stockFilesMatched": 282,
+    "reviewedFilesMatched": {
+      "dist-lib/lib/core.js": "6ec343c05e41c787f99d44d82774f5a4456f1b63af66aff80d3b1aaa0efdc5a4",
+      "dist-lib/lib/core/files/preview/image.js": "b7789651eeba55a9ee980235999769911b77e241e619d4211b76d0508e911d58",
+      "dist-lib/lib/core/image/normalize.js": "0ce6a5b5f99575aeac788bd76ab84fc0cc9aa7d175fea55100d281b141e19a4b",
+      "dist-lib/lib/core/send.js": "395876bdcd505def42679dd170e57fb3850e8c26fe13ff4b65de38fa1e91071c",
+      "dist-lib/lib/qboard-guest-media/capability-unavailable.mjs": "c0e7e91e393ce726c00fcf76e300be66114eb503904bd2e6294984dcc76f82d3",
+      "dist-lib/lib/qboard-guest-media/normalize-image.mjs": "d971513ec8efecaec62e6ebe1602f44eab61244ecc3bd98d7726cdd84a703a76",
+      "dist-lib/lib/qboard-guest-media/preview-encoder.mjs": "6a5d6da049faf34e004798f14b13e037f4f4691fe0fcb9e1231df36c98e83156",
+      "dist-lib/mobile-guest.js": "b03a1298480c5f104956f0b73611ba60c24b38432a1274314370c8600ed14c0e",
+      "dist-lib/workspace-discovery.mjs": "8aac8f9e47f210739d75ba5f61385bd03c665ecaca6f22189267828663079455",
+      "package.json": "92a1b847f9b2d48cdaa89a5a799995381d3d3e222edd30ddb8e529d23b97a672"
+    },
+    "workerSha256": "4707f0e387cff4ce23813637d2dc23fad08f08132930159345aa62f2fe56f83e",
+    "package": "@qvac/core@1.0.0",
+    "authenticatedSourceBuild": false
+  },
+  "sdk": {
+    "package": "@qvac/sdk@0.24.2",
+    "commit": "9d48978649988e0488e4c6e8b394a970a40ffa6e",
+    "aarSha256": "c5d8490371ba29d82990606dabc05655484d388452dc0faccb530fe7ea947a89",
+    "workerSha256": "5cd962a942f59390d6cb39c915d06928f5d5b8f910034660d1ca686c179b2204",
+    "sourceRebuiltJniSha256": "c21e97bcc6656ba5dba78eb69951f4e0934ccd500e2823eb35a80d945d6a6925",
+    "npmArchiveComparedWithGit": {
+      "match": 6,
+      "absent from Git": 674,
+      "different": 1
+    },
+    "engineLibrariesReproducedFromPublishedPrebuilds": {
+      "@qvac/fabric-android-arm64@0.29.2": [
+        "libqvac-ggml-cpu-android_armv8.0_1.so",
+        "libqvac-ggml-cpu-android_armv8.2_1.so",
+        "libqvac-ggml-cpu-android_armv8.2_2.so",
+        "libqvac-ggml-cpu-android_armv8.6_1.so",
+        "libqvac-ggml-cpu-android_armv9.0_1.so",
+        "libqvac-ggml-cpu-android_armv9.2_1.so",
+        "libqvac-ggml-cpu-android_armv9.2_2.so",
+        "libqvac-ggml-opencl.so",
+        "libqvac-ggml-rpc.so",
+        "libqvac-ggml-vulkan.so",
+        "libqvac__fabric-android-arm64.0.29.2.so"
+      ],
+      "@qvac/asr-ggml-android-arm64@0.12.1": [
+        "libqvac-speech-ggml-cpu-android_armv8.0_1.so",
+        "libqvac-speech-ggml-cpu-android_armv8.2_1.so",
+        "libqvac-speech-ggml-cpu-android_armv8.2_2.so",
+        "libqvac-speech-ggml-cpu-android_armv8.6_1.so",
+        "libqvac-speech-ggml-cpu-android_armv9.0_1.so",
+        "libqvac-speech-ggml-cpu-android_armv9.2_1.so",
+        "libqvac-speech-ggml-cpu-android_armv9.2_2.so",
+        "libqvac-speech-ggml-opencl.so",
+        "libqvac-speech-ggml-vulkan.so",
+        "libqvac__asr-ggml-android-arm64.0.12.1.so"
+      ],
+      "@qvac/llm-llamacpp@0.70.1": [
+        "libqvac__llm-llamacpp.0.70.1.so"
+      ],
+      "@qvac/translation-nmtcpp@0.25.1": [
+        "libqvac__translation-nmtcpp.0.25.1.so"
+      ]
+    }
+  },
+  "networkLibrariesReproducedFromPublishedPrebuilds": {
+    "libbare-crypto.1.15.4.so": {
+      "package": "bare-crypto@1.15.4",
+      "archiveMemberSha256": "35951e25193b748254a511b2ab802b80cd0bd7b134a33bbcef631a861624140e",
+      "transformation": "bare-link@4.4.0 + NDK strip-unneeded",
+      "runtimeSha256": "091689b50aff066dcefc3712c952ff1d61cd3d43c08c83bb5a7e203c88f2c1ac"
+    },
+    "libbare-crypto.1.16.1.so": {
+      "package": "bare-crypto@1.16.1",
+      "archiveMemberSha256": "ac513d6a797f969bdec3aa6404f196416f2afa5f7e086ae2d2573811017b758a",
+      "transformation": "bare-link@4.0.1",
+      "runtimeSha256": "91ffb3b7b4ec69214e1071c957645506c36a914e4a92e144c63c23c0875206e8"
+    },
+    "libbare-dns.2.3.1.so": {
+      "package": "bare-dns@2.3.1",
+      "archiveMemberSha256": "30c9972a73a82edd70399c6ecee512bbb3014a47e7ab4f33368c2693e698f85f",
+      "transformation": "bare-link@4.0.1",
+      "runtimeSha256": "f71b622a2c4f08c2cb5c7ebceec29f38a3b7984537a2842317f1c47f98c41a94"
+    },
+    "libbare-dns.2.3.2.so": {
+      "package": "bare-dns@2.3.2",
+      "archiveMemberSha256": "7ded9277328d067182b33543e7688b2cc46d9bbf94cd4dc3b22710fd2835fc1c",
+      "transformation": "bare-link@4.4.0 + NDK strip-unneeded",
+      "runtimeSha256": "16d613e8d68ac510b0294169238544aa3f58358f3523127ac14b3df0a24de2d4"
+    },
+    "libbare-tcp.2.6.1.so": {
+      "package": "bare-tcp@2.6.1",
+      "archiveMemberSha256": "8a49af76e0b743278f34a3309240f82a04df9c16a9ef4776e99782d652e27ed4",
+      "transformation": "bare-link@4.4.0 + NDK strip-unneeded",
+      "runtimeSha256": "4ad1f519427e4340bc56eeaa3b0877f6dc16b53e89aaf6f89cd461f3d2c82b61"
+    },
+    "libbare-tls.4.0.0.so": {
+      "package": "bare-tls@4.0.0",
+      "archiveMemberSha256": "498adac5aa3449df0121f0897c0b81eaa1bb6382372835b2248752fbe807a985",
+      "transformation": "bare-link@4.4.0 + NDK strip-unneeded",
+      "runtimeSha256": "fa7d6eaf60fdeab5d7f3a41922ce671ee44edb8b990b31e1ca9ff3a032a3350f"
+    },
+    "libbare-tls.4.2.0.so": {
+      "package": "bare-tls@4.2.0",
+      "archiveMemberSha256": "35465ca56dd0b88afcfb2cf768695becac3bd2d79e1ff20e7e57a408552a5fac",
+      "transformation": "bare-link@4.0.1",
+      "runtimeSha256": "67cc3eb05aee0c11aec2f7f6d658c6a2751a682fceb23bda4a3256430f6c8565"
+    },
+    "libsodium-native.5.2.0.so": {
+      "package": "sodium-native@5.2.0",
+      "archiveMemberSha256": "774e666bb9b918a620c348c9e54be6ce8f0124a015b86346ca9f8b6313a5cc94",
+      "transformation": "bare-link@4.0.1",
+      "runtimeSha256": "6c71689b0da3e4e999d0969cb798107ec28374390e7382162ed121c1ebbcf127"
+    },
+    "libsodium-native.5.2.1.so": {
+      "package": "sodium-native@5.2.1",
+      "archiveMemberSha256": "315d7483a335ee63b4ea472853fba0a45a03092e8d3849f93ab98dee04d5325e",
+      "transformation": "bare-link@4.4.0 + NDK strip-unneeded",
+      "runtimeSha256": "e9a046967597e1aabc503f300cb1eb1f69f16c03c0744a660bcc27a96061acd0"
+    },
+    "libudx-native.1.22.2.so": {
+      "package": "udx-native@1.22.2",
+      "archiveMemberSha256": "42c0e3a8cf83f8cfaa78927cc5febbbbcfff995dac9e8611ba43c55cb4745d03",
+      "transformation": "bare-link@4.4.0 + NDK strip-unneeded",
+      "runtimeSha256": "3cc5e29a11df91965b3d90e5465093e42370a02122c69f8b8acad81f6ad120a3"
+    }
+  },
+  "packageRecords": [
+    {
+      "package": "@hyperswarm/secret-stream@6.9.2",
+      "integrity": "sha512-BE6tC6QxN6JBxUSsEbdr5Clo0MidouzLIywDNOGaaACsogJAGjRetJtJ7gjG7KXGXTBDybByArMAMHZ7ftjNSA==",
+      "locks": [
+        "native-guest",
+        "gradle/qvac-sdk"
+      ],
+      "registryKeys": [
+        "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+      ],
+      "registryGitHead": "553bd082904aaeb68b0a63b8a8b2c482db4d36e7",
+      "build": {
+        "repository": "https://github.com/holepunchto/hyperswarm-secret-stream",
+        "workflow": ".github/workflows/publish.yml",
+        "ref": "refs/tags/v6.9.2",
+        "commit": "553bd082904aaeb68b0a63b8a8b2c482db4d36e7",
+        "bundleSha256": "c51d0bfb7593909d0a4abf1b02be8286b10b0f9b46f2bae22016d5fc64ed1116"
+      },
+      "status": "signed build verified",
+      "workerFiles": {
+        "gradle/qvac-sdk": {
+          "matched": 4,
+          "differences": []
+        },
+        "native-guest": {
+          "matched": 4,
+          "differences": []
+        }
+      },
+      "gitFileComparison": {
+        "commit": "553bd082904aaeb68b0a63b8a8b2c482db4d36e7",
+        "counts": {
+          "match": 6
+        },
+        "prebuilds": {},
+        "androidArm64": {},
+        "otherExceptions": {},
+        "repository": "https://github.com/holepunchto/hyperswarm-secret-stream",
+        "sourceRecord": "commit and trees fetched from upstream GitHub repository"
+      }
+    },
+    {
+      "package": "@qvac/asr-ggml-android-arm64@0.12.1",
+      "integrity": "sha512-x81FrIFqj3AH4OButugLFtLupE9oy1jkvJLkzZLYpAtz436ZX1jpKYP7hlLAFKepk/9ruevVnVjAfIO8vqxpMA==",
+      "locks": [
+        "gradle/qvac-sdk"
+      ],
+      "registryKeys": [
+        "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+      ],
+      "registryGitHead": null,
+      "build": {
+        "repository": "https://github.com/tetherto/qvac",
+        "workflow": ".github/workflows/on-merge-nx.yml",
+        "ref": "refs/heads/release-asr-ggml-0.12.1",
+        "commit": "aa64ad8a90b2dbbfb11a04597b20aa52c87b2eaf",
+        "bundleSha256": "fc996253bb252d2b5f99cdcdf0d56ce2863ce1ff5492bd71aae895113b21e892"
+      },
+      "status": "signed build verified",
+      "workerFiles": {
+        "gradle/qvac-sdk": {
+          "matched": 2,
+          "differences": []
+        }
+      }
+    },
+    {
+      "package": "@qvac/core@1.0.0",
+      "integrity": "sha512-yWYgr2HPbhkW9pGw2o/E7sP0cKIU3qBTwdckpqF3Al60Q1R4uVuuKRTRIG4mZ8naCg2m56RrtVbAVtzz7K0ktA==",
+      "locks": [
+        "native-guest"
+      ],
+      "registryKeys": [
+        "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+      ],
+      "registryGitHead": "d201df24535f73af1d8fd5ed97eece7f79147c03",
+      "build": null,
+      "status": "no build attestation advertised",
+      "workerFiles": {
+        "native-guest": {
+          "matched": 282,
+          "differences": [
+            "dist-lib/lib/core.js",
+            "dist-lib/lib/core/files/preview/image.js",
+            "dist-lib/lib/core/image/normalize.js",
+            "dist-lib/lib/core/send.js",
+            "dist-lib/lib/qboard-guest-media/capability-unavailable.mjs",
+            "dist-lib/lib/qboard-guest-media/normalize-image.mjs",
+            "dist-lib/lib/qboard-guest-media/preview-encoder.mjs",
+            "dist-lib/mobile-guest.js",
+            "dist-lib/workspace-discovery.mjs",
+            "package.json"
+          ]
+        }
+      }
+    },
+    {
+      "package": "@qvac/fabric-android-arm64@0.29.2",
+      "integrity": "sha512-OwwNlfKo6Qoz3lELeTp5JyJw/Dpk/9qbkaQoWimuttXQfgg8HmAwxIMiXNwPF5aqpL8b3YZq357G0bMbfDaNxg==",
+      "locks": [
+        "gradle/qvac-sdk"
+      ],
+      "registryKeys": [
+        "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+      ],
+      "registryGitHead": null,
+      "build": {
+        "repository": "https://github.com/tetherto/qvac",
+        "workflow": ".github/workflows/on-merge-nx.yml",
+        "ref": "refs/heads/release-fabric-0.29.2",
+        "commit": "a9e1e35a6c95a218e90403b9d38a3311a4e13021",
+        "bundleSha256": "088a6be3da7991d5db231dce226965b3ca3b34e9f1929fb05f1125fa8e38651c"
+      },
+      "status": "signed build verified",
+      "workerFiles": {
+        "gradle/qvac-sdk": {
+          "matched": 2,
+          "differences": []
+        }
+      }
+    },
+    {
+      "package": "@qvac/llm-llamacpp@0.65.1",
+      "integrity": "sha512-quiZbqSMm7e6OnkNZ89oJPdXtWsCHTvAy6VS5n4mKMd6swPz5iTZcI8KtCcU2ieWzg3xwXCQc9kjYSQeuMPZTw==",
+      "locks": [
+        "native-guest"
+      ],
+      "registryKeys": [
+        "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+      ],
+      "registryGitHead": "7a72061a241dd65fa34f01f472cfe81f5e720f78",
+      "build": {
+        "repository": "https://github.com/tetherto/qvac",
+        "workflow": ".github/workflows/on-merge-nx.yml",
+        "ref": "refs/heads/release-llm-llamacpp-0.65.1",
+        "commit": "7a72061a241dd65fa34f01f472cfe81f5e720f78",
+        "bundleSha256": "acdb2b5d3dbe716225a301feeba548d736d1932031e1a2b261bd7a2c34c86a14"
+      },
+      "status": "signed build verified",
+      "workerFiles": {}
+    },
+    {
+      "package": "@qvac/llm-llamacpp@0.70.1",
+      "integrity": "sha512-eXyhJqN/WCpPIsLWvF+d7MWtnxRRPNfEGs5GHt00qFBIpPoDX3PHObJwzVKVsDLDmEXb3Gsp+gkDnXIx9+PVog==",
+      "locks": [
+        "gradle/qvac-sdk"
+      ],
+      "registryKeys": [
+        "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+      ],
+      "registryGitHead": "7200f0dfd02e736ad005ddcf287b2321c65d51a5",
+      "build": {
+        "repository": "https://github.com/tetherto/qvac",
+        "workflow": ".github/workflows/on-merge-nx.yml",
+        "ref": "refs/heads/release-llm-llamacpp-0.70.1",
+        "commit": "7200f0dfd02e736ad005ddcf287b2321c65d51a5",
+        "bundleSha256": "935e8a8297d395438222687c93859d095d48e89175555a29f0cc476cadaa8817"
+      },
+      "status": "signed build verified",
+      "workerFiles": {
+        "gradle/qvac-sdk": {
+          "matched": 7,
+          "differences": []
+        }
+      }
+    },
+    {
+      "package": "@qvac/sdk@0.24.2",
+      "integrity": "sha512-wdNbpCaPu2h0APupY3eKLTWGFmlOyFok8ENA0hl8VAEUEfjPCzynwskrwwAhYt62qZXMsKqHmCrJCDPixq4Aiw==",
+      "locks": [
+        "gradle/qvac-sdk"
+      ],
+      "registryKeys": [
+        "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+      ],
+      "registryGitHead": "9d48978649988e0488e4c6e8b394a970a40ffa6e",
+      "build": {
+        "repository": "https://github.com/tetherto/qvac",
+        "workflow": ".github/workflows/release-train.yml",
+        "ref": "refs/heads/release-train-engine-0.24.2",
+        "commit": "9d48978649988e0488e4c6e8b394a970a40ffa6e",
+        "bundleSha256": "8a67672f31ce38c31fc622f4ebcd9ce0d9384fec73c0c375bc9505e8985c19d7"
+      },
+      "status": "signed build verified",
+      "workerFiles": {
+        "gradle/qvac-sdk": {
+          "matched": 30,
+          "differences": []
+        }
+      }
+    },
+    {
+      "package": "@qvac/translation-nmtcpp@0.23.1",
+      "integrity": "sha512-hz33UYep34Un16LTxRjmUMihpKVNIvEJHY7rguxl4dJ0WfbJbHb8AkN4n0HBAKhDC8Kzpyd2OHx7yxlTGlZk7Q==",
+      "locks": [
+        "native-guest"
+      ],
+      "registryKeys": [
+        "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+      ],
+      "registryGitHead": "7a72061a241dd65fa34f01f472cfe81f5e720f78",
+      "build": {
+        "repository": "https://github.com/tetherto/qvac",
+        "workflow": ".github/workflows/on-merge-nx.yml",
+        "ref": "refs/heads/release-translation-nmtcpp-0.23.1",
+        "commit": "7a72061a241dd65fa34f01f472cfe81f5e720f78",
+        "bundleSha256": "8818c1f17182b00b084fc9ac94455c6420a83ec67c895e18f661b233d86bbf02"
+      },
+      "status": "signed build verified",
+      "workerFiles": {}
+    },
+    {
+      "package": "@qvac/translation-nmtcpp@0.25.1",
+      "integrity": "sha512-YuNpZeEibVhuQpgomshEBFbiLjohpgRLYFrxWEj8ZT2MwOcwADDvP6I6eXneZPdzdvEknwVdZLQO7/dZM36fXA==",
+      "locks": [
+        "gradle/qvac-sdk"
+      ],
+      "registryKeys": [
+        "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+      ],
+      "registryGitHead": "7200f0dfd02e736ad005ddcf287b2321c65d51a5",
+      "build": {
+        "repository": "https://github.com/tetherto/qvac",
+        "workflow": ".github/workflows/on-merge-nx.yml",
+        "ref": "refs/heads/release-translation-nmtcpp-0.25.1",
+        "commit": "7200f0dfd02e736ad005ddcf287b2321c65d51a5",
+        "bundleSha256": "8ff14ac89ca184281d2f9d06359acf4d1c4ef8420cf38eb17d726b60ccdd8cf4"
+      },
+      "status": "signed build verified",
+      "workerFiles": {
+        "gradle/qvac-sdk": {
+          "matched": 22,
+          "differences": []
+        }
+      }
+    },
+    {
+      "package": "bare-crypto@1.15.4",
+      "integrity": "sha512-4luuiLnxIJvM7ZyyW6pXbaaGoQDZcIkfcVZrPzJ3oIpdi2UIP37dROmzBWqI2lnrzfKoQlKWM8ryHmyG2svViw==",
+      "locks": [
+        "gradle/qvac-sdk"
+      ],
+      "registryKeys": [
+        "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+      ],
+      "registryGitHead": "f0e501baff4125e4b2cb26984ead7af8d5a722c5",
+      "build": {
+        "repository": "https://github.com/holepunchto/bare-crypto",
+        "workflow": ".github/workflows/publish.yml",
+        "ref": "refs/tags/v1.15.4",
+        "commit": "f0e501baff4125e4b2cb26984ead7af8d5a722c5",
+        "bundleSha256": "66f752b55d33c8929fe58add4920e5fe26332d85c9e0612c408b687dc8ba45a4"
+      },
+      "status": "signed build verified",
+      "workerFiles": {
+        "gradle/qvac-sdk": {
+          "matched": 19,
+          "differences": []
+        }
+      },
+      "gitFileComparison": {
+        "commit": "f0e501baff4125e4b2cb26984ead7af8d5a722c5",
+        "counts": {
+          "absent from Git": 13,
+          "match": 38
+        },
+        "prebuilds": {
+          "absent from Git": 13
+        },
+        "androidArm64": {
+          "prebuilds/android-arm64/bare-crypto.bare": "absent from Git"
+        },
+        "otherExceptions": {},
+        "repository": "https://github.com/holepunchto/bare-crypto",
+        "sourceRecord": "commit and trees fetched from upstream GitHub repository"
+      }
+    },
+    {
+      "package": "bare-crypto@1.16.1",
+      "integrity": "sha512-yUCTVph18+oZ7h0znegBe3lBDYS7iLLuQ+WNqWS1tU/X6B6bm4Bm7PpxEGHR9tE/Gcp4QbxhBO/vf+IxhoQnig==",
+      "locks": [
+        "native-guest"
+      ],
+      "registryKeys": [
+        "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+      ],
+      "registryGitHead": "7cbca764467ad6a22bc7f520f36f34bb58f63faa",
+      "build": {
+        "repository": "https://github.com/holepunchto/bare-crypto",
+        "workflow": ".github/workflows/publish.yml",
+        "ref": "refs/tags/v1.16.1",
+        "commit": "7cbca764467ad6a22bc7f520f36f34bb58f63faa",
+        "bundleSha256": "560649d53cf717e09333ee7bbae2410adc3cc6b36312521f8b1439e3a996b926"
+      },
+      "status": "signed build verified",
+      "workerFiles": {
+        "native-guest": {
+          "matched": 19,
+          "differences": []
+        }
+      },
+      "gitFileComparison": {
+        "commit": "7cbca764467ad6a22bc7f520f36f34bb58f63faa",
+        "counts": {
+          "absent from Git": 18,
+          "match": 39
+        },
+        "prebuilds": {
+          "absent from Git": 18
+        },
+        "androidArm64": {
+          "prebuilds/android-arm64/bare-crypto.bare": "absent from Git"
+        },
+        "otherExceptions": {},
+        "repository": "https://github.com/holepunchto/bare-crypto",
+        "sourceRecord": "commit and trees fetched from upstream GitHub repository"
+      }
+    },
+    {
+      "package": "bare-dns@2.3.1",
+      "integrity": "sha512-NRGJE+OkJV2v3JEdAC2hBdUSNgeyOS9gUpLNLuVOT0aDmB/IZ59lK+zotKJ5yFnz6rZ0/4y3+9MOOLkemGv1Ig==",
+      "locks": [
+        "native-guest"
+      ],
+      "registryKeys": [
+        "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+      ],
+      "registryGitHead": "4abf35dd3dc658a7c947cfe0fb644383725fe60d",
+      "build": {
+        "repository": "https://github.com/holepunchto/bare-dns",
+        "workflow": ".github/workflows/publish.yml",
+        "ref": "refs/tags/v2.3.1",
+        "commit": "4abf35dd3dc658a7c947cfe0fb644383725fe60d",
+        "bundleSha256": "40fc2d01c6aadb352894f84297f249ed57e5a8f7b010c1c9e4085922630b8795"
+      },
+      "status": "signed build verified",
+      "workerFiles": {
+        "native-guest": {
+          "matched": 8,
+          "differences": []
+        }
+      },
+      "gitFileComparison": {
+        "commit": "4abf35dd3dc658a7c947cfe0fb644383725fe60d",
+        "counts": {
+          "absent from Git": 13,
+          "match": 16
+        },
+        "prebuilds": {
+          "absent from Git": 13
+        },
+        "androidArm64": {
+          "prebuilds/android-arm64/bare-dns.bare": "absent from Git"
+        },
+        "otherExceptions": {},
+        "repository": "https://github.com/holepunchto/bare-dns",
+        "sourceRecord": "commit and trees fetched from upstream GitHub repository"
+      }
+    },
+    {
+      "package": "bare-dns@2.3.2",
+      "integrity": "sha512-mGqIdDKqoh1jyAWMFbBmz3dPc/fDvWvFX/AxvHqRLIa35p5GnUDCZ+EGbrS//Uo8SRk71YvIYr7Q/w+ybrCFQA==",
+      "locks": [
+        "gradle/qvac-sdk"
+      ],
+      "registryKeys": [
+        "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+      ],
+      "registryGitHead": "76f0eefd4bb4e64cf95fadb92ac5a9c58ae69d6e",
+      "build": {
+        "repository": "https://github.com/holepunchto/bare-dns",
+        "workflow": ".github/workflows/publish.yml",
+        "ref": "refs/tags/v2.3.2",
+        "commit": "76f0eefd4bb4e64cf95fadb92ac5a9c58ae69d6e",
+        "bundleSha256": "8c6185ac7d23a8fc5db0cac0b6604b48257aaeb66c81230cf670f5a144002ba0"
+      },
+      "status": "signed build verified",
+      "workerFiles": {
+        "gradle/qvac-sdk": {
+          "matched": 8,
+          "differences": []
+        }
+      },
+      "gitFileComparison": {
+        "commit": "76f0eefd4bb4e64cf95fadb92ac5a9c58ae69d6e",
+        "counts": {
+          "absent from Git": 13,
+          "match": 17
+        },
+        "prebuilds": {
+          "absent from Git": 13
+        },
+        "androidArm64": {
+          "prebuilds/android-arm64/bare-dns.bare": "absent from Git"
+        },
+        "otherExceptions": {},
+        "repository": "https://github.com/holepunchto/bare-dns",
+        "sourceRecord": "commit and trees fetched from upstream GitHub repository"
+      }
+    },
+    {
+      "package": "bare-net@2.3.3",
+      "integrity": "sha512-q1noXFJKn+eNi6vXYv2Y+5FTnn+o7qpli4m2lUZTdK8cBjVs2zGaykuzTUIa29v70eOsQI9OAIyYwN3ODHtFaQ==",
+      "locks": [
+        "native-guest",
+        "gradle/qvac-sdk"
+      ],
+      "registryKeys": [
+        "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+      ],
+      "registryGitHead": "4c570300d9f583c4cdf33571d2d4fc76e2c3c64a",
+      "build": {
+        "repository": "https://github.com/holepunchto/bare-net",
+        "workflow": ".github/workflows/publish.yml",
+        "ref": "refs/tags/v2.3.3",
+        "commit": "4c570300d9f583c4cdf33571d2d4fc76e2c3c64a",
+        "bundleSha256": "8e631905c1a5d13bbdb2adc1d1b7f0e8a0deb46bdfb0544096fb876a8aff8ad2"
+      },
+      "status": "signed build verified",
+      "workerFiles": {
+        "gradle/qvac-sdk": {
+          "matched": 4,
+          "differences": []
+        },
+        "native-guest": {
+          "matched": 4,
+          "differences": []
+        }
+      },
+      "gitFileComparison": {
+        "commit": "4c570300d9f583c4cdf33571d2d4fc76e2c3c64a",
+        "counts": {
+          "match": 9
+        },
+        "prebuilds": {},
+        "androidArm64": {},
+        "otherExceptions": {},
+        "repository": "https://github.com/holepunchto/bare-net",
+        "sourceRecord": "commit and trees fetched from upstream GitHub repository"
+      }
+    },
+    {
+      "package": "bare-tcp@2.6.1",
+      "integrity": "sha512-8f8UFP7O27gIGaVWJPysQ2am8LSD6YCuVSbnTbOrQjUD0RkWEZexvi2Q66P99MLxSephlyjoU0mLxWmozRJMnA==",
+      "locks": [
+        "native-guest",
+        "gradle/qvac-sdk"
+      ],
+      "registryKeys": [
+        "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+      ],
+      "registryGitHead": "5ba63dea8844d3d39cf2a87a86e42130c32cf3a5",
+      "build": {
+        "repository": "https://github.com/holepunchto/bare-tcp",
+        "workflow": ".github/workflows/publish.yml",
+        "ref": "refs/tags/v2.6.1",
+        "commit": "5ba63dea8844d3d39cf2a87a86e42130c32cf3a5",
+        "bundleSha256": "ffe6b2e616ea70d42a80730fbf27d6eef249ebbfe0e657dad43e8b0ef87e62ab"
+      },
+      "status": "signed build verified",
+      "workerFiles": {
+        "gradle/qvac-sdk": {
+          "matched": 6,
+          "differences": []
+        },
+        "native-guest": {
+          "matched": 6,
+          "differences": []
+        }
+      },
+      "gitFileComparison": {
+        "commit": "5ba63dea8844d3d39cf2a87a86e42130c32cf3a5",
+        "counts": {
+          "absent from Git": 13,
+          "match": 13
+        },
+        "prebuilds": {
+          "absent from Git": 13
+        },
+        "androidArm64": {
+          "prebuilds/android-arm64/bare-tcp.bare": "absent from Git"
+        },
+        "otherExceptions": {},
+        "repository": "https://github.com/holepunchto/bare-tcp",
+        "sourceRecord": "commit and trees fetched from upstream GitHub repository"
+      }
+    },
+    {
+      "package": "bare-tls@3.2.1",
+      "integrity": "sha512-H/q9m7jG47TJYormGXnp4lCP11VPcpVatumpQtze+fL53J3SDRF67nilcz/u0pAnpvNjTCj2Xc+fGXrF9/yzBg==",
+      "locks": [
+        "native-guest"
+      ],
+      "registryKeys": [
+        "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+      ],
+      "registryGitHead": "362c50b3806c558b671e059d1911403f122d671b",
+      "build": {
+        "repository": "https://github.com/holepunchto/bare-tls",
+        "workflow": ".github/workflows/publish.yml",
+        "ref": "refs/tags/v3.2.1",
+        "commit": "362c50b3806c558b671e059d1911403f122d671b",
+        "bundleSha256": "29e5c3ca1ffc0d6e88ac10a7def02939ef123a625aa3202f754d01e2a01768f2"
+      },
+      "status": "signed build verified",
+      "workerFiles": {},
+      "gitFileComparison": {
+        "commit": "362c50b3806c558b671e059d1911403f122d671b",
+        "counts": {
+          "absent from Git": 13,
+          "match": 14
+        },
+        "prebuilds": {
+          "absent from Git": 13
+        },
+        "androidArm64": {
+          "prebuilds/android-arm64/bare-tls.bare": "absent from Git"
+        },
+        "otherExceptions": {},
+        "repository": "https://github.com/holepunchto/bare-tls",
+        "sourceRecord": "commit and trees fetched from upstream GitHub repository"
+      }
+    },
+    {
+      "package": "bare-tls@4.0.0",
+      "integrity": "sha512-UR21jYB9vIMdhmCiNz24YXT8aisIv2ZpTt/kxg7sYPPXPSmPF9huHZOk/6hMXBLJF7ks41LFz5Siuh2m6s2NsQ==",
+      "locks": [
+        "gradle/qvac-sdk"
+      ],
+      "registryKeys": [
+        "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+      ],
+      "registryGitHead": "02ebc040992d45b493b039f3fc3fbddd6d8ff84c",
+      "build": {
+        "repository": "https://github.com/holepunchto/bare-tls",
+        "workflow": ".github/workflows/publish.yml",
+        "ref": "refs/tags/v4.0.0",
+        "commit": "02ebc040992d45b493b039f3fc3fbddd6d8ff84c",
+        "bundleSha256": "d0bae451a52fa3b13d8ecf2ab54fe64742e44f7fd995b5893241568b08d77dc1"
+      },
+      "status": "signed build verified",
+      "workerFiles": {
+        "gradle/qvac-sdk": {
+          "matched": 6,
+          "differences": []
+        }
+      },
+      "gitFileComparison": {
+        "commit": "02ebc040992d45b493b039f3fc3fbddd6d8ff84c",
+        "counts": {
+          "absent from Git": 13,
+          "match": 14
+        },
+        "prebuilds": {
+          "absent from Git": 13
+        },
+        "androidArm64": {
+          "prebuilds/android-arm64/bare-tls.bare": "absent from Git"
+        },
+        "otherExceptions": {},
+        "repository": "https://github.com/holepunchto/bare-tls",
+        "sourceRecord": "commit and trees fetched from upstream GitHub repository"
+      }
+    },
+    {
+      "package": "bare-tls@4.2.0",
+      "integrity": "sha512-skWnOwNHYsOEX7ln1hAuOBJ7WZR/6cEniPXck+0cEvzlDh7jAbR3JSZm0NsjRDYgv2TpeuiadasQPZ79AtaIAg==",
+      "locks": [
+        "native-guest"
+      ],
+      "registryKeys": [
+        "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+      ],
+      "registryGitHead": "ef7aa5cf53fd80a939cfa07c9412314d34e7e939",
+      "build": {
+        "repository": "https://github.com/holepunchto/bare-tls",
+        "workflow": ".github/workflows/publish.yml",
+        "ref": "refs/tags/v4.2.0",
+        "commit": "ef7aa5cf53fd80a939cfa07c9412314d34e7e939",
+        "bundleSha256": "843f7f691bd214355becfe802e2819d8a5392997c0e4075d3322a14ddeb6578d"
+      },
+      "status": "signed build verified",
+      "workerFiles": {
+        "native-guest": {
+          "matched": 6,
+          "differences": []
+        }
+      },
+      "gitFileComparison": {
+        "commit": "ef7aa5cf53fd80a939cfa07c9412314d34e7e939",
+        "counts": {
+          "absent from Git": 18,
+          "match": 15
+        },
+        "prebuilds": {
+          "absent from Git": 18
+        },
+        "androidArm64": {
+          "prebuilds/android-arm64/bare-tls.bare": "absent from Git"
+        },
+        "otherExceptions": {},
+        "repository": "https://github.com/holepunchto/bare-tls",
+        "sourceRecord": "commit and trees fetched from upstream GitHub repository"
+      }
+    },
+    {
+      "package": "dht-rpc@6.28.0",
+      "integrity": "sha512-vOwuQKWbqvwRzxBJ+nwXXjI4d/4T0keKLDMjfq8C2KwM7xCBSToRIKYuwhrA9D5cV8Hxct1h1TLJ+O4e6Z+AgA==",
+      "locks": [
+        "native-guest",
+        "gradle/qvac-sdk"
+      ],
+      "registryKeys": [
+        "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+      ],
+      "registryGitHead": "f20d6a66b17e8479b0f554a5aa1f17e22d50e00e",
+      "build": {
+        "repository": "https://github.com/holepunchto/dht-rpc",
+        "workflow": ".github/workflows/publish.yml",
+        "ref": "refs/tags/v6.28.0",
+        "commit": "f20d6a66b17e8479b0f554a5aa1f17e22d50e00e",
+        "bundleSha256": "ae6b8fbc7c6bc2fa957173c068343d96c132daa3ac9a61322952530b3062b5d4"
+      },
+      "status": "signed build verified",
+      "workerFiles": {
+        "gradle/qvac-sdk": {
+          "matched": 9,
+          "differences": []
+        },
+        "native-guest": {
+          "matched": 9,
+          "differences": []
+        }
+      },
+      "gitFileComparison": {
+        "commit": "f20d6a66b17e8479b0f554a5aa1f17e22d50e00e",
+        "counts": {
+          "match": 11
+        },
+        "prebuilds": {},
+        "androidArm64": {},
+        "otherExceptions": {},
+        "repository": "https://github.com/holepunchto/dht-rpc",
+        "sourceRecord": "commit and trees fetched from upstream GitHub repository"
+      }
+    },
+    {
+      "package": "hypercore-crypto@3.7.0",
+      "integrity": "sha512-SWxobptQf2V/+ZLCCDRTXqFzGfTPIkNIuDyLKXpEMfcpJ1/ec94N9aWgylHcWOHmRt14ng/KR7z0BugebWHK9Q==",
+      "locks": [
+        "native-guest",
+        "gradle/qvac-sdk"
+      ],
+      "registryKeys": [
+        "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+      ],
+      "registryGitHead": "e2e0fdcc2521027ee49c58d50d60c42edb9466a0",
+      "build": null,
+      "status": "no build attestation advertised",
+      "workerFiles": {
+        "gradle/qvac-sdk": {
+          "matched": 2,
+          "differences": []
+        },
+        "native-guest": {
+          "matched": 2,
+          "differences": []
+        }
+      },
+      "gitFileComparison": {
+        "commit": "e2e0fdcc2521027ee49c58d50d60c42edb9466a0",
+        "counts": {
+          "match": 4
+        },
+        "prebuilds": {},
+        "androidArm64": {},
+        "otherExceptions": {},
+        "repository": "https://github.com/mafintosh/hypercore-crypto",
+        "sourceRecord": "commit and trees fetched from upstream GitHub repository"
+      }
+    },
+    {
+      "package": "hyperdht@6.37.0",
+      "integrity": "sha512-JWRcjdzygBJ8Gy9JZPanzTP0HW01yIpuyBXGKU/BjmAgE4FguPjbafAZkX3OGRzFpHXCNnX4Zx5+2sjohpw+Ag==",
+      "locks": [
+        "native-guest",
+        "gradle/qvac-sdk"
+      ],
+      "registryKeys": [
+        "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+      ],
+      "registryGitHead": "8ec8bd2200e26388a10a31b41eb90bf80745f077",
+      "build": {
+        "repository": "https://github.com/holepunchto/hyperdht",
+        "workflow": ".github/workflows/publish.yml",
+        "ref": "refs/tags/v6.37.0",
+        "commit": "8ec8bd2200e26388a10a31b41eb90bf80745f077",
+        "bundleSha256": "9b95792af20490a66039cbf60079df045d2222199ef95323f96a1f6154883c50"
+      },
+      "status": "signed build verified",
+      "workerFiles": {
+        "gradle/qvac-sdk": {
+          "matched": 22,
+          "differences": []
+        },
+        "native-guest": {
+          "matched": 22,
+          "differences": []
+        }
+      },
+      "gitFileComparison": {
+        "commit": "8ec8bd2200e26388a10a31b41eb90bf80745f077",
+        "counts": {
+          "match": 29
+        },
+        "prebuilds": {},
+        "androidArm64": {},
+        "otherExceptions": {},
+        "repository": "https://github.com/holepunchto/hyperdht",
+        "sourceRecord": "commit and trees fetched from upstream GitHub repository"
+      }
+    },
+    {
+      "package": "hyperswarm@4.17.2",
+      "integrity": "sha512-yKTNgHjijwrmSj5neC2Lu5JyKDvj9gZK/zkVLySP6J2M7nF+uvFMoxzRlWKKjdySfZVHZXPLfhk4xAnpqibm5A==",
+      "locks": [
+        "native-guest",
+        "gradle/qvac-sdk"
+      ],
+      "registryKeys": [
+        "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+      ],
+      "registryGitHead": "17d9f4254c2c79845a5daac74393489e837b925e",
+      "build": {
+        "repository": "https://github.com/holepunchto/hyperswarm",
+        "workflow": ".github/workflows/publish.yml",
+        "ref": "refs/tags/v4.17.2",
+        "commit": "17d9f4254c2c79845a5daac74393489e837b925e",
+        "bundleSha256": "12e55b921f602dc6361e52ad560621c46f81254c3df92ed72fd4d93328238f0d"
+      },
+      "status": "signed build verified",
+      "workerFiles": {
+        "gradle/qvac-sdk": {
+          "matched": 7,
+          "differences": []
+        },
+        "native-guest": {
+          "matched": 7,
+          "differences": []
+        }
+      },
+      "gitFileComparison": {
+        "commit": "17d9f4254c2c79845a5daac74393489e837b925e",
+        "counts": {
+          "match": 9
+        },
+        "prebuilds": {},
+        "androidArm64": {},
+        "otherExceptions": {},
+        "repository": "https://github.com/holepunchto/hyperswarm",
+        "sourceRecord": "commit and trees fetched from upstream GitHub repository"
+      }
+    },
+    {
+      "package": "noise-curve-ed@2.1.0",
+      "integrity": "sha512-zAzJx+VwZM3w6EA1hTmDhJfvAnCeBQn/1FAeZ0LtGxCcCtlAK/uJXQVF/eDVUOaAZ286lHlx77WJ+qj9SmsRRg==",
+      "locks": [
+        "native-guest",
+        "gradle/qvac-sdk"
+      ],
+      "registryKeys": [
+        "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+      ],
+      "registryGitHead": "759e631531bb64e32428b5684fc615758ae806f5",
+      "build": null,
+      "status": "no build attestation advertised",
+      "workerFiles": {
+        "gradle/qvac-sdk": {
+          "matched": 2,
+          "differences": []
+        },
+        "native-guest": {
+          "matched": 2,
+          "differences": []
+        }
+      },
+      "gitFileComparison": {
+        "commit": "c58b822af403fd1966d46c6f5e116932cba3c1eb",
+        "counts": {
+          "match": 4
+        },
+        "prebuilds": {},
+        "androidArm64": {},
+        "otherExceptions": {},
+        "repository": "https://github.com/holepunchto/noise-curve-ed",
+        "sourceRecord": "public release tag archive"
+      }
+    },
+    {
+      "package": "noise-handshake@4.2.0",
+      "integrity": "sha512-9O/VTNX/E2/AToyMTTDU0J/4WhaXMTdqc2DHs9vf+snoZ0cenSBq0dNYTVV1snYYEkmo6QeRrYMxtqtoYnY+LA==",
+      "locks": [
+        "native-guest"
+      ],
+      "registryKeys": [
+        "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+      ],
+      "registryGitHead": "dc1f9c4398fa4335bbfdca5c4af25fdfdba86057",
+      "build": null,
+      "status": "no build attestation advertised",
+      "workerFiles": {
+        "native-guest": {
+          "matched": 7,
+          "differences": []
+        }
+      },
+      "gitFileComparison": {
+        "commit": "dc1f9c4398fa4335bbfdca5c4af25fdfdba86057",
+        "counts": {
+          "match": 9
+        },
+        "prebuilds": {},
+        "androidArm64": {},
+        "otherExceptions": {},
+        "repository": "https://github.com/holepunchto/noise-handshake",
+        "sourceRecord": "commit and trees fetched from upstream GitHub repository"
+      }
+    },
+    {
+      "package": "noise-handshake@4.2.1",
+      "integrity": "sha512-ssGgMHbTm+CjvK4yDxLsU1dXUCWeBAjD7g4M6rgvQJC7OeO6IH5CeNVaySn3k0V5w01OpFTXbudQV9eRIiXdhQ==",
+      "locks": [
+        "gradle/qvac-sdk"
+      ],
+      "registryKeys": [
+        "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+      ],
+      "registryGitHead": "fcde29e9813d34a0ed0ac7743c46af76d6206084",
+      "build": {
+        "repository": "https://github.com/holepunchto/noise-handshake",
+        "workflow": ".github/workflows/publish.yml",
+        "ref": "refs/tags/v4.2.1",
+        "commit": "fcde29e9813d34a0ed0ac7743c46af76d6206084",
+        "bundleSha256": "76ed8bea33e2d65c3912790db4fc45c57e61e64a8a875578575bf31f7965077a"
+      },
+      "status": "signed build verified",
+      "workerFiles": {
+        "gradle/qvac-sdk": {
+          "matched": 7,
+          "differences": []
+        }
+      },
+      "gitFileComparison": {
+        "commit": "fcde29e9813d34a0ed0ac7743c46af76d6206084",
+        "counts": {
+          "match": 9
+        },
+        "prebuilds": {},
+        "androidArm64": {},
+        "otherExceptions": {},
+        "repository": "https://github.com/holepunchto/noise-handshake",
+        "sourceRecord": "commit and trees fetched from upstream GitHub repository"
+      }
+    },
+    {
+      "package": "sodium-native@5.2.0",
+      "integrity": "sha512-ntJqNSc9bWmWqcJkx8NA5eS0HUwQnmDlluUzoKCOQUWey8i7LXptk+E/qo2T2RPO9uK2br+3N0zYQme8qPXG+g==",
+      "locks": [
+        "native-guest"
+      ],
+      "registryKeys": [
+        "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+      ],
+      "registryGitHead": "869dd2ce3073bf7e73f6cf6546659413dacc330d",
+      "build": {
+        "repository": "https://github.com/holepunchto/sodium-native",
+        "workflow": ".github/workflows/publish.yml",
+        "ref": "refs/tags/v5.2.0",
+        "commit": "869dd2ce3073bf7e73f6cf6546659413dacc330d",
+        "bundleSha256": "40a3b6088bcc2e665306da6af266e2a630e1443a8f0f9811966eda2d040224b8"
+      },
+      "status": "signed build verified",
+      "workerFiles": {
+        "native-guest": {
+          "matched": 3,
+          "differences": []
+        }
+      },
+      "gitFileComparison": {
+        "commit": "869dd2ce3073bf7e73f6cf6546659413dacc330d",
+        "counts": {
+          "absent from Git": 27,
+          "match": 11
+        },
+        "prebuilds": {
+          "absent from Git": 27
+        },
+        "androidArm64": {
+          "prebuilds/android-arm64/sodium-native.bare": "absent from Git",
+          "prebuilds/android-arm64/sodium-native.node": "absent from Git"
+        },
+        "otherExceptions": {},
+        "repository": "https://github.com/holepunchto/sodium-native",
+        "sourceRecord": "commit and trees fetched from upstream GitHub repository"
+      }
+    },
+    {
+      "package": "sodium-native@5.2.1",
+      "integrity": "sha512-F/8A2cvcWF1cxFa8Ipv39fWKx/DMmAfOXQETF0b4X2sdBtgZlR+E0Lqj3cFeZU9Z78Au20TFfJc2MUcqBR9eJA==",
+      "locks": [
+        "gradle/qvac-sdk"
+      ],
+      "registryKeys": [
+        "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+      ],
+      "registryGitHead": "ebf58d62342e651d89974e11ba271c5cfc888284",
+      "build": {
+        "repository": "https://github.com/holepunchto/sodium-native",
+        "workflow": ".github/workflows/publish.yml",
+        "ref": "refs/tags/v5.2.1",
+        "commit": "ebf58d62342e651d89974e11ba271c5cfc888284",
+        "bundleSha256": "a4728ccb66f406c12464ad974f37d7fa6bdfd71078f9b60797cc225483730c4e"
+      },
+      "status": "signed build verified",
+      "workerFiles": {
+        "gradle/qvac-sdk": {
+          "matched": 3,
+          "differences": []
+        }
+      },
+      "gitFileComparison": {
+        "commit": "ebf58d62342e651d89974e11ba271c5cfc888284",
+        "counts": {
+          "absent from Git": 27,
+          "match": 11
+        },
+        "prebuilds": {
+          "absent from Git": 27
+        },
+        "androidArm64": {
+          "prebuilds/android-arm64/sodium-native.bare": "absent from Git",
+          "prebuilds/android-arm64/sodium-native.node": "absent from Git"
+        },
+        "otherExceptions": {},
+        "repository": "https://github.com/holepunchto/sodium-native",
+        "sourceRecord": "commit and trees fetched from upstream GitHub repository"
+      }
+    },
+    {
+      "package": "udx-native@1.22.2",
+      "integrity": "sha512-59E2JluCQkNFECtihiUtPI2/H1B83p92pT4Bwa6EHhuvkDQNEsMtnNa0GN4M/5nqiKMVvqmugbA8ZhpnjHd89A==",
+      "locks": [
+        "native-guest",
+        "gradle/qvac-sdk"
+      ],
+      "registryKeys": [
+        "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+      ],
+      "registryGitHead": "c183c120cedc980e43d59ed63057af5e9995df50",
+      "build": {
+        "repository": "https://github.com/holepunchto/udx-native",
+        "workflow": ".github/workflows/publish.yml",
+        "ref": "refs/tags/v1.22.2",
+        "commit": "c183c120cedc980e43d59ed63057af5e9995df50",
+        "bundleSha256": "e54fbe68ee63dad42de3067942588fd1868c28c1d099ce243a0c79d386e040c5"
+      },
+      "status": "signed build verified",
+      "workerFiles": {
+        "gradle/qvac-sdk": {
+          "matched": 7,
+          "differences": []
+        },
+        "native-guest": {
+          "matched": 7,
+          "differences": []
+        }
+      },
+      "gitFileComparison": {
+        "commit": "c183c120cedc980e43d59ed63057af5e9995df50",
+        "counts": {
+          "absent from Git": 23,
+          "match": 11
+        },
+        "prebuilds": {
+          "absent from Git": 23
+        },
+        "androidArm64": {
+          "prebuilds/android-arm64/udx-native.bare": "absent from Git",
+          "prebuilds/android-arm64/udx-native.node": "absent from Git"
+        },
+        "otherExceptions": {},
+        "repository": "https://github.com/holepunchto/udx-native",
+        "sourceRecord": "commit and trees fetched from upstream GitHub repository"
+      }
+    }
+  ]
+}

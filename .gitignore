@@ -1,0 +1,40 @@
+# Machine-local IDE, SDK and Gradle state.
+.gradle/
+.kotlin/
+.idea/
+*.iml
+local.properties
+# Retired local profiles may still contain private addresses.
+qboard-network.properties
+.qboard-network-*
+**/build/
+**/captures/
+
+# Signing credentials and generated packages never belong in source control.
+*.jks
+*.keystore
+keystore.properties
+*.apk
+*.aab
+
+# Locally built pinned SDK artifacts.
+/.sdk-development
+
+**/__pycache__/
+*.pyc
+*.gguf
+ggml-*.bin
+
+# Generated exports, local diagnostics and credentials.
+**/node_modules/
+*.log
+notification-state.txt
+QBOARD-*-SHA256SUMS
+.env
+.env.*
+!.env.example
+*.db
+*.sqlite
+*.sqlite3
+*.pem
+*.key

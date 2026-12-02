@@ -1,0 +1,1 @@
+Updated the on-device QVAC runtime to 0.24.2, the Desktop peer transport and the QR scanner. The release build now checks that both local voice processing and optional Desktop drafting are packaged. Desktop sharing still requires explicit approval.

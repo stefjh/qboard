@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="keyboard_background">#10191C</color>
+    <color name="keyboard_surface">#1C2B2F</color>
+    <color name="status_error">#FF8A90</color>
+    <color name="keyboard_text">#EFF7F4</color>
+    <color name="keyboard_muted">#AABEB8</color>
+    <color name="keyboard_accent">#27F8D6</color>
+    <color name="keyboard_on_accent">#042923</color>
+    <color name="exposure_external_background">#2B1118</color>
+    <color name="exposure_external_accent">#FF6B78</color>
+    <color name="exposure_external_on_accent">#2B070C</color>
+</resources>

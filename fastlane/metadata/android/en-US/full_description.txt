@@ -1,0 +1,28 @@
+QBoard is a voice input method used alongside your typing keyboard.
+
+<ul>
+<li>Transcribe speech on your phone with downloaded models.</li>
+<li>Optionally correct wording or translate before inserting text.</li>
+<li>Edit the action prompts and use spoken AI COMMAND instructions.</li>
+<li>Insert text into the current field without pressing Send.</li>
+<li>Optionally connect your own QV.AC Desktop workspace agent for research and message drafts.</li>
+</ul>
+
+Local speech and text processing work offline after model installation. Models
+are separate downloads; storage, supported languages and speed depend on the
+model and phone. The current QVAC runtime targets ARM64 Android devices.
+
+Desktop use requires QV.AC Desktop, an explicitly connected workspace and agent,
+and a network connection. Linking QBoard as an account device can sync account data,
+including private chats, to the phone. Keyboard requests go only to the approved project.
+Disconnect locally in QBoard and revoke the device in Desktop Settings → Devices. Submitted instructions and answers are retained and
+synced in that workspace. Enabled desktop tools may contact external services.
+Review their configuration and approvals. QBoard keeps microphone audio on the
+phone and never sends a completed draft automatically.
+
+AI output can be wrong. Review the draft, names, facts and meeting times before
+you send it. If the recipient is not stated, QBoard cannot identify them from
+the text field; include their name in your instruction when needed.
+
+No ads, analytics or automatic crash uploads. Source code is available under
+Apache License 2.0; third-party components and models keep their own licenses.

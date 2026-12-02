@@ -1,0 +1,134 @@
+{
+  "track": "Desktop-enabled dev device test",
+  "candidate": "io.github.stefjh.qboard 1.0.0-rc3 (102)",
+  "abi": "arm64-v8a",
+  "apk_sha256": "a10efb5c4b7ee836f349e9ac4cf35c1a398ef4d9fcf6bd8864e95199fd6df9a9",
+  "previous_inventory": "rc3-native-origins.json",
+  "previous_inventory_sha256": "052eaac2f29967a73a145e5aa60626e481943a2e53455352a6268924c35fb38a",
+  "guest_package_lock_sha256": "96dd8ab37d06a6f7667fd53b0cf33d0829cb39f8e7f8605291606594d207e4f0",
+  "native_count": 65,
+  "matching_previous": 59,
+  "removed": [
+    "lib/arm64-v8a/libbare-tls.3.2.0.so"
+  ],
+  "added": [
+    {
+      "path": "lib/arm64-v8a/libbare-cpu-info.0.1.2.so",
+      "sha256": "be57c41e8dc035c502dba926d9cad10420709e0b54d1d2f0c1bc280edd9795c3",
+      "input": "bare-cpu-info@0.1.2",
+      "lock_paths": [
+        "node_modules/bare-cpu-info"
+      ],
+      "archive_integrity": "sha512-Wc6uUEovm280m7/m+xuiCcsNErmPoYY0CJLVC18Sjnh6q2Pw/c2Gp4MZa7j78LNgKK09uqEMvDtEVvM8EuOdug==",
+      "archive_member": "package/prebuilds/android-arm64/bare-cpu-info.bare",
+      "member_sha256": "11f327ff67034c342adfebdc18663345717406f69d1556f20f0a6b0f557fe042",
+      "repository": {
+        "type": "git",
+        "url": "git+https://github.com/holepunchto/bare-cpu-info.git"
+      },
+      "declared_license": "Apache-2.0",
+      "notice_sha256": {
+        "package/LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+      }
+    },
+    {
+      "path": "lib/arm64-v8a/libbare-crypto.1.16.1.so",
+      "sha256": "91ffb3b7b4ec69214e1071c957645506c36a914e4a92e144c63c23c0875206e8",
+      "input": "bare-crypto@1.16.1",
+      "lock_paths": [
+        "node_modules/bare-crypto"
+      ],
+      "archive_integrity": "sha512-yUCTVph18+oZ7h0znegBe3lBDYS7iLLuQ+WNqWS1tU/X6B6bm4Bm7PpxEGHR9tE/Gcp4QbxhBO/vf+IxhoQnig==",
+      "archive_member": "package/prebuilds/android-arm64/bare-crypto.bare",
+      "member_sha256": "ac513d6a797f969bdec3aa6404f196416f2afa5f7e086ae2d2573811017b758a",
+      "repository": {
+        "type": "git",
+        "url": "git+https://github.com/holepunchto/bare-crypto.git"
+      },
+      "declared_license": "Apache-2.0",
+      "notice_sha256": {
+        "package/LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+      }
+    },
+    {
+      "path": "lib/arm64-v8a/libbare-gpu-info.0.1.4.so",
+      "sha256": "47b2072d57d532eece291b701a6268c4a09cd445403efac6e5ac506cb0fe6be8",
+      "input": "bare-gpu-info@0.1.4",
+      "lock_paths": [
+        "node_modules/bare-gpu-info"
+      ],
+      "archive_integrity": "sha512-Sx5oWdJtiLPdftZr9/5Xkzo1w5MppWrORCwVnm4hVNDjB3Bf24ejQeC1mExZIknBE8/BSzHkl1jhb7gKmFIn7w==",
+      "archive_member": "package/prebuilds/android-arm64/bare-gpu-info.bare",
+      "member_sha256": "72038d98c4f72325bee3f3c81ff429f0885243fb12a823158e9d773c3cd28a11",
+      "repository": {
+        "type": "git",
+        "url": "git+https://github.com/holepunchto/bare-gpu-info.git"
+      },
+      "declared_license": "Apache-2.0",
+      "notice_sha256": {
+        "package/LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+      }
+    },
+    {
+      "path": "lib/arm64-v8a/libbare-performance.2.1.2.so",
+      "sha256": "cbf369f68014e5ecb00049bd6a55b4af05875f63884a4d60e233d66c7cecd42c",
+      "input": "bare-performance@2.1.2",
+      "lock_paths": [
+        "node_modules/bare-performance"
+      ],
+      "archive_integrity": "sha512-YeeBc/VsS0Q0UvsB5OiKYMqpZ/8e9mrDLHcm/503dyUgxeWA9rkGnA1S6OKAfzkJHfw4Juv5ZTnxdLpmJvoIVA==",
+      "archive_member": "package/prebuilds/android-arm64/bare-performance.bare",
+      "member_sha256": "511ae2ace3b708b15f32c6e2fade72d05ffe798bca3bcb919b0ea18fca620fdf",
+      "repository": {
+        "type": "git",
+        "url": "git+https://github.com/holepunchto/bare-performance.git"
+      },
+      "declared_license": "Apache-2.0",
+      "notice_sha256": {
+        "package/LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+      }
+    },
+    {
+      "path": "lib/arm64-v8a/libbare-tls.4.2.0.so",
+      "sha256": "67cc3eb05aee0c11aec2f7f6d658c6a2751a682fceb23bda4a3256430f6c8565",
+      "input": "bare-tls@4.2.0",
+      "lock_paths": [
+        "node_modules/bare-fetch/node_modules/bare-tls",
+        "node_modules/bare-ws/node_modules/bare-tls"
+      ],
+      "archive_integrity": "sha512-skWnOwNHYsOEX7ln1hAuOBJ7WZR/6cEniPXck+0cEvzlDh7jAbR3JSZm0NsjRDYgv2TpeuiadasQPZ79AtaIAg==",
+      "archive_member": "package/prebuilds/android-arm64/bare-tls.bare",
+      "member_sha256": "35465ca56dd0b88afcfb2cf768695becac3bd2d79e1ff20e7e57a408552a5fac",
+      "repository": {
+        "type": "git",
+        "url": "git+https://github.com/holepunchto/bare-tls.git"
+      },
+      "declared_license": "Apache-2.0",
+      "notice_sha256": {
+        "package/LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+      }
+    },
+    {
+      "path": "lib/arm64-v8a/libbare-zlib.1.4.2.so",
+      "sha256": "2da3f2603d595edf347515aceff8f60185d04602139048c7e9298f22618b9a7e",
+      "input": "bare-zlib@1.4.2",
+      "lock_paths": [
+        "node_modules/bare-zlib"
+      ],
+      "archive_integrity": "sha512-ZnEEAQIZ+jGlRTHrCs7rgpR+ilIhUMRdJFAHZMEkAgLeAQQysHCbaY71/DHCx1wyX5xisT9vGUjbZfeu5y7fIw==",
+      "archive_member": "package/prebuilds/android-arm64/bare-zlib.bare",
+      "member_sha256": "4ce78baeea4dbd99f086b8cf98e46d844a0489782be94ba871232cc4f946d69b",
+      "repository": {
+        "type": "git",
+        "url": "git+https://github.com/holepunchto/bare-zlib.git"
+      },
+      "declared_license": "Apache-2.0",
+      "notice_sha256": {
+        "package/LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+      }
+    }
+  ],
+  "android_link": "bare-link@4.0.1",
+  "measurement": "Verified the cached npm archive integrity, package version, notice bytes, installed Android prebuild and freshly linked ELF bytes for each addition. The other 59 packaged ELF files match the previous inventory by path and SHA-256.",
+  "distribution_qualification": "open"
+}

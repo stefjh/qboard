@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="KeyboardKey" parent="android:style/Widget.Material.Button.Borderless">
+        <item name="android:background">@drawable/keyboard_key</item>
+        <item name="android:backgroundTint">@null</item>
+        <item name="android:textColor">@color/keyboard_text</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textSize">24sp</item>
+        <item name="android:minHeight">@dimen/keyboard_touch_target</item>
+        <item name="android:minWidth">@dimen/keyboard_touch_target</item>
+        <item name="android:padding">4dp</item>
+    </style>
+    <style name="KeyboardToolbarButton" parent="KeyboardKey">
+        <item name="android:background">@android:color/transparent</item>
+        <item name="android:textSize">12sp</item>
+    </style>
+    <style name="QvacKeyboardTheme" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:fontFamily">@font/geist</item>
+        <item name="android:windowBackground">@color/keyboard_background</item>
+        <item name="android:colorBackground">@color/keyboard_background</item>
+        <item name="android:textColorPrimary">@color/keyboard_text</item>
+        <item name="android:textColorSecondary">@color/keyboard_muted</item>
+        <item name="android:colorAccent">@color/keyboard_accent</item>
+        <item name="android:colorButtonNormal">@color/keyboard_surface</item>
+        <item name="android:statusBarColor">@color/keyboard_background</item>
+        <item name="android:navigationBarColor">@color/keyboard_background</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
+</resources>

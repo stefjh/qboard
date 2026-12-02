@@ -1,0 +1,1 @@
+QBoard can continue a conversation in the approved Desktop workspace or start a new chat. Desktop drafting respects the phone’s time zone, including fixed offsets. Workspace and device pairing still require explicit approval.

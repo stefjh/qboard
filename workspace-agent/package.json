@@ -1,0 +1,20 @@
+{
+  "name": "qboard-workspace-agent",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "QBoard workspace enrollment, message drafting and request lifecycle",
+  "engines": {
+    "node": ">=22.21.0"
+  },
+  "imports": {
+    "#hash-primitives": {
+      "bare": "./src/hash-bare.mjs",
+      "default": "./src/hash-node.mjs"
+    }
+  },
+  "peerDependencies": {
+    "bare-buffer": "3.7.1",
+    "bare-crypto": "1.16.1"
+  }
+}
