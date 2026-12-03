@@ -2,7 +2,9 @@
 
 QBoard is an independent, open-source voice keyboard for Android. It inserts
 text into the active field and never submits the message. Use it alongside
-your usual typing keyboard.
+your usual typing keyboard. **QBoard** allows running all models **locally on
+the phone** and can connect to Tether's QV.AC Desktop for usage of larger
+models and agentic support, such as information gathering.
 
 The tests, architecture audits and verification results are preserved in the [engineering review snapshot](https://github.com/stefjh/qboard-pub/blob/711a075c6420d92fde5fd2ce82f3762fc611e39c/docs/ENGINEERING-REVIEW.md).
 
