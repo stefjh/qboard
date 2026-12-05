@@ -101,34 +101,48 @@ def ime_descriptor(manifest, policy_path):
     return ref[1:] if re.fullmatch(r'@0x[0-9a-f]{8}', ref) else None
 
 
-def descriptor_paths(resources, ref):
-    """Resolve every configuration of the IME resource, including renamed APK members."""
-    entries = re.findall(r'^ +resource ' + re.escape(ref) + r' ([^\n]+)\n([^\n]*)', resources, re.MULTILINE)
+def resource_file_paths(resources, name, suffix, ref=None):
+    """Resolve the default and every qualified file by its logical Android resource name."""
+    label = PUBLIC_ID + ':' + name + ':'
+    ids = set(re.findall(r'^ +resource (0x[0-9a-f]{8}) ' + re.escape(label), resources, re.MULTILINE))
+    if len(ids) != 1 or (ref is not None and ref not in ids):
+        return set()
+    prefix = 'resource ' + ids.pop() + ' '
+    lines = iter(resources.splitlines())
     paths = set()
-    for entry, payload in entries:
-        match = re.fullmatch(r'\s*\(string(?:8|16)\) "(res/[\w./-]+\.xml)"\s*', payload)
-        if not entry.startswith(PUBLIC_ID + ':xml/mock_input_method:') or not match or '..' in Path(match[1]).parts:
-            return set()
-        paths.add(match[1])
-    return paths
+    default_config = found_default = False
+    for line in lines:
+        entry = line.lstrip()
+        if entry.startswith('config '):
+            default_config = entry == 'config (default):'
+        elif entry.startswith(prefix):
+            payload = next(lines, '').strip()
+            match = re.fullmatch(r'\(string(?:8|16)\) "(res/[\w./-]+)"', payload)
+            if (not entry.startswith(prefix + label) or not match
+                    or not match[1].endswith(suffix) or '..' in Path(match[1]).parts):
+                return set()
+            paths.add(match[1])
+            found_default |= default_config
+    return paths if found_default else set()
 
 
-def matches(artifact, version_code, version_name, policy_path):
+def dump(*args):
     executable = shutil.which('aapt')
     if not executable:
         sdk = os.environ.get('ANDROID_HOME') or os.environ.get('ANDROID_SDK_ROOT')
         if not sdk:
-            return False
+            return ''
         candidates = [p for p in (Path(sdk) / 'build-tools').glob('*/aapt')
                       if re.fullmatch(r'\d+(?:\.\d+)*', p.parent.name)]
         if not candidates:
-            return False
+            return ''
         executable = max(candidates, key=lambda p: tuple(map(int, p.parent.name.split('.'))))
 
-    def dump(*args):
-        result = subprocess.run([executable, 'dump', *args], capture_output=True, timeout=30, check=False)
-        return result.stdout.decode() if result.returncode == 0 else ''
+    result = subprocess.run([executable, 'dump', *args], capture_output=True, timeout=30, check=False)
+    return result.stdout.decode() if result.returncode == 0 else ''
 
+
+def matches(artifact, version_code, version_name, policy_path):
     lines = dump('badging', artifact).splitlines()
     identity = f"package: name='{PUBLIC_ID}' versionCode='{version_code}' versionName='{version_name}'"
     permissions = {m[1] for line in lines if (m := re.match(r"uses-permission(?:-sdk-\d+)?: name='([^']+)'", line))}
@@ -138,7 +152,7 @@ def matches(artifact, version_code, version_name, policy_path):
     ref = ime_descriptor(compiled_xml(dump('xmltree', artifact, 'AndroidManifest.xml')), policy_path)
     if ref is None:
         return False
-    paths = descriptor_paths(dump('--values', 'resources', artifact), ref)
+    paths = resource_file_paths(dump('--values', 'resources', artifact), 'xml/mock_input_method', '.xml', ref)
     for path in paths:
         descriptor = compiled_xml(dump('xmltree', artifact, path))
         if descriptor is None or descriptor.tag != 'input-method' or descriptor.get('settingsActivity') != SETTINGS:

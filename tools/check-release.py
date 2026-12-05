@@ -55,7 +55,11 @@ def notice_inventory_ok(root):
 def distribution_assets_match(root, archive):
     files = json.loads(read(root, 'app/licenses/Geist-provenance.json'))['files']
     font, = [entry for entry in files if entry['file'] == 'font/geist.ttf']
-    expected = {**SDK_DOCUMENTS, 'res/font/geist.ttf': font['sha256']}
+    resource_table = android_manifest.dump('--values', 'resources', archive.filename)
+    paths = android_manifest.resource_file_paths(resource_table, 'font/geist', '.ttf')
+    if not paths:
+        return False
+    expected = {**SDK_DOCUMENTS, **dict.fromkeys(paths, font['sha256'])}
     names = archive.namelist()
     for member, digest in expected.items():
         if names.count(member) != 1 or not 0 < archive.getinfo(member).file_size <= 2_000_000:
