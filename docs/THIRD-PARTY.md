@@ -103,7 +103,7 @@ On 5 December 2026 the publisher reviewed corestore 7.16.1 and varint 5.0.0. Eve
 
 On 5 December 2026 the publisher accepted the packaged Apache-2.0 terms for autobee 2.15.0. Its manifest and README declare Apache-2.0. All 26 published files match the pinned revision. Neither the npm archive nor that source tree includes a NOTICE file. The inventory links this version to the full license in the offline guest notices. [autobee 2.15.0 source](https://github.com/holepunchto/autobee/tree/6fd54b429129bb2614fa9c8f1fa77b6b6a36a086) · [Apache License section 4](https://www.apache.org/licenses/LICENSE-2.0#redistribution)
 
-The only pending guest notice is for noise-curve-ed 2.1.0. Its published files match the upstream tag, and issue 8 requests the applicable ISC notice for this version. Public qualification compares the final inventory to `docs/release-evidence/guest-inventory.sha256` and requires an empty pending list. [Upstream notice request](https://github.com/holepunchto/noise-curve-ed/issues/8)
+The only pending guest notice is for noise-curve-ed 2.1.0. Its manifest declares ISC and leaves the author field empty. All four published files match the upstream tag. The offline notices identify the copyright holder and year as unspecified by upstream. Issue 8 requests the notice applicable to this version. Public qualification compares the final inventory to `docs/release-evidence/guest-inventory.sha256` and requires an empty pending list. [Pinned package manifest](https://github.com/holepunchto/noise-curve-ed/blob/c58b822af403fd1966d46c6f5e116932cba3c1eb/package.json) · [Upstream notice request](https://github.com/holepunchto/noise-curve-ed/issues/8)
 
 | Archive | Declared terms | Missing evidence | Locked integrity |
 |---|---|---|---|

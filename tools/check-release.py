@@ -300,6 +300,11 @@ def guest_attributions_ok(root, archive):
                 return False
             if notice_identities(known) != notice_identities(package):
                 return False
+            if disposition['status'] == 'awaiting-copyright-review' and disposition.get('reason'):
+                section = (f"===== {package['package']} {package['version']} / {package['licenseDeclared']} =====\n"
+                           f"{disposition['reason']}\n")
+                if section.encode('utf-8') not in payload:
+                    return False
             expected_refs = [row['sha256'] for row in canonical.values() if row['license'] == known.get('canonicalLicense')]
             if package['canonicalLicenseRefs'] != expected_refs:
                 return False

@@ -124,6 +124,8 @@ export async function writeGuestAttributions({ bundleFile, stage, lockFile, asse
       reason: upstreamNotices.length ? 'Original documents are preserved; source and legal approval are separate qualifications.' :
         'No root legal document was discovered; source and notice requirements need review, without presuming a violation.',
       legalApproval: false }
+    if (reviewDisposition.status === 'awaiting-copyright-review' && reviewDisposition.reason)
+      append(`${pkg.name} ${pkg.version} / ${pkg.license}`, Buffer.from(reviewDisposition.reason + '\n'))
     packages.push({ package: pkg.name, version: pkg.version, lockPath: root, integrity: entry.integrity,
       sourceVerified: reviewed?.sourceVerified === true, sourceEvidence: reviewed?.sourceEvidence ?? null,
       licenseDeclared: pkg.license ?? null, upstreamNotices, canonicalLicenseRefs,

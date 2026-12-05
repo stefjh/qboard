@@ -206,7 +206,7 @@
       "canonicalLicense": null,
       "reviewDisposition": {
         "status": "awaiting-copyright-review",
-        "reason": "Upstream declares ISC but usable upstream copyright text is absent; preserve this unresolved review without inventing a holder or year.",
+        "reason": "Copyright holder and year are unspecified by upstream.",
         "legalApproval": false
       }
     },
