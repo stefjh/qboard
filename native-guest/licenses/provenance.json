@@ -51,8 +51,10 @@
       "derivedAttributions": [],
       "canonicalLicense": "Apache-2.0",
       "reviewDisposition": {
-        "status": "awaiting-attribution-review",
-        "reason": "The README and package manifest declare Apache-2.0. All published files match the upstream commit and the canonical terms are included. The publisher disposition for this exact version is pending.",
+        "status": "attribution-evidence-recorded",
+        "reviewer": "QBoard publisher",
+        "reviewedOn": "2026-12-05",
+        "reason": "Retain the full Apache-2.0 terms in the offline guest notices. The package manifest and README declare Apache-2.0. All 26 published files match the pinned upstream commit. Neither archive supplies a NOTICE file.",
         "legalApproval": false
       }
     },

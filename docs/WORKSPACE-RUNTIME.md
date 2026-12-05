@@ -150,8 +150,8 @@ license, actual upstream notices, canonical license text, derived-data
 attribution and review disposition. The Apache declarations share canonical terms. The offline notices
 identify corestore and varint by package version, upstream author and source revision and
 link both to the full MIT terms. The MIME data retains its own original notice.
-The two pending reviews for autobee and noise-curve-ed are recorded in
-`native-guest/licenses/provenance.json`.
+The publisher recorded the autobee 2.15.0 decision in
+`native-guest/licenses/provenance.json`. The ISC notice for noise-curve-ed 2.1.0 is still pending.
 The independent APK checker binds this evidence to the actual bundle closure.
 Native wrappers' license files also do not establish the complete provenance of
 all code statically linked inside a native binary.

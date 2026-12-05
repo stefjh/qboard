@@ -101,9 +101,10 @@ On 5 December 2026 the publisher reviewed corestore 7.16.1 and varint 5.0.0. Eve
 
 **Workspace dependency notices** includes the full MIT terms, the author field from each package manifest, and the corresponding source link. The inventory links both records to the same license text. The release checker verifies these entries against the manifests embedded in the Android worker and the recorded source evidence. [corestore 7.16.1](https://github.com/holepunchto/corestore/tree/95598ed10ac21d2cda6faa5c0c508d2996426e20) · [varint 5.0.0](https://github.com/chrisdickinson/varint/tree/30e24d424c278a4d4ee33d4a00910fc12af95e2b) · [MIT terms](https://opensource.org/license/mit)
 
-Two guest dispositions remain open. The autobee archive matches its upstream revision in all 26 published files and its entry links to the packaged Apache-2.0 terms. The verified noise-curve-ed tag matches its published files. Public qualification checks the final inventory against `docs/release-evidence/guest-inventory.sha256` and requires an empty pending list.
+On 5 December 2026 the publisher accepted the packaged Apache-2.0 terms for autobee 2.15.0. Its manifest and README declare Apache-2.0. All 26 published files match the pinned revision. Neither the npm archive nor that source tree includes a NOTICE file. The inventory links this version to the full license in the offline guest notices. [autobee 2.15.0 source](https://github.com/holepunchto/autobee/tree/6fd54b429129bb2614fa9c8f1fa77b6b6a36a086) · [Apache License section 4](https://www.apache.org/licenses/LICENSE-2.0#redistribution)
+
+The only pending guest notice is for noise-curve-ed 2.1.0. Its published files match the upstream tag, and issue 8 requests the applicable ISC notice for this version. Public qualification compares the final inventory to `docs/release-evidence/guest-inventory.sha256` and requires an empty pending list. [Upstream notice request](https://github.com/holepunchto/noise-curve-ed/issues/8)
 
 | Archive | Declared terms | Missing evidence | Locked integrity |
 |---|---|---|---|
-| [autobee 2.15.0](https://registry.npmjs.org/autobee/-/autobee-2.15.0.tgz) | Apache-2.0 | Publisher disposition on the matched source and included Apache terms | `sha512-uQT+YQ2AbJDmaabScJ4P4Co6XrDqGcGbeBQhvGkOarRm9Bed7+8XAvE6sYqvNJR1D2orhgBxBDYTsQW6rSsGeA==` |
 | [noise-curve-ed 2.1.0](https://registry.npmjs.org/noise-curve-ed/-/noise-curve-ed-2.1.0.tgz) | ISC | Applicable copyright text | `sha512-zAzJx+VwZM3w6EA1hTmDhJfvAnCeBQn/1FAeZ0LtGxCcCtlAK/uJXQVF/eDVUOaAZ286lHlx77WJ+qj9SmsRRg==` |
