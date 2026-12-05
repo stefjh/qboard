@@ -1,5 +1,6 @@
 package org.example.qvackeyboard.wiring
 
+import org.example.qvackeyboard.pairing.InvitationKind
 import android.content.Intent
 import org.example.qvackeyboard.workflows.AgentConnector
 import org.example.qvackeyboard.workflows.WorkspaceEnrollment
@@ -17,22 +18,18 @@ internal interface WorkspaceInvitationScanner {
     fun readResult(result: Intent?): String?
 }
 
-/** Request codes also identify results delivered after Android recreates Settings. */
-internal enum class InvitationKind(val prefix: String, val requestCode: Int) {
-    WORKSPACE("qvac://workspace/", 43),
-    ACCOUNT_DEVICE("qvac://device/", 44);
+internal const val MAX_INVITATION_LENGTH = 16_384
 
-    companion object {
-        const val MAX_LENGTH = 16_384
-        fun fromRequestCode(code: Int) = entries.singleOrNull { it.requestCode == code }
-    }
+internal val InvitationKind.prefix: String get() = when (this) {
+    InvitationKind.WORKSPACE -> "qvac://workspace/"
+    InvitationKind.ACCOUNT_DEVICE -> "qvac://device/"
 }
 
 /** Ephemeral QR contents. A value never grants authority or includes its secret in toString. */
 internal class ScannedInvitation private constructor(val kind: InvitationKind, val text: String) {
     companion object {
         fun from(kind: InvitationKind, text: String?): ScannedInvitation? {
-            if (text == null || text.length !in (kind.prefix.length + 1)..InvitationKind.MAX_LENGTH ||
+            if (text == null || text.length !in (kind.prefix.length + 1)..MAX_INVITATION_LENGTH ||
                 !text.startsWith(kind.prefix, ignoreCase = true)) return null
             return ScannedInvitation(kind, text)
         }

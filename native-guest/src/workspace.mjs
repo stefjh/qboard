@@ -76,10 +76,10 @@ export class NativeWorkspace {
   async awaitMember(meshId, deadline) {
     // Opening a replica precedes admission. Wait for this device and its active
     // member in that replica before proceeding to the project/agent checks.
-    const { id } = await this.client.deviceInfo({})
+    const id = await this.api.ownDeviceId(this.client)
     for (;;) {
-      const [{ devices }, { members }] = await Promise.all([
-        this.client.listDevices({ meshId }), this.client.listMembers({ meshId })
+      const [devices, members] = await Promise.all([
+        this.api.devices(this.client, meshId), this.api.members(this.client, meshId)
       ])
       if (activeDeviceMember(id, devices, members)) return
       const remaining = deadline - Date.now()
@@ -127,7 +127,7 @@ export class NativeWorkspace {
 
   async openSelectedRecord(expectedWorkspace = null) {
     if (this.binding) {
-      await verifyAccount(this.client, this.binding)
+      await verifyAccount(this.client, this.binding, this.api)
       await this.discovery?.restore(this.binding.workspace)
     }
     const [record] = await this.records()
@@ -148,17 +148,17 @@ export class NativeWorkspace {
     // Desktop 0.22 can admit the member to a writable project while the
     // workspace root remains read-only. Core validates membership on project reads.
     if (!this.binding) await this.discovery?.restore(record.id)
-    const route = await projectRoute(this.client, record.id, { waitMillis: policyWaitMillis, binding: this.binding,
-      onProvider: discover ? key => discover(record.id, key) :
-        policyWaitMillis ? key => this.connectProvider?.(record.id, key) : undefined })
-    route.api.awaitReady = async (stillCurrent, requestDeadline) => {
+    const awaitReady = async (project, stillCurrent, requestDeadline) => {
       if (this.binding) {
         await awaitDesktop(this, this.binding, stillCurrent, requestDeadline)
         await this.discovery?.connected(record.id)
       }
       const writerBudget = Math.max(0, Math.min(18_000, requestDeadline - Date.now()))
-      await awaitProjectWriter(this.client, route.mesh, stillCurrent, writerBudget)
+      await awaitProjectWriter(this.client, project, stillCurrent, writerBudget, this.api)
     }
+    const route = await projectRoute(this.client, record.id, { waitMillis: policyWaitMillis, binding: this.binding, api: this.api, awaitReady,
+      onProvider: discover ? key => discover(record.id, key) :
+        policyWaitMillis ? key => this.connectProvider?.(record.id, key) : undefined })
     const { pin, toolPolicy } = route.initial
     requireKeyboardAgentPolicy(toolPolicy)
     if (this.providerConnected?.(pin.providerKey)) await this.discovery?.connected(record.id)

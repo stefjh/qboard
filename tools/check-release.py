@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 import re
 import subprocess
+import xml.etree.ElementTree as ET
 from urllib.parse import urlsplit
 from zipfile import BadZipFile, ZipFile
 
@@ -27,6 +28,41 @@ APK_NOTICE_FILES = (
     ('runtime-qvac/src/sdk/assets/licenses/MPL-2.0.txt', 'assets/licenses/MPL-2.0.txt'),
     ('runtime-qvac/src/sdk/assets/licenses/QVAC-MPL-NOTICES.txt', 'assets/licenses/QVAC-MPL-NOTICES.txt'),
 )
+
+# Members of the SHA-256 verified qvac-sdk-android-speech AAR.
+SDK_DOCUMENTS = {
+    'assets/qvac/LICENSE': '115146ca883126909247c429e0691b4f0a6c237e155036a4200cd224215a56df',
+    'assets/qvac/NOTICE': '0edbee0f2c5e6b82d5b90a644a0423a2e4608068aa03e9b9252f4307d5428004',
+}
+GUEST_DOCUMENTS = ('qvac-core-LICENSE.txt', 'qvac-core-NOTICE.txt', 'qvac-guest-NOTICES.txt',
+                   'qvac-core-MODIFICATIONS.txt')
+
+
+def notice_inventory_ok(root):
+    resources = ET.fromstring(read(root, 'app/src/main/res/values/notice_documents.xml'))
+    def items(name):
+        return [item.text for item in resources.findall(f"./string-array[@name='{name}']/item")]
+    paths = items('notice_document_paths')
+    titles = items('notice_document_titles')
+    required = {member for _, member in PACKAGED_DOCUMENTS + APK_NOTICE_FILES}
+    required.update(SDK_DOCUMENTS)
+    required.update('assets/licenses/' + name for name in GUEST_DOCUMENTS)
+    return (len(titles) == len(paths) == len(required) and all(t and t.startswith('@string/') for t in titles)
+            and {'assets/' + path for path in paths} == required)
+
+
+def distribution_assets_match(root, archive):
+    files = json.loads(read(root, 'app/licenses/Geist-provenance.json'))['files']
+    font, = [entry for entry in files if entry['file'] == 'font/geist.ttf']
+    expected = {**SDK_DOCUMENTS, 'res/font/geist.ttf': font['sha256']}
+    names = archive.namelist()
+    for member, digest in expected.items():
+        if names.count(member) != 1 or not 0 < archive.getinfo(member).file_size <= 2_000_000:
+            return False
+        with archive.open(member) as stream:
+            if hashlib.file_digest(stream, 'sha256').hexdigest() != digest:
+                return False
+    return True
 
 
 def read(root, relative):
@@ -264,6 +300,9 @@ def guest_attributions_ok(root, archive):
                 return False
         elif package.get('sourceVerified') is not False or package.get('sourceEvidence') is not None:
             return False
+        elif disposition['status'] != ('upstream-documents-preserved' if package['upstreamNotices']
+                                       else 'awaiting-attribution-review'):
+            return False
         for identifier in package['derivedAttributions']:
             attribution = derived[identifier]
             if (attribution['package'] != package['package'] or attribution['version'] != package['version'] or
@@ -329,14 +368,14 @@ def reviewed_native_hashes(root):
     return expected
 
 
-def audit(root, artifact=None):
+def audit(root, artifact=None, public_release=False):
     root = Path(root)
     checks = []
 
     def check(name, operation):
         try:
             passed = operation() is True
-        except (OSError, ValueError, TypeError, KeyError, AttributeError, subprocess.TimeoutExpired, BadZipFile):
+        except (OSError, ValueError, TypeError, KeyError, AttributeError, ET.ParseError, subprocess.TimeoutExpired, BadZipFile):
             passed = False
         checks.append({'check': name, 'passed': passed})
 
@@ -348,6 +387,7 @@ def audit(root, artifact=None):
     guest_pin = 'docs/release-evidence/guest-worker.sha256'
     check('reviewed_guest_worker_pin', lambda: apk_audit.valid_worker_pin(read(root, guest_pin)))
     check('provenance_matches_inputs', lambda: provenance_matches_inputs(root, worker_pin, guest_pin))
+    check('notice_documents', lambda: notice_inventory_ok(root))
     check('apache_license', lambda: hashlib.sha256(read(root, 'LICENSE')).hexdigest() == APACHE_SHA256)
     for source, member in PACKAGED_DOCUMENTS:
         check('packaged_' + source, lambda source=source, member=member:
@@ -383,6 +423,7 @@ def audit(root, artifact=None):
                     archive, 'assets/qboard-prompt-frames.json', read(root, 'docs/release-evidence/prompt-frames.sha256')))
                 check('artifact_both_runtime_workers', lambda: all(archive.getinfo(path).file_size > 0 for path in (
                     apk_audit.SDK_WORKER, 'assets/qboard-native-agent.bundle')))
+                check('artifact_sdk_notices_and_font', lambda: distribution_assets_match(root, archive))
                 for source, member in PACKAGED_DOCUMENTS + APK_NOTICE_FILES:
                     check('artifact_' + source, lambda source=source, member=member:
                           packaged_source_matches(root, archive, source, member))
@@ -400,6 +441,13 @@ def audit(root, artifact=None):
                     check('artifact_core_notice', lambda: sha256(guest_notice('qvac-core-NOTICE.txt')) == pin['coreNoticeSha256'])
                     check('artifact_core_modifications', lambda: pin['compatibilityPatch'].encode() in guest_notice('qvac-core-MODIFICATIONS.txt'))
                     check('artifact_guest_attributions', lambda: guest_attributions_ok(root, archive))
+                    if public_release:
+                        check('public_guest_inventory_matches_review', lambda: apk_audit.worker_matches(
+                            archive, 'assets/licenses/qvac-guest-inventory.json',
+                            read(root, 'docs/release-evidence/guest-inventory.sha256')))
+                        check('public_guest_attributions_resolved', lambda:
+                              json.loads(guest_notice('qvac-guest-inventory.json'))['attributionReviewPending'] == [])
+
         except (OSError, ValueError, RuntimeError, BadZipFile):
             checks.append({'check': 'readable_artifact', 'passed': False})
     return {'checks': checks, 'passed': all(row['passed'] for row in checks), 'artifact': artifact_result}
@@ -409,8 +457,11 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--root', type=Path, default=ROOT)
     parser.add_argument('--artifact', type=Path, help='Also verify the final APK contents and manifest')
+    parser.add_argument('--public-release', action='store_true', help='Require resolved guest distribution reviews')
     args = parser.parse_args(argv)
-    result = audit(args.root, args.artifact)
+    if args.public_release and args.artifact is None:
+        parser.error('--public-release requires --artifact')
+    result = audit(args.root, args.artifact, args.public_release)
     print(json.dumps(result, indent=2, sort_keys=True))
     return 0 if result['passed'] else 1
 

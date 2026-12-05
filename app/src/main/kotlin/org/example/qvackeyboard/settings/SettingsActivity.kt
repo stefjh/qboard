@@ -16,7 +16,7 @@ import android.widget.LinearLayout
 import android.widget.Toast
 import kotlinx.coroutines.*
 import org.example.qvackeyboard.R
-import org.example.qvackeyboard.wiring.InvitationKind
+import org.example.qvackeyboard.pairing.InvitationKind
 import org.example.qvackeyboard.wiring.ScannedInvitation
 import org.example.qvackeyboard.wiring.QBoardApplication
 import org.example.qvackeyboard.core.*
@@ -65,7 +65,7 @@ class SettingsActivity : Activity() {
         state = lastNonConfigurationInstance as? SettingsState ?: SettingsState(PresetDraftSession(app.presets))
         state.microphoneDenialObserved = state.microphoneDenialObserved || savedInstanceState?.getBoolean("microphone-denial-observed") == true
         controller = SettingsController(state, app.modelSettings, getString(R.string.agent_reply_settings_failed))
-        val pendingKind = savedInstanceState?.getInt("workspace-pairing-request")?.let(InvitationKind::fromRequestCode)
+        val pendingKind = savedInstanceState?.getInt("workspace-pairing-request")?.let(::invitationForRequest)
             ?: InvitationKind.ACCOUNT_DEVICE.takeIf { savedInstanceState?.getBoolean("account-device-review") == true }
         scan.restore(savedInstanceState?.getBoolean("workspace-scan-pending") == true,
             pendingKind.takeIf { app.workspacePairing.current == null })
@@ -163,7 +163,7 @@ class SettingsActivity : Activity() {
                 val notice = scan.takeNotice()
                 page.workspace(notice, { owner ->
                     workspaceSetupController(owner, app.agentSettings, app.workspaceAccess, app::disconnectWorkspace,
-                        app.workspacePairing, ApprovalName(getString(R.string.agent_name)), notice != null)
+                        app.workspacePairing.current, ApprovalName(getString(R.string.agent_name)), notice != null)
                 }, ::scanWorkspace, ::confirmStopPairing) {
                     app.agentSettings.approved()?.let { approved ->
                         navigate(Page.AGENT_PREFERENCES) { state.agentPreferences = AgentPreferencesDraft(approved, app.agentSettings) }

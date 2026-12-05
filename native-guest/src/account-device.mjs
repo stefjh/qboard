@@ -1,4 +1,4 @@
-import { bounded, fileConversationStore, keyHex32, privateJsonRecord } from '../../workspace-agent/src/mobile-api.mjs'
+import { bounded, coreApi, fileConversationStore, keyHex32, privateJsonRecord } from '../../workspace-agent/src/mobile-api.mjs'
 
 const key = value => typeof value === 'string' && /^[a-f0-9]{64}$/.test(value)
 const fail = code => { throw new Error(code) }
@@ -15,8 +15,8 @@ export function deviceInvitation(raw, decode) {
   return { invite, account: keyHex32(decoded.baseKey), member: keyHex32(decoded.memberId), nodes: decoded.additionalNodes }
 }
 
-export async function requireInvitingOwner(client, workspace, provider, expectedMember) {
-  const { devices } = await client.listDevices({ meshId: workspace })
+export async function requireInvitingOwner(client, workspace, provider, expectedMember, api = coreApi) {
+  const devices = await api.devices(client, workspace)
   if (!Array.isArray(devices) || devices.length > 256 ||
       !devices.some(d => !d.revoked && keyHex32(d.id) === provider && keyHex32(d.memberId) === expectedMember))
     fail('PROVIDER_CHANGED')
@@ -53,7 +53,7 @@ export function deviceStorage(fs, memberPath) {
 /** Core creates the account topic during redemption. A cold worker may need a
  * direct dial to the verified desktop while Core is still waiting for a peer. */
 export async function joinAccountDevice(host, api, binding, invitation, timeout) {
-  const current = await host.client.account({})
+  const current = await api.accountState(host.client)
   if (current.meshId === binding.account && current.writable) return
   let timer
   const dial = () => {
@@ -91,21 +91,20 @@ export async function awaitDesktop(host, binding, stillCurrent, requestDeadline)
   fail('PROVIDER_OFFLINE')
 }
 
-export async function verifyAccount(client, binding) {
-  const account = await client.account({})
+export async function verifyAccount(client, binding, api = coreApi) {
+  const account = await api.accountState(client)
   if (account.meshId !== binding.account || !account.writable) fail('WORKSPACE_NOT_READY')
 }
 
-export async function requireDesktopMember(client, binding) {
-  await verifyAccount(client, binding)
-  const [self, registered] = await Promise.all([client.deviceInfo({}), client.listDevices({meshId: binding.account})])
-  const devices = registered?.devices
+export async function requireDesktopMember(client, binding, api = coreApi) {
+  await verifyAccount(client, binding, api)
+  const [ownId, devices] = await Promise.all([api.ownDeviceId(client), api.devices(client, binding.account)])
   if (!Array.isArray(devices) || devices.length > 256) fail('PROVIDER_CHANGED')
   const active = id => devices.find(d => keyHex32(d.id) === id && !d.revoked)
-  const phone = active(keyHex32(self.id)), desktop = active(binding.provider)
+  const phone = active(keyHex32(ownId)), desktop = active(binding.provider)
   // Device rows can replicate separately. An explicitly revoked row is final;
   // an absent row is not yet evidence about either device's membership.
-  for (const id of [keyHex32(self.id), binding.provider]) {
+  for (const id of [keyHex32(ownId), binding.provider]) {
     const row = devices.find(d => keyHex32(d.id) === id)
     if (row?.revoked) fail('PROVIDER_CHANGED')
     if (!row || !keyHex32(row.memberId)) fail('WORKSPACE_NOT_READY')

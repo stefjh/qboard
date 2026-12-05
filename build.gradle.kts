@@ -161,7 +161,7 @@ project(":app") {
                     }
                 }.sorted()
             }
-            val verifyLibraries = tasks.register<Exec>("verify${suffix}PackageLicenses") {
+            val verifyLibraries = tasks.register<Exec>("verify${suffix}PackagedWorkersAndNativeLibraries") {
                 group = "verification"
                 description = "Verify that the packaged native libraries exclude FFmpeg."
                 dependsOn("assemble$suffix")
@@ -180,6 +180,7 @@ project(":app") {
                     args("--guest-worker-pin", pin.asFile.absolutePath)
                 }
             }
+            tasks.register("verify${suffix}PackageLicenses") { dependsOn(verifyLibraries) }
             tasks.register("write${suffix}CandidateManifest") {
                 group = "verification"
                 description = "Build and verify the exact $buildType APK for synthetic acceptance."

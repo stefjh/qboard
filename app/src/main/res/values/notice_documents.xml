@@ -1,0 +1,30 @@
+<resources>
+    <string-array name="notice_document_titles" translatable="false">
+        <item>@string/about_privacy</item>
+        <item>@string/about_license</item>
+        <item>@string/about_notices</item>
+        <item>@string/about_font</item>
+        <item>@string/about_runtime_license</item>
+        <item>@string/about_runtime_notices</item>
+        <item>@string/about_core_license</item>
+        <item>@string/about_core_notices</item>
+        <item>@string/about_guest_notices</item>
+        <item>@string/about_guest_changes</item>
+        <item>@string/about_mpl</item>
+        <item>@string/about_mpl_sources</item>
+    </string-array>
+    <string-array name="notice_document_paths" translatable="false">
+        <item>privacy.txt</item>
+        <item>licenses/QBoard-LICENSE.txt</item>
+        <item>licenses/QBoard-NOTICE.txt</item>
+        <item>licenses/Geist-OFL.txt</item>
+        <item>qvac/LICENSE</item>
+        <item>qvac/NOTICE</item>
+        <item>licenses/qvac-core-LICENSE.txt</item>
+        <item>licenses/qvac-core-NOTICE.txt</item>
+        <item>licenses/qvac-guest-NOTICES.txt</item>
+        <item>licenses/qvac-core-MODIFICATIONS.txt</item>
+        <item>licenses/MPL-2.0.txt</item>
+        <item>licenses/QVAC-MPL-NOTICES.txt</item>
+    </string-array>
+</resources>

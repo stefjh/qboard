@@ -5,20 +5,30 @@ const { MAX_FRAME, VERSION } = require('./protocol.cjs')
 /** Bounded UTF-8 newline framing for the private worklet; no model policy here. */
 class JsonChannel {
   constructor(stream) {
-    this.stream = stream; this.buffer = bytes.alloc(0); this.queue = []; this.waiter = null; this.ended = false
+    this.stream = stream; this.partial = null; this.used = 0; this.queue = []; this.waiter = null; this.ended = false
     this.data = (chunk) => {
-      if (this.buffer.length + chunk.length > MAX_FRAME) return this.close()
-      this.buffer = bytes.concat([this.buffer, chunk])
-      let newline
-      while ((newline = this.buffer.indexOf(10)) !== -1) {
-        const frame = this.buffer.subarray(0, newline)
-        this.buffer = this.buffer.subarray(newline + 1)
+      let offset = 0
+      while (offset < chunk.length && !this.ended) {
+        const newline = chunk.indexOf(10, offset)
+        const end = newline < 0 ? chunk.length : newline
+        const part = chunk.subarray(offset, end)
+        // The delimiter belongs to the frame, even when it arrives in the next read.
+        if (this.used + part.length >= MAX_FRAME) return this.close()
+        if (newline < 0 || this.used) {
+          this.partial ??= bytes.alloc(MAX_FRAME)
+          this.partial.set(part, this.used)
+          this.used += part.length
+        }
+        if (newline < 0) break
         if (this.queue.length >= 2) return this.close()
+        const frame = this.used ? this.partial.subarray(0, this.used) : part
         const text = bytes.toString(frame, 'utf8')
         if (!bytes.equals(bytes.from(text, 'utf8'), frame)) return this.close()
         this.queue.push(text)
+        this.used = 0
+        offset = newline + 1
+        this.flush()
       }
-      this.flush()
     }
     this.finish = () => { this.ended = true; this.flush() }
     stream.on('data', this.data); stream.on('close', this.finish); stream.on('error', this.finish)

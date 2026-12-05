@@ -133,6 +133,22 @@ export const coreApi = Object.freeze({
     return rowsFrom(client.meshStatusWatch({}), 'peerDeviceIds', (ids) =>
       Array.isArray(ids) && ids.every((id) => typeof id === 'string') ? ids.includes(providerKey) : null)
   },
+  async accountState(client) {
+    const { meshId, writable } = await client.account({})
+    return { meshId, writable }
+  },
+  async ownDeviceId(client) { return (await client.deviceInfo({})).id },
+  async devices(client, meshId) { return (await client.listDevices({ meshId }))?.devices },
+  async members(client, meshId) { return (await client.listMembers({ meshId }))?.members },
+  async projectSnapshot(client, meshId) {
+    const [catalog, inventory, members, devices, ownId] = await Promise.all([
+      client.listProjects({ meshId }), client.listAgents({ meshId }),
+      this.members(client, meshId), this.devices(client, meshId), this.ownDeviceId(client)
+    ])
+    // Preserve full records. Approval fingerprints cover unknown vendor fields as well.
+    return { projects: catalog?.projects, agents: inventory?.agents, members, devices, ownId }
+  },
+  watchProjects(client, meshId) { return client.projectsWatch({ meshId })[Symbol.asyncIterator]() },
   async workspaces(client) { return workspaceRows((await client.listMeshes({}))?.meshes) },
   watchWorkspaces(client) { return rowsFrom(client.meshesWatch(), 'meshes', workspaceRows) },
   joinWorkspace(client, invite) { return client.joinMesh({ invite }) },

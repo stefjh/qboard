@@ -1,6 +1,6 @@
 package org.example.qvackeyboard.settings.panels
 
-import org.example.qvackeyboard.wiring.InvitationKind
+import org.example.qvackeyboard.pairing.InvitationKind
 import org.example.qvackeyboard.settings.state.AgentSetupController
 import org.example.qvackeyboard.settings.state.AgentSetupMessage
 import org.example.qvackeyboard.settings.state.AgentSetupOperation

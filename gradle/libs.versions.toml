@@ -10,6 +10,7 @@ targetSdk = "36"
 camera = "1.7.0"
 
 [libraries]
+bare-kit-android = { module = "com.github.holepunchto.bare-kit-kotlin:bare-kit-kotlin-android", version = "v0.2.2" }
 coroutines-android = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-android", version.ref = "coroutines" }
 coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "coroutines" }
 serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version = "1.11.0" }

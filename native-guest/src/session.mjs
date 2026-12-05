@@ -33,7 +33,7 @@ async function deviceBinding(options, target, invitation, binding, deadline) {
     const pin = await (await prior.inspectSaved(Math.min(deadline, Date.now() + 35_000))).describe()
     if (pin.mesh !== target.project || pin.agent !== target.agent || pin.providerKey !== target.provider)
       throw new Error('PROVIDER_CHANGED')
-    await requireInvitingOwner(member.client, prior.discoveryMesh, pin.providerKey, invitation.member)
+    await requireInvitingOwner(member.client, prior.discoveryMesh, pin.providerKey, invitation.member, options.api)
     return checkedBinding({ ...target, workspace: prior.discoveryMesh, account: invitation.account })
   } finally { await member.close() }
 }

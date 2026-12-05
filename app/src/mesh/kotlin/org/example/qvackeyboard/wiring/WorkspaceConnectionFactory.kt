@@ -1,5 +1,6 @@
 package org.example.qvackeyboard.wiring
 
+import org.example.qvackeyboard.pairing.InvitationKind
 import org.example.qvackeyboard.workflows.OutboundTextAuthorizer
 import android.content.Context
 import android.content.Intent
@@ -18,7 +19,7 @@ internal fun createWorkspaceConnection(context: Context, review: OutboundTextAut
         override val enrollment: WorkspaceEnrollment = adapter
         override val invitationScanner = object : WorkspaceInvitationScanner {
             override fun createIntent(kind: InvitationKind) = WorkspaceQr.scanner(context,
-                QrScanFormat(kind.prefix, InvitationKind.MAX_LENGTH))
+                QrScanFormat(kind.prefix, MAX_INVITATION_LENGTH))
             override fun readResult(result: Intent?) = WorkspaceQr.take(result)
         }
     }

@@ -170,3 +170,19 @@ The [RC1 dependency provenance audit](PACKAGE-PROVENANCE.md) identifies which SD
 ### Authority at submission
 
 The phone rechecks the approved agent, model, tools and audience against its local replica before sending. The stock Desktop write accepts the project, agent, chat and message. It carries no condition on the reviewed policy revision or membership. Changes can replicate between the check and execution. Desktop enforces its current execution policy and tool approvals. Restrict membership and tools on projects used for sensitive requests.
+
+### What the phone can authorize
+
+The final phone check is a preflight. It compares the approved policy, membership,
+provider, destination chat and exact outgoing text before requesting a write.
+The stock Core write has no atomic condition for the reviewed policy revision.
+A change during replication can reach Desktop between these operations. An
+authoritative guarantee would require Desktop to validate a revocable grant for
+this request, audience, provider and policy revision at acceptance and before
+tool execution. QBoard treats an uncertain write as potentially submitted.
+
+Both workers run under the keyboard's Android UID. For a public build the
+publisher must decide whether to entrust those exact vendor bytes with that
+authority. Record the decision with the APK and worker digests, the pinned Core
+archive and modifications, the outstanding source-provenance limits and the
+stock Desktop version exercised. The source audit supplies inputs to that decision.

@@ -86,3 +86,14 @@ See the [upstream revision and hashes](../app/licenses/Geist-provenance.json).
 The [SIL Open Font License 1.1](../app/src/main/assets/licenses/Geist-OFL.txt)
 is packaged into the APK at `assets/licenses/Geist-OFL.txt`. The font is public QV.AC
 website branding reference, not a claim of the consumer app's exact Android font.
+
+## Open guest distribution reviews
+
+The public APK check requires an empty pending list in the verified guest inventory. The following exact registry archives still need publisher review. Keep the upstream evidence, decision, reviewer and date with each completed record.
+
+| Archive | Declared terms | Missing evidence | Locked integrity |
+|---|---|---|---|
+| [autobee 2.15.0](https://registry.npmjs.org/autobee/-/autobee-2.15.0.tgz) | Apache-2.0 | Applicable attribution for this exact archive | `sha512-uQT+YQ2AbJDmaabScJ4P4Co6XrDqGcGbeBQhvGkOarRm9Bed7+8XAvE6sYqvNJR1D2orhgBxBDYTsQW6rSsGeA==` |
+| [corestore 7.16.1](https://registry.npmjs.org/corestore/-/corestore-7.16.1.tgz) | MIT | Applicable copyright text | `sha512-Zk2lirmXxNKxdKp7aqObnPxQKUzc+DmAfzff45EZDxSeW2k8UbXlEEPrg35Xme5OC6E/ZkZgSZaAe3Ki9NI44w==` |
+| [noise-curve-ed 2.1.0](https://registry.npmjs.org/noise-curve-ed/-/noise-curve-ed-2.1.0.tgz) | ISC | Applicable copyright text | `sha512-zAzJx+VwZM3w6EA1hTmDhJfvAnCeBQn/1FAeZ0LtGxCcCtlAK/uJXQVF/eDVUOaAZ286lHlx77WJ+qj9SmsRRg==` |
+| [varint 5.0.0](https://registry.npmjs.org/varint/-/varint-5.0.0.tgz) | MIT | Applicable copyright text | `sha512-gC13b/bWrqQoKY2EmROCZ+AR0jitc6DnDGaQ6Ls9QpKmuSgJB1eQ7H3KETtQm7qSdMWMKCmsshyCmUwMLh3OAA==` |

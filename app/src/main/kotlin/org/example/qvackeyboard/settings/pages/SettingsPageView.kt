@@ -18,7 +18,7 @@ import org.example.qvackeyboard.core.PromptPreset
 import org.example.qvackeyboard.keyboard.ReadinessFix
 import org.example.qvackeyboard.keyboard.SpeechReadiness
 import org.example.qvackeyboard.platform.AndroidWindowInsets
-import org.example.qvackeyboard.wiring.InvitationKind
+import org.example.qvackeyboard.pairing.InvitationKind
 import org.example.qvackeyboard.settings.panels.AboutPanel
 import org.example.qvackeyboard.settings.panels.AgentReplySettingsPanel
 import org.example.qvackeyboard.settings.panels.AgentSetupPanel

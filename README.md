@@ -2,9 +2,10 @@
 
 QBoard is an independent, open-source voice keyboard for Android. It inserts
 text into the active field and never submits the message. Use it alongside
-your usual typing keyboard. **QBoard** allows running all models **locally on
-the phone** and can connect to Tether's QV.AC Desktop for usage of larger
-models and agentic support, such as information gathering.
+your usual typing keyboard. Dictation, correction and translation run on the phone
+with supported models you download or import. With an optional paired QV.AC
+Desktop agent, you can review the outgoing text and destination chat before
+sending a request to Desktop.
 
 The tests, architecture audits and verification results are preserved in the [engineering review snapshot](https://github.com/stefjh/qboard-pub/blob/711a075c6420d92fde5fd2ce82f3762fc611e39c/docs/ENGINEERING-REVIEW.md).
 
@@ -50,7 +51,7 @@ Use JDK 17, Android SDK 36, NDK 29.0.14206865, Python 3.12 and Node 22.21+ on th
 ```sh
 python3 tools/prepare-qvac-development.py &&
   ./gradlew :app:writeReleaseCandidateManifest &&
-  python3 tools/check-release.py --artifact app/build/outputs/apk/release/app-release-unsigned.apk
+  python3 tools/check-release.py --public-release --artifact app/build/outputs/apk/release/app-release-unsigned.apk
 ```
 
 Gradle installs the guest packages from their npm lock into a temporary build directory. For an offline build, populate the npm cache as well as the Gradle dependencies and use `--offline`.
@@ -86,16 +87,22 @@ python3 tools/signed_candidate.py \
   adb -d install -r "$release_dir/app-release.apk"
 ```
 
-Qualification checks the SDK revision and version against the source pin and compares the reported runtime libraries with the release lock. The separate JSON record includes the build-reported SDK cache origin and artifact-set digest, the release commit, both APK digests and the verified signing certificate. The signature covers the APK. To run the Pixel checks, open the review snapshot alongside this checkout and give its runner the release artifacts. Run these commands from the release checkout.
+Qualification checks the SDK revision and version against the source pin and compares the reported runtime libraries with the release lock. The separate JSON record includes the build-reported SDK cache origin and artifact-set digest, the release commit, both APK digests and the verified signing certificate. The signature covers the APK. Run the external harness against the clean release checkout. Supply its exact Git revision as the candidate. Add `--offline` if the caches are populated. Add `--android --geist-file PATH` for the JVM tests, adapter consumers and unsigned APK checks.
 
 ```sh
-git worktree add --detach ../qboard-review 711a075c6420d92fde5fd2ce82f3762fc611e39c &&
-  python3 ../qboard-review/tests/pixel-acceptance.py \
+git clone --branch rc1-candidate-harness https://github.com/stefjh/qboard-pub.git ../qboard-review &&
+  git -C ../qboard-review checkout --detach 1873de46c21ee35f2dd0f659016072f653aa9eba &&
+  test "$(git -C ../qboard-review rev-parse HEAD)" = 1873de46c21ee35f2dd0f659016072f653aa9eba &&
+  python3 -B ../qboard-review/review.py --candidate "$PWD" --revision "$(git rev-parse HEAD)"
+```
+
+For physical acceptance, use the same pinned harness with the signed receipt and APK. Begin onboarding with a clean installation and QBoard unselected.
+
+```sh
+python3 ../qboard-review/fixtures/tests/pixel-acceptance.py \
   --apk "$release_dir/app-release.apk" --candidate "$release_dir/qboard-signed-candidate.json" \
   --signer-sha256 "$QBOARD_SIGNER_SHA256"
 ```
-
-For later runs, reuse the pinned worktree and run its acceptance command again. The snapshot includes the practice editor and the [device setup instructions](https://github.com/stefjh/qboard-pub/blob/711a075c6420d92fde5fd2ce82f3762fc611e39c/docs/ENGINEERING-REVIEW.md#run-the-checks). Begin onboarding with a clean installation and QBoard unselected.
 
 ## Dependencies
 

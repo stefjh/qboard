@@ -16,7 +16,7 @@ const meshKey = (value) => typeof value === 'string' && /^[0-9a-f]{64}$/.test(va
 
 /** The workspace can advertise a project before its replica accepts writes.
  * Wait for the approved project itself. Only metadata reads are retried. */
-export async function awaitProjectWriter(client, projectId, stillCurrent, budget = 18_000) {
+export async function awaitProjectWriter(client, projectId, stillCurrent, budget = 18_000, api = coreApi) {
   const pending = 'WORKSPACE_PROJECT_WRITE_PENDING'
   const deadline = Date.now() + budget
   let stopped = false
@@ -24,7 +24,7 @@ export async function awaitProjectWriter(client, projectId, stillCurrent, budget
     await bounded(async () => {
       let justOpened = false
       while (!stopped && stillCurrent()) {
-        const rows = await coreApi.workspaces(client)
+        const rows = await api.workspaces(client)
         if (stopped || !stillCurrent()) fail(pending)
         const project = rows.find(row => row.id === projectId)
         if (project?.account || project?.compute || project?.workspace) fail('PROVIDER_CHANGED')
@@ -32,7 +32,7 @@ export async function awaitProjectWriter(client, projectId, stillCurrent, budget
         if (!project?.open && !justOpened) {
           // A scoped read opens an idle replica without switching the workspace.
           justOpened = true
-          try { await client.listDevices({ meshId: projectId }) }
+          try { await api.devices(client, projectId) }
           catch (error) {
             // Core may drop a stale mesh row (100102) or still be joining (100115).
             if (!['100102', '100115'].includes(String(error?.code))) throw error
@@ -75,22 +75,17 @@ function sharedDestination(projects, workspace, phone, provider) {
   return shared[0]
 }
 
-async function inspectProject(client, workspace, onProvider, binding) {
-  if (binding) await requireDesktopMember(client, binding)
-  const input = { meshId: workspace }
-  const [catalog, inventory, membership, registered, self] = await Promise.all([
-    client.listProjects(input), client.listAgents(input), client.listMembers(input),
-    client.listDevices(input), client.deviceInfo({})
-  ])
-  const devices = registered?.devices
-  if (!Array.isArray(inventory?.agents) || inventory.agents.length > 1024 ||
-      !Array.isArray(devices) || devices.length > 256 || !keyHex32(self?.id)) fail('AGENT_POLICY_INVALID')
+async function inspectProject(client, workspace, onProvider, binding, api) {
+  if (binding) await requireDesktopMember(client, binding, api)
+  const { projects, agents, members, devices, ownId } = await api.projectSnapshot(client, workspace)
+  if (!Array.isArray(agents) || agents.length > 1024 ||
+      !Array.isArray(devices) || devices.length > 256 || !keyHex32(ownId)) fail('AGENT_POLICY_INVALID')
   const deviceMember = key => keyHex32(devices.find(d => keyHex32(d.id) === key && !d.revoked)?.memberId)
-  const phone = activeDeviceMember(self.id, devices, membership?.members)
+  const phone = activeDeviceMember(ownId, devices, members)
   if (!phone) fail('WORKSPACE_NOT_READY')
   // Device mode selects the already approved agent of the same member.
   // A workspace guest sees the shared copy belonging to the other member.
-  const shared = inventory.agents.filter(a => a?.shared === true && (binding || !a.isDefault) && !exclusion(a) &&
+  const shared = agents.filter(a => a?.shared === true && (binding || !a.isDefault) && !exclusion(a) &&
     deviceMember(keyHex32(a.providerDeviceId)) === keyHex32(a.ownerMemberId) &&
     keyHex32(a.ownerMemberId) && (binding
       ? a.id === binding.agent && keyHex32(a.providerDeviceId) === binding.provider && keyHex32(a.ownerMemberId) === phone
@@ -101,12 +96,11 @@ async function inspectProject(client, workspace, onProvider, binding) {
   // definition, member identities and device identities remain part of the grant.
   const { hostReachable, ...agent } = shared[0]
   onProvider?.(keyHex32(agent.providerDeviceId))
-  const projects = catalog?.projects
   if (!Array.isArray(projects) || projects.length > 2048) fail('AGENT_POLICY_INVALID')
   const project = sharedDestination(binding ? projects.filter(p => p.projectId === binding.project) : projects,
     workspace, phone, keyHex32(agent.ownerMemberId))
   const audience = project.memberIds.map(keyHex32).sort()
-  const pin = pinAgent(project.projectId, agent, membership?.members, devices)
+  const pin = pinAgent(project.projectId, agent, members, devices)
   const projectPolicy = fingerprint(workspace, pin.policy, JSON.stringify(audience))
   const policy = binding ? fingerprint('account-device-v1', binding.account, projectPolicy) : projectPolicy
   return { pin: { ...pin, policy },
@@ -116,29 +110,31 @@ async function inspectProject(client, workspace, onProvider, binding) {
 
 // Resolve the agent in the workspace and use the project mesh for every chat,
 // chunk watch and cancellation. A stale approval must never redirect a draft.
-export async function projectRoute(client, workspace, { waitMillis = 0, onProvider, binding } = {}) {
+export async function projectRoute(client, workspace, { waitMillis = 0, onProvider, binding, api = coreApi, awaitReady } = {}) {
   let initial
-  try { initial = await inspectProject(client, workspace, onProvider, binding) }
+  try { initial = await inspectProject(client, workspace, onProvider, binding, api) }
   catch (error) {
     if (!waitMillis || error?.message !== 'WORKSPACE_PROJECT_REQUIRED') throw error
     // Admission on Desktop and receipt of the project key on Android can be
     // separate events. Keep this worklet alive while the project listing syncs.
-    const stream = client.projectsWatch({ meshId: workspace })[Symbol.asyncIterator]()
+    const stream = api.watchProjects(client, workspace)
     let stopped = false
     try {
       initial = await bounded(async () => {
         while (!stopped && !(await stream.next()).done && !stopped) {
-          try { return await inspectProject(client, workspace, undefined, binding) }
+          try { return await inspectProject(client, workspace, undefined, binding, api) }
           catch (next) { if (next?.message !== 'WORKSPACE_PROJECT_REQUIRED') throw next }
         }
         throw error
       }, waitMillis, 'WORKSPACE_PROJECT_REQUIRED')
     } finally { stopped = true; await closeWorkspaceWatch(stream) }
   }
-  const api = { ...coreApi, async agentContext(client, mesh, agent) {
-    const current = await inspectProject(client, workspace, undefined, binding)
+  const routeApi = { ...api,
+    ...(awaitReady && { awaitReady: (current, deadline) => awaitReady(initial.pin.mesh, current, deadline) }),
+    async agentContext(client, mesh, agent) {
+    const current = await inspectProject(client, workspace, undefined, binding, api)
     if (current.pin.mesh !== mesh || current.pin.agent !== agent) fail('PROVIDER_CHANGED')
     return current
   } }
-  return { mesh: initial.pin.mesh, initial, api }
+  return { mesh: initial.pin.mesh, initial, api: routeApi }
 }

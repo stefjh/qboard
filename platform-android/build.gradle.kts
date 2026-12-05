@@ -24,6 +24,6 @@ kotlin {
 
 dependencies {
     implementation(libs.coroutines.android)
-    implementation(project(":core"))
-    implementation(project(":workflows"))
+    api(project(":core"))
+    api(project(":workflows"))
 }

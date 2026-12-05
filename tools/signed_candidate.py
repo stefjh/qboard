@@ -83,7 +83,7 @@ def qualify(unsigned, manifest, signed, expected, statement, signature, builder_
     signer = verify_signer(signed, expected)
     compare_payloads(unsigned, signed)
     subprocess.run(['zipalign', '-c', '-P', '16', '4', str(signed)], check=True)
-    subprocess.run([sys.executable, '-B', str(ROOT / 'tools/check-release.py'), '--artifact', str(signed)], check=True)
+    subprocess.run([sys.executable, '-B', str(ROOT / 'tools/check-release.py'), '--public-release', '--artifact', str(signed)], check=True)
     if digest != apk_candidate.sha256_file(signed) or candidate['apk_sha256'] != apk_candidate.sha256_file(unsigned):
         raise ValueError('APK changed during qualification.')
     return apk_candidate.validate(candidate | {'apk_sha256': digest, 'signing': {

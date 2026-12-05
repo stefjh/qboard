@@ -32,6 +32,6 @@ dependencies {
     val sdk = rootProject.extra["qboardSdk"] as Provider<Map<String, String>>
     implementation(sdk.map { it.getValue("sdk_coordinate") })
     implementation(libs.serialization.json)
-    implementation(project(":core"))
-    implementation(project(":workflows"))
+    api(project(":core"))
+    api(project(":workflows"))
 }

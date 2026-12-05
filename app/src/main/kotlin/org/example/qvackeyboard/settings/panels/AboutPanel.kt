@@ -14,22 +14,9 @@ internal class AboutPanel(context: Context, ui: SettingsWidgets, scope: Coroutin
     val view = ui.column().apply {
         addView(ui.text(context.getString(R.string.about_title), true))
         addView(ui.text(context.getString(R.string.about_independent)))
-        for ((title, asset) in listOf(
-            R.string.about_privacy to "privacy.txt",
-            R.string.about_license to "licenses/QBoard-LICENSE.txt",
-            R.string.about_notices to "licenses/QBoard-NOTICE.txt",
-            R.string.about_font to "licenses/Geist-OFL.txt",
-            R.string.about_runtime_license to "qvac/LICENSE",
-            R.string.about_runtime_notices to "qvac/NOTICE",
-            R.string.about_core_license to "licenses/qvac-core-LICENSE.txt",
-            R.string.about_core_notices to "licenses/qvac-core-NOTICE.txt",
-            R.string.about_guest_notices to "licenses/qvac-guest-NOTICES.txt",
-            R.string.about_guest_changes to "licenses/qvac-core-MODIFICATIONS.txt",
-            R.string.about_mpl to "licenses/MPL-2.0.txt",
-            R.string.about_mpl_sources to "licenses/QVAC-MPL-NOTICES.txt",
-        )) {
-            // SDK-free checks do not package the optional runtime documents.
-            if (!runCatching { context.assets.open(asset).use { } }.isSuccess) continue
+        val titles = context.resources.getStringArray(R.array.notice_document_titles)
+        val paths = context.resources.getStringArray(R.array.notice_document_paths)
+        for ((index, asset) in paths.withIndex()) {
             val body = ui.text("").apply { setTextIsSelectable(true) }
             val panel = ui.column().apply { visibility = View.GONE }
             val pageLabel = ui.text("")
@@ -47,7 +34,7 @@ internal class AboutPanel(context: Context, ui: SettingsWidgets, scope: Coroutin
             previous.setOnClickListener { page--; render() }
             next.setOnClickListener { page++; render() }
             panel.addView(pageLabel); panel.addView(body); panel.addView(previous); panel.addView(next)
-            addView(ui.button(context.getString(title)) {
+            addView(ui.button(titles[index]) {
                 if (panel.visibility == View.VISIBLE) panel.visibility = View.GONE
                 else {
                     panel.visibility = View.VISIBLE

@@ -80,7 +80,7 @@ androidComponents {
 }
 kotlin { compilerOptions { jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17) } }
 dependencies {
-    implementation(sdk.map { it.getValue("sdk_coordinate") })
-    implementation(project(":workflows"))
+    implementation(libs.bare.kit.android)
+    api(project(":workflows"))
     implementation(libs.coroutines.android); implementation(libs.serialization.json)
 }

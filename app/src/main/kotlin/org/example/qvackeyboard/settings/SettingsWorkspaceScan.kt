@@ -5,9 +5,16 @@ import android.app.AlertDialog
 import android.content.Intent
 import android.util.Log
 import org.example.qvackeyboard.R
-import org.example.qvackeyboard.wiring.InvitationKind
+import org.example.qvackeyboard.pairing.InvitationKind
 import org.example.qvackeyboard.wiring.ScannedInvitation
 import org.example.qvackeyboard.wiring.WorkspaceInvitationScanner
+
+internal val InvitationKind.requestCode: Int get() = when (this) {
+    InvitationKind.WORKSPACE -> 43
+    InvitationKind.ACCOUNT_DEVICE -> 44
+}
+
+internal fun invitationForRequest(code: Int) = InvitationKind.entries.singleOrNull { it.requestCode == code }
 
 /** A scan returns a one-use invitation. Only the fact that the scanner is open survives recreation. */
 internal class SettingsWorkspaceScan(
@@ -51,7 +58,7 @@ internal class SettingsWorkspaceScan(
     }
 
     fun receive(code: Int, result: Int, data: Intent?, onEnrollmentPage: Boolean, start: (ScannedInvitation) -> Boolean): Boolean {
-        val kind = InvitationKind.fromRequestCode(code) ?: return false
+        val kind = invitationForRequest(code) ?: return false
         pending = false
         val scanned = try {
             if (result == Activity.RESULT_OK) scanner.readResult(data) else null
