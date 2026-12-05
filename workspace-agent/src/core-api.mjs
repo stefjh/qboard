@@ -145,7 +145,8 @@ export const coreApi = Object.freeze({
       client.listProjects({ meshId }), client.listAgents({ meshId }),
       this.members(client, meshId), this.devices(client, meshId), this.ownDeviceId(client)
     ])
-    // Preserve full records. Approval fingerprints cover unknown vendor fields as well.
+    // The grant hashes the full agent record except transient reachability. Member and
+    // device identity fields are selected separately by pinAgent.
     return { projects: catalog?.projects, agents: inventory?.agents, members, devices, ownId }
   },
   watchProjects(client, meshId) { return client.projectsWatch({ meshId })[Symbol.asyncIterator]() },

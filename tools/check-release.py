@@ -380,6 +380,9 @@ def audit(root, artifact=None, public_release=False):
             passed = False
         checks.append({'check': name, 'passed': passed})
 
+    if public_release:
+        check('public_release_artifact_supplied', lambda: artifact is not None)
+
     spec = importlib.util.spec_from_file_location('qboard_apk_audit', Path(__file__).with_name('apk-audit.py'))
     apk_audit = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(apk_audit)

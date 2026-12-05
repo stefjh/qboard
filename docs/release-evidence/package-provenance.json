@@ -26,7 +26,7 @@
       "dist-lib/workspace-discovery.mjs": "8aac8f9e47f210739d75ba5f61385bd03c665ecaca6f22189267828663079455",
       "package.json": "92a1b847f9b2d48cdaa89a5a799995381d3d3e222edd30ddb8e529d23b97a672"
     },
-    "workerSha256": "ce1414811735e8bb876b09fc628bc1e653e4c22492eae39d47cc9ffa3281203f",
+    "workerSha256": "756bb8d4eb60282f720f359c0e17afe4df38b557430e5b72893fbcae57cdd790",
     "package": "@qvac/core@1.0.0",
     "authenticatedSourceBuild": false
   },

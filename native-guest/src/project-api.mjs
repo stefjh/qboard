@@ -129,12 +129,14 @@ export async function projectRoute(client, workspace, { waitMillis = 0, onProvid
       }, waitMillis, 'WORKSPACE_PROJECT_REQUIRED')
     } finally { stopped = true; await closeWorkspaceWatch(stream) }
   }
-  const routeApi = { ...api,
+  const routeApi = {
+    ...api,
     ...(awaitReady && { awaitReady: (current, deadline) => awaitReady(initial.pin.mesh, current, deadline) }),
     async agentContext(client, mesh, agent) {
-    const current = await inspectProject(client, workspace, undefined, binding, api)
-    if (current.pin.mesh !== mesh || current.pin.agent !== agent) fail('PROVIDER_CHANGED')
-    return current
-  } }
+      const current = await inspectProject(client, workspace, undefined, binding, api)
+      if (current.pin.mesh !== mesh || current.pin.agent !== agent) fail('PROVIDER_CHANGED')
+      return current
+    }
+  }
   return { mesh: initial.pin.mesh, initial, api: routeApi }
 }
