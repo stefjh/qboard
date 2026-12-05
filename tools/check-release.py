@@ -47,7 +47,8 @@ def notice_inventory_ok(root):
     required = {member for _, member in PACKAGED_DOCUMENTS + APK_NOTICE_FILES}
     required.update(SDK_DOCUMENTS)
     required.update('assets/licenses/' + name for name in GUEST_DOCUMENTS)
-    return (len(titles) == len(paths) == len(required) and all(t and t.startswith('@string/') for t in titles)
+    return (len(set(titles)) == len(titles) == len(paths) == len(required)
+            and all(t and t.startswith('@string/') for t in titles)
             and {'assets/' + path for path in paths} == required)
 
 

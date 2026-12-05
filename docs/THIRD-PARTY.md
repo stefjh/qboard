@@ -89,7 +89,7 @@ website branding reference, not a claim of the consumer app's exact Android font
 
 ## Open guest distribution reviews
 
-The public APK check requires an empty pending list in the verified guest inventory. The following exact registry archives still need publisher review. Keep the upstream evidence, decision, reviewer and date with each completed record.
+Public qualification checks the final inventory against `docs/release-evidence/guest-inventory.sha256` and requires an empty pending list. On 2026-12-05 the source review found no root legal file in these four locked archives. The autobee README declares Apache-2.0. The corestore and varint READMEs declare MIT. The exact noise-curve-ed tag matches the published files. The evidence still leaves the distribution decisions below open. Record the publisher’s reviewer, date, exact-version evidence and disposition, rebuild the guest, and refresh the digest only after verifying the regenerated inventory.
 
 | Archive | Declared terms | Missing evidence | Locked integrity |
 |---|---|---|---|

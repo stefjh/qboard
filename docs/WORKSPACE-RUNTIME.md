@@ -149,7 +149,7 @@ for `noise-curve-ed`. The inventory separates source verification, declared
 license, actual upstream notices, canonical license text, derived-data
 attribution and review disposition. One canonical Apache license is shared by
 three declarations; the exact MIT notice for the generated MIME data is retained
-separately. Three missing copyright-text reviews remain pending. The evidence
+separately. Three copyright-text reviews and one attribution review remain pending. The evidence
 lives in `native-guest/licenses/provenance.json`; no author or year is guessed.
 The independent APK checker binds this evidence to the actual bundle closure.
 Native wrappers' license files also do not establish the complete provenance of
@@ -169,17 +169,14 @@ The [RC1 dependency provenance audit](PACKAGE-PROVENANCE.md) identifies which SD
 
 ### Authority at submission
 
-The phone rechecks the approved agent, model, tools and audience against its local replica before sending. The stock Desktop write accepts the project, agent, chat and message. It carries no condition on the reviewed policy revision or membership. Changes can replicate between the check and execution. Desktop enforces its current execution policy and tool approvals. Restrict membership and tools on projects used for sensitive requests.
-
-### What the phone can authorize
-
 The final phone check is a preflight. It compares the approved policy, membership,
 provider, destination chat and exact outgoing text before requesting a write.
 The stock Core write has no atomic condition for the reviewed policy revision.
 A change during replication can reach Desktop between these operations. An
 authoritative guarantee would require Desktop to validate a revocable grant for
 this request, audience, provider and policy revision at acceptance and before
-tool execution. QBoard treats an uncertain write as potentially submitted.
+tool execution. Desktop enforces its current execution policy and tool approvals.
+QBoard treats an uncertain write as potentially submitted.
 
 Both workers run under the keyboard's Android UID. For a public build the
 publisher must decide whether to entrust those exact vendor bytes with that
