@@ -147,10 +147,11 @@ not contain license/notice text in their npm tarballs. All their published files
 now have verified public source mappings, including an alternate matching tag
 for `noise-curve-ed`. The inventory separates source verification, declared
 license, actual upstream notices, canonical license text, derived-data
-attribution and review disposition. One canonical Apache license is shared by
-three declarations; the exact MIT notice for the generated MIME data is retained
-separately. Three copyright-text reviews and one attribution review remain pending. The evidence
-lives in `native-guest/licenses/provenance.json`; no author or year is guessed.
+attribution and review disposition. The Apache declarations share canonical terms. The offline notices
+identify corestore and varint by package version, upstream author and source revision and
+link both to the full MIT terms. The MIME data retains its own original notice.
+The two pending reviews for autobee and noise-curve-ed are recorded in
+`native-guest/licenses/provenance.json`.
 The independent APK checker binds this evidence to the actual bundle closure.
 Native wrappers' license files also do not establish the complete provenance of
 all code statically linked inside a native binary.

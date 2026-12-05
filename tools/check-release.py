@@ -303,6 +303,18 @@ def guest_attributions_ok(root, archive):
             expected_refs = [row['sha256'] for row in canonical.values() if row['license'] == known.get('canonicalLicense')]
             if package['canonicalLicenseRefs'] != expected_refs:
                 return False
+            source = known.get('sourceEvidence') or {}
+            if 'manifestAuthor' in source:
+                author = source['manifestAuthor']
+                license_id = known.get('canonicalLicense')
+                if not author or author != manifest.get('author') or not expected_refs or license_id != entry['license']:
+                    return False
+                text = (f"===== {package['package']} {package['version']} / {license_id} =====\n"
+                        f"The upstream package lists {author} as its author.\n"
+                        f"{source['repository']}/tree/{source['verifiedSourceCommit']}\n"
+                        f"See the “Canonical {license_id} license terms” section.\n")
+                if text.encode('utf-8') not in payload:
+                    return False
         elif package.get('sourceVerified') is not False or package.get('sourceEvidence') is not None:
             return False
         elif disposition['status'] != ('upstream-documents-preserved' if package['upstreamNotices']

@@ -91,8 +91,8 @@ Qualification checks the SDK revision and version against the source pin and com
 
 ```sh
 git clone --branch rc1-candidate-harness https://github.com/stefjh/qboard-pub.git ../qboard-review &&
-  git -C ../qboard-review checkout --detach 4b56543c277f7845972214d37fb5cbf3fb0d10e2 &&
-  test "$(git -C ../qboard-review rev-parse HEAD)" = 4b56543c277f7845972214d37fb5cbf3fb0d10e2 &&
+  git -C ../qboard-review checkout --detach fd999049146a7c00af7a63494af8a62bb35a3072 &&
+  test "$(git -C ../qboard-review rev-parse HEAD)" = fd999049146a7c00af7a63494af8a62bb35a3072 &&
   python3 -B ../qboard-review/review.py --candidate "$PWD" --revision "$(git rev-parse HEAD)"
 ```
 

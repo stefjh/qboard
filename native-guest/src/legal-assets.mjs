@@ -83,6 +83,15 @@ export async function writeGuestAttributions({ bundleFile, stage, lockFile, asse
       upstreamNotices.push({ file: file.name, sha256: digest(bytes), origin: 'npm-tarball',
         noticeRange: append(`${pkg.name} ${pkg.version} / ${file.name}`, bytes) })
     }
+    const source = reviewed?.sourceEvidence
+    if (source?.manifestAuthor) {
+      if (pkg.author !== source.manifestAuthor || reviewed.canonicalLicense !== pkg.license)
+        throw new Error('Reviewed author or license differs from the package manifest')
+      const url = `${source.repository}/tree/${source.verifiedSourceCommit}`
+      append(`${pkg.name} ${pkg.version} / ${pkg.license}`, Buffer.from(
+        `The upstream package lists ${pkg.author} as its author.\n${url}\n` +
+        `See the “Canonical ${pkg.license} license terms” section.\n`))
+    }
     const canonicalLicenseRefs = []
     if (reviewed?.canonicalLicense) {
       const items = canonicalLicenses.filter((row) => row.license === reviewed.canonicalLicense)

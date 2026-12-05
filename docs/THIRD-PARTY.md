@@ -73,11 +73,19 @@ is pinned to a commit that matches the SHA-256 inside the PEM embedded in
 both TLS libraries. These notices supplement the SDK's bundled `LICENSE`
 and `NOTICE`.
 
-Before public distribution, verify the exact covered source and build patches
-against each retained prebuilt and keep a durable copy alongside the release.
-Complete the third-party inventory for that artifact and for any separately
-distributed model weights. The internal installation build is not a public
-redistribution audit.
+For RC1, the retrieved fork archive matched the SHA-512 in the pinned port.
+The patch applied cleanly and reproduced the vcpkg directory fingerprint in the
+translation library. The fork's empty `.gitmodules` declares no submodules.
+The Android port supplies Marian, protobuf and ssplit through vcpkg.
+Both packaged TLS libraries contain the complete dated PEM file, and all 118
+distinct certificates match DER values in the pinned Mozilla source.
+
+The companion archive `qboard-0.1-rc1-mpl-sources.tar.gz` contains the fork
+archive, port and patch, Mozilla data, curl PEM, packaged notices and an offline
+verifier. The recorded check used the unsigned build from `61302af`. Recheck it
+against the final signed APK and keep the sources alongside that release.
+Independent reproduction of the complete translation binary and review of
+separately distributed model weights remain separate work.
 
 ## Geist font (2026-11-03)
 
@@ -87,13 +95,15 @@ The [SIL Open Font License 1.1](../app/src/main/assets/licenses/Geist-OFL.txt)
 is packaged into the APK at `assets/licenses/Geist-OFL.txt`. The font is public QV.AC
 website branding reference, not a claim of the consumer app's exact Android font.
 
-## Open guest distribution reviews
+## Guest distribution reviews
 
-Public qualification checks the final inventory against `docs/release-evidence/guest-inventory.sha256` and requires an empty pending list. On 2026-12-05 the source review found no root legal file in these four locked archives. The autobee README declares Apache-2.0. The corestore and varint READMEs declare MIT. The exact noise-curve-ed tag matches the published files. The evidence still leaves the distribution decisions below open. Record the publisher’s reviewer, date, exact-version evidence and disposition, rebuild the guest, and refresh the digest only after verifying the regenerated inventory.
+On 5 December 2026 the publisher reviewed corestore 7.16.1 and varint 5.0.0. Every published file in both npm archives matches its counterpart in the exact upstream revision. Both READMEs declare MIT. Neither the published archives nor the reviewed source snapshots supply a copyright line.
+
+**Workspace dependency notices** includes the full MIT terms, the author field from each package manifest, and the corresponding source link. The inventory links both records to the same license text. The release checker verifies these entries against the manifests embedded in the Android worker and the recorded source evidence. [corestore 7.16.1](https://github.com/holepunchto/corestore/tree/95598ed10ac21d2cda6faa5c0c508d2996426e20) · [varint 5.0.0](https://github.com/chrisdickinson/varint/tree/30e24d424c278a4d4ee33d4a00910fc12af95e2b) · [MIT terms](https://opensource.org/license/mit)
+
+Two guest dispositions remain open. The autobee archive matches its upstream revision in all 26 published files and its entry links to the packaged Apache-2.0 terms. The verified noise-curve-ed tag matches its published files. Public qualification checks the final inventory against `docs/release-evidence/guest-inventory.sha256` and requires an empty pending list.
 
 | Archive | Declared terms | Missing evidence | Locked integrity |
 |---|---|---|---|
-| [autobee 2.15.0](https://registry.npmjs.org/autobee/-/autobee-2.15.0.tgz) | Apache-2.0 | Applicable attribution for this exact archive | `sha512-uQT+YQ2AbJDmaabScJ4P4Co6XrDqGcGbeBQhvGkOarRm9Bed7+8XAvE6sYqvNJR1D2orhgBxBDYTsQW6rSsGeA==` |
-| [corestore 7.16.1](https://registry.npmjs.org/corestore/-/corestore-7.16.1.tgz) | MIT | Applicable copyright text | `sha512-Zk2lirmXxNKxdKp7aqObnPxQKUzc+DmAfzff45EZDxSeW2k8UbXlEEPrg35Xme5OC6E/ZkZgSZaAe3Ki9NI44w==` |
+| [autobee 2.15.0](https://registry.npmjs.org/autobee/-/autobee-2.15.0.tgz) | Apache-2.0 | Publisher disposition on the matched source and included Apache terms | `sha512-uQT+YQ2AbJDmaabScJ4P4Co6XrDqGcGbeBQhvGkOarRm9Bed7+8XAvE6sYqvNJR1D2orhgBxBDYTsQW6rSsGeA==` |
 | [noise-curve-ed 2.1.0](https://registry.npmjs.org/noise-curve-ed/-/noise-curve-ed-2.1.0.tgz) | ISC | Applicable copyright text | `sha512-zAzJx+VwZM3w6EA1hTmDhJfvAnCeBQn/1FAeZ0LtGxCcCtlAK/uJXQVF/eDVUOaAZ286lHlx77WJ+qj9SmsRRg==` |
-| [varint 5.0.0](https://registry.npmjs.org/varint/-/varint-5.0.0.tgz) | MIT | Applicable copyright text | `sha512-gC13b/bWrqQoKY2EmROCZ+AR0jitc6DnDGaQ6Ls9QpKmuSgJB1eQ7H3KETtQm7qSdMWMKCmsshyCmUwMLh3OAA==` |

@@ -4,31 +4,34 @@
   "packages": [
     {
       "package": "autobee",
-      "version": "2.13.3",
+      "version": "2.15.0",
       "sourceVerified": true,
       "sourceEvidence": {
-        "reviewedOn": "2026-11-19",
+        "reviewedOn": "2026-12-05",
         "repository": "https://github.com/holepunchto/autobee",
-        "npmIntegrity": "sha512-SqQ0RQAUzNUyhRJJTpWRoF93dGFkk7QZ4NXj4Ip7iyDPRknr1uMviefd6rDO9o5LGQs0IL+N/0U/NqUtyxqDyg==",
+        "npmIntegrity": "sha512-uQT+YQ2AbJDmaabScJ4P4Co6XrDqGcGbeBQhvGkOarRm9Bed7+8XAvE6sYqvNJR1D2orhgBxBDYTsQW6rSsGeA==",
         "npmIntegrityVerified": true,
-        "npmTarSha256": "196ff5d0feee73fd906783a21b3bf00d5a6e588c8965187ec0f4f672bd580373",
-        "sourceArchiveSha256": "fc379ad1a8cd55806277564deaac9ad7fb3c2e1f830c52c65f1d8440ba6e68c7",
-        "npmGitHead": "c95966618a4589974e3a2a14cbdbe73dc93c7407",
-        "verifiedSourceCommit": "c95966618a4589974e3a2a14cbdbe73dc93c7407",
+        "npmTarSha256": "b34e8233eb0200762d0072a9eac3b8496a32a1b0b0c2c10fee50b2753cfbde13",
+        "sourceArchiveSha256": "9f9101ae70428cebef738c0925767bc159b916d1af50e7b1a6abd39fdb9775a5",
+        "npmGitHead": "6fd54b429129bb2614fa9c8f1fa77b6b6a36a086",
+        "verifiedSourceCommit": "6fd54b429129bb2614fa9c8f1fa77b6b6a36a086",
         "allPublishedFilesMatch": true,
         "publishedFiles": [
+          "README.md",
+          "encoding/compat.js",
+          "encoding/legacy.js",
+          "encoding/spec/autobee/index.js",
+          "encoding/spec/autobee/schema.json",
+          "index.js",
           "lib/apply-calls.js",
           "lib/apply-view.js",
           "lib/asserts.js",
+          "lib/batch-gate.js",
           "lib/boot.js",
-          "encoding/compat.js",
           "lib/constants.js",
           "lib/encoding.js",
           "lib/encryption.js",
           "lib/fast-forward.js",
-          "encoding/spec/autobee/index.js",
-          "index.js",
-          "encoding/legacy.js",
           "lib/migrations.js",
           "lib/promotions.js",
           "lib/remap.js",
@@ -39,19 +42,17 @@
           "lib/updates.js",
           "lib/witness.js",
           "lib/writers.js",
-          "package.json",
-          "encoding/spec/autobee/schema.json",
-          "README.md"
+          "package.json"
         ]
       },
       "licenseDeclared": "Apache-2.0",
       "upstreamNotices": [],
-      "upstreamNoticeSearch": "No standalone LICENSE, COPYING or NOTICE, or copyright lines found in the exact published files and verified public source tree.",
+      "upstreamNoticeSearch": "The 26 published files contain no named legal document or copyright marker. The exact upstream source archive has eight marker-bearing database files under test/fixtures/migration/. All eight are outside the npm archive.",
       "derivedAttributions": [],
       "canonicalLicense": "Apache-2.0",
       "reviewDisposition": {
-        "status": "attribution-evidence-recorded",
-        "reason": "Canonical Apache-2.0 terms are included. No upstream NOTICE was found to preserve; absent NOTICE alone does not make source unverified or establish a violation.",
+        "status": "awaiting-attribution-review",
+        "reason": "The README and package manifest declare Apache-2.0. All published files match the upstream commit and the canonical terms are included. The publisher disposition for this exact version is pending.",
         "legalApproval": false
       }
     },
@@ -75,16 +76,19 @@
           "lib/notify.js",
           "package.json",
           "README.md"
-        ]
+        ],
+        "manifestAuthor": "Holepunch Inc"
       },
       "licenseDeclared": "MIT",
       "upstreamNotices": [],
       "upstreamNoticeSearch": "No standalone LICENSE, COPYING or NOTICE, or copyright lines found in the exact published files and verified public source tree.",
       "derivedAttributions": [],
-      "canonicalLicense": null,
+      "canonicalLicense": "MIT",
       "reviewDisposition": {
-        "status": "awaiting-copyright-review",
-        "reason": "Upstream declares MIT but usable upstream copyright text is absent; preserve this unresolved review without inventing a holder or year.",
+        "status": "attribution-evidence-recorded",
+        "reviewer": "QBoard publisher",
+        "reviewedOn": "2026-12-05",
+        "reason": "Include the full MIT terms, the author field from the published manifest, and the verified source revision. The reviewed package and source tree supplied no copyright line.",
         "legalApproval": false
       }
     },
@@ -210,7 +214,7 @@
       "sourceVerified": true,
       "sourceEvidence": {
         "reviewedOn": "2026-11-19",
-        "repository": "git://github.com/chrisdickinson/varint",
+        "repository": "https://github.com/chrisdickinson/varint",
         "npmIntegrity": "sha512-gC13b/bWrqQoKY2EmROCZ+AR0jitc6DnDGaQ6Ls9QpKmuSgJB1eQ7H3KETtQm7qSdMWMKCmsshyCmUwMLh3OAA==",
         "npmIntegrityVerified": true,
         "npmTarSha256": "2f5ad77956c234f61b7438342a4018d9c51cfa037a3a458c7a0536d6b42613ea",
@@ -227,16 +231,19 @@
           "index.js",
           "length.js",
           "test.js"
-        ]
+        ],
+        "manifestAuthor": "Chris Dickinson <chris@neversaw.us>"
       },
       "licenseDeclared": "MIT",
       "upstreamNotices": [],
       "upstreamNoticeSearch": "No standalone LICENSE, COPYING or NOTICE, or copyright lines found in the exact published files and verified public source tree.",
       "derivedAttributions": [],
-      "canonicalLicense": null,
+      "canonicalLicense": "MIT",
       "reviewDisposition": {
-        "status": "awaiting-copyright-review",
-        "reason": "Upstream declares MIT but usable upstream copyright text is absent; preserve this unresolved review without inventing a holder or year.",
+        "status": "attribution-evidence-recorded",
+        "reviewer": "QBoard publisher",
+        "reviewedOn": "2026-12-05",
+        "reason": "Include the full MIT terms, the author field from the published manifest, and the verified source revision. The reviewed package and source tree supplied no copyright line.",
         "legalApproval": false
       }
     },
@@ -443,6 +450,12 @@
       "file": "Apache-2.0.txt",
       "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
       "url": "https://www.apache.org/licenses/LICENSE-2.0.txt"
+    },
+    {
+      "license": "MIT",
+      "file": "MIT.txt",
+      "sha256": "508a77d2e7b51d98adeed32648ad124b7b30241a8e70b2e72c99f92d8e5874d1",
+      "url": "https://opensource.org/license/mit"
     }
   ],
   "derivedAttributions": [
