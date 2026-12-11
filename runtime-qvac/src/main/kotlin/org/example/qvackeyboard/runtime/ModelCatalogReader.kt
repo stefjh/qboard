@@ -28,7 +28,7 @@ internal object ModelCatalogReader {
     }
 
     private fun recognizer(row: JsonObject) = ApprovedSpeechModel(
-        ModelId(row.text("id")), row.text("name"), row.artifact(), row.binding(), row.languages(),
+        ModelId(row.text("id")), row.text("name"), row.artifact(), row.binding(allowLocalCheckpoint = true), row.languages(),
         row.positive("threads"), row.text("description"),
         when (row.text("audioEncoding")) {
             "s16le" -> SpeechAudioEncoding.PCM16
@@ -76,7 +76,10 @@ internal object ModelCatalogReader {
         return ModelArtifact(bytes, digest, source, suffix)
     }
 
-    private fun JsonObject.binding() = QvacModelBinding(text("engine"), text("sdkConstant"))
+    private fun JsonObject.binding(allowLocalCheckpoint: Boolean = false): QvacModelBinding {
+        val catalogName = if (allowLocalCheckpoint && this["sdkConstant"] == JsonNull) null else text("sdkConstant")
+        return QvacModelBinding(text("engine"), catalogName)
+    }
     private fun JsonObject.license() = LocalModelLicense(text("license"), text("licenseSource"))
     private fun JsonObject.text(name: String) = getValue(name).jsonPrimitive.textValue()
     private fun JsonPrimitive.textValue() = content.also { require(isString && it.isNotBlank()) }

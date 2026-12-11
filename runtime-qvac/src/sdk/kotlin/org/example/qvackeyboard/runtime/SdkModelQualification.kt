@@ -17,11 +17,21 @@ internal object SdkModelQualification : ModelQualification {
                 is ApprovedTranslationModel -> return Outcome.Success(Unit)
                 else -> return Outcome.Failed(FailureCode.SDK_CONFIGURATION_FAILED)
             }
-            val upstream = Models.all.singleOrNull { it.name == binding.catalogName }
-            val qualified = upstream != null && upstream.expectedSize == artifact.bytes &&
-                upstream.sha256Checksum == artifact.sha256 && upstream.engine == binding.engine &&
-                upstream.src == SdkModelCache.sdkReference(artifact.source) &&
-                (model !is ApprovedSpeechModel || model.encoding == SdkSpeechEngine.of(model).encoding)
+            val speechEngine = (model as? ApprovedSpeechModel)?.let(SdkSpeechEngine::of)
+            if (model is ApprovedSpeechModel && model.encoding != speechEngine?.encoding) {
+                return Outcome.Failed(FailureCode.SDK_CONFIGURATION_FAILED)
+            }
+            val source = SdkModelCache.sdkReference(artifact.source)
+            val qualified = if (binding.catalogName == null) {
+                // Curated GGUF checkpoints load by path. The model store verifies their bytes.
+                speechEngine == SdkSpeechEngine.PARAKEET && artifact.fileSuffix == ".gguf" &&
+                    source.startsWith("registry://hf/")
+            } else {
+                val upstream = Models.all.singleOrNull { it.name == binding.catalogName }
+                upstream != null && upstream.expectedSize == artifact.bytes &&
+                    upstream.sha256Checksum == artifact.sha256 && upstream.engine == binding.engine &&
+                    upstream.src == source
+            }
             if (qualified) Outcome.Success(Unit) else Outcome.Failed(FailureCode.SDK_CONFIGURATION_FAILED)
         } catch (_: Exception) { Outcome.Failed(FailureCode.SDK_CONFIGURATION_FAILED) }
     }

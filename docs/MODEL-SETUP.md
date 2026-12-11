@@ -14,8 +14,8 @@ check does not mean the model is missing and does not confirm an installation.
 **Return to keyboard** appears only when the displayed model is verified,
 configured for that category and compatible with the current speech language.
 
-On a fresh install, QBoard recommends **TranscribePsy EU** (25 European
-languages, about 307 MB). To start with a smaller download, choose **Voice &
+On a fresh install, QBoard recommends **TranscribePsy2 0.6B Q4** (25 European
+languages, about 411 MiB). To start with a smaller download, choose **Voice &
 languages → Model preference → Smaller compatible download**. The full list
 of speech models is under **Models & storage → Transcription model**. Existing saved
 preferences and installed model files remain in place when upgrading.

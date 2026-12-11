@@ -152,9 +152,16 @@ def model_catalog_ids(raw, filename):
                 raise ValueError('Invalid translation pack')
         else:
             if (not artifact_ok(model) or model.get('fileSuffix', '.bin') not in ('.bin', '.gguf')
-                    or not all(nonempty(model.get(k)) for k in ('engine', 'sdkConstant'))
+                    or not nonempty(model.get('engine'))
                     or not positive(model.get('threads'), 2**31 - 1)):
                 raise ValueError('Invalid model definition')
+            if 'sdkConstant' in model and model['sdkConstant'] is None:
+                if (not speech or model['engine'] != 'parakeet-transcription'
+                        or model.get('audioEncoding') != 's16le' or model.get('fileSuffix') != '.gguf'
+                        or urlsplit(model['source']).netloc != 'huggingface.co'):
+                    raise ValueError('Invalid local speech checkpoint')
+            elif not nonempty(model.get('sdkConstant')):
+                raise ValueError('Missing SDK catalog identity')
             if speech:
                 if (model.get('audioEncoding') not in ('s16le', 'f32le')
                         or model.get('languageRouting') not in ('exact', 'automatic', 'englishOrOther')):

@@ -21,8 +21,8 @@ internal data class ModelArtifact(
     }
 }
 
-/** Vendor catalog identity is execution configuration, never artifact identity. */
-internal data class QvacModelBinding(val engine: String, val catalogName: String)
+/** A null catalog name identifies a local checkpoint pinned by the bundled speech catalog. */
+internal data class QvacModelBinding(val engine: String, val catalogName: String?)
 
 /** A selectable catalog entry may own one file or a complete pack of files. */
 internal interface ApprovedModel {
