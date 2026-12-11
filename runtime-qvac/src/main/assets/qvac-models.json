@@ -46,6 +46,32 @@
       "licenseSource": "https://huggingface.co/qvac/TranscribePsy2-0.6B-ggufs/blob/297a6284404d42ab28a09cf40b74519de28f717c/README.md"
     },
     {
+      "id": "transcribepsy2-250m-eu-sub-q4",
+      "name": "TranscribePsy2 250M EU-sub Q4",
+      "engine": "parakeet-transcription",
+      "sdkConstant": null,
+      "size": 188327616,
+      "sha256": "0f1036572d50b611f516eccf1de3cd6d575099112888f8439d3afc87f9b45363",
+      "source": "https://huggingface.co/qvac/TranscribePsy2-250M-EU-sub-ggufs/resolve/f1e93df6b578d31f9f48a74b588f3de6c7206cab/transcribepsy2-250m-eu-sub-q4_0-imat.gguf",
+      "license": "Apache-2.0",
+      "languages": [
+        "nl",
+        "en",
+        "fr",
+        "de",
+        "it",
+        "pl",
+        "pt",
+        "es"
+      ],
+      "threads": 4,
+      "description": "Compact on-device transcription in Dutch, English, French, German, Italian, Polish, Portuguese and Spanish.",
+      "audioEncoding": "s16le",
+      "languageRouting": "exact",
+      "licenseSource": "https://huggingface.co/qvac/TranscribePsy2-250M-EU-sub-ggufs/blob/f1e93df6b578d31f9f48a74b588f3de6c7206cab/README.md",
+      "fileSuffix": ".gguf"
+    },
+    {
       "id": "transcribepsy-eu-full-q8",
       "name": "TranscribePsy EU (25 languages) — QVAC",
       "engine": "parakeet-transcription",
