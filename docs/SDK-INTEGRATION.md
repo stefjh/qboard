@@ -99,3 +99,11 @@ When renewing them, compare the changed executable contents and dependency
 descriptors against the reviewed source build before accepting any new digest.
 
 The [RC1 dependency provenance audit](PACKAGE-PROVENANCE.md) identifies which SDK, Core and networking artifacts were traced to their publisher or reproduced from source.
+
+For a publication review, run
+`python3 tools/check-release.py --public-release --artifact app/build/outputs/apk/release/app-release-unsigned.apk`.
+The report shows mismatched worker and lock pins under `evidence.provenance`,
+pending guest attributions and inventory hashes under `evidence.guest_inventory`,
+and the changed native entries under `artifact.native_inventory_comparison`.
+Use the reviewed inputs and package sources to resolve these differences before
+updating the approval records. Rebuild and rerun the gate before distribution.

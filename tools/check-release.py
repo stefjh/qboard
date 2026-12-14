@@ -188,17 +188,25 @@ def sha256(body):
     return hashlib.sha256(body).hexdigest()
 
 
-def provenance_matches_inputs(root, worker_pin, guest_pin):
-    """Detect stale review evidence when a worker or its dependency graph changes."""
+def provenance_comparison(root, worker_pin, guest_pin):
+    """Compare approved inputs with the current source pins, independently of the APK."""
     receipt = json.loads(read(root, 'docs/release-evidence/package-provenance.json'),
                          object_pairs_hook=unique_object)
-    if receipt['schemaVersion'] != 1:
-        return False
-    expected_locks = {directory: sha256(read(root, directory + '/package-lock.json'))
-                      for directory in ('gradle/qvac-sdk', 'native-guest')}
-    return (receipt['locks'] == expected_locks
-            and receipt['core']['workerSha256'] == read(root, guest_pin).decode('ascii').strip()
-            and receipt['sdk']['workerSha256'] == read(root, worker_pin).decode('ascii').strip())
+    reviewed = dict(receipt['locks'])
+    reviewed['guest_worker'] = receipt['core']['workerSha256']
+    reviewed['sdk_worker'] = receipt['sdk']['workerSha256']
+    current = {directory: sha256(read(root, directory + '/package-lock.json'))
+               for directory in ('gradle/qvac-sdk', 'native-guest')}
+    current['guest_worker'] = read(root, guest_pin).decode('ascii').strip()
+    current['sdk_worker'] = read(root, worker_pin).decode('ascii').strip()
+    return {
+        'review_schema': receipt['schemaVersion'],
+        'different': {
+            name: {'reviewed': reviewed.get(name), 'current': current.get(name)}
+            for name in sorted(reviewed.keys() | current.keys())
+            if reviewed.get(name) != current.get(name)
+        },
+    }
 
 
 def guest_attributions_ok(root, archive):
@@ -418,7 +426,14 @@ def audit(root, artifact=None, public_release=False):
     check('reviewed_sdk_worker_pin', lambda: apk_audit.valid_worker_pin(read(root, worker_pin)))
     guest_pin = 'docs/release-evidence/guest-worker.sha256'
     check('reviewed_guest_worker_pin', lambda: apk_audit.valid_worker_pin(read(root, guest_pin)))
-    check('provenance_matches_inputs', lambda: provenance_matches_inputs(root, worker_pin, guest_pin))
+    evidence = {}
+
+    def matching_provenance():
+        comparison = provenance_comparison(root, worker_pin, guest_pin)
+        evidence['provenance'] = comparison
+        return comparison['review_schema'] == 1 and not comparison['different']
+
+    check('provenance_matches_inputs', matching_provenance)
     check('notice_documents', lambda: notice_inventory_ok(root))
     check('apache_license', lambda: hashlib.sha256(read(root, 'LICENSE')).hexdigest() == APACHE_SHA256)
     for source, member in PACKAGED_DOCUMENTS:
@@ -474,15 +489,27 @@ def audit(root, artifact=None, public_release=False):
                     check('artifact_core_modifications', lambda: pin['compatibilityPatch'].encode() in guest_notice('qvac-core-MODIFICATIONS.txt'))
                     check('artifact_guest_attributions', lambda: guest_attributions_ok(root, archive))
                     if public_release:
+                        inventory_member = 'assets/licenses/qvac-guest-inventory.json'
+                        inventory_pin = 'docs/release-evidence/guest-inventory.sha256'
                         check('public_guest_inventory_matches_review', lambda: apk_audit.worker_matches(
-                            archive, 'assets/licenses/qvac-guest-inventory.json',
-                            read(root, 'docs/release-evidence/guest-inventory.sha256')))
-                        check('public_guest_attributions_resolved', lambda:
-                              json.loads(guest_notice('qvac-guest-inventory.json'))['attributionReviewPending'] == [])
+                            archive, inventory_member, read(root, inventory_pin)))
+
+                        def resolved_guest_attributions():
+                            inventory_bytes = guest_notice('qvac-guest-inventory.json')
+                            pending = json.loads(inventory_bytes)['attributionReviewPending']
+                            evidence['guest_inventory'] = {
+                                'reviewed_sha256': read(root, inventory_pin).decode('ascii').strip(),
+                                'apk_sha256': sha256(inventory_bytes),
+                                'pending_attributions': pending,
+                            }
+                            return pending == []
+
+                        check('public_guest_attributions_resolved', resolved_guest_attributions)
 
         except (OSError, ValueError, RuntimeError, BadZipFile):
             checks.append({'check': 'readable_artifact', 'passed': False})
-    return {'checks': checks, 'passed': all(row['passed'] for row in checks), 'artifact': artifact_result}
+    return {'checks': checks, 'passed': all(row['passed'] for row in checks), 'artifact': artifact_result,
+            'evidence': evidence}
 
 
 def main(argv=None):
