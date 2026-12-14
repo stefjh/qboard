@@ -32,7 +32,7 @@ APK_NOTICE_FILES = (
 # Members of the SHA-256 verified qvac-sdk-android-speech AAR.
 SDK_DOCUMENTS = {
     'assets/qvac/LICENSE': '115146ca883126909247c429e0691b4f0a6c237e155036a4200cd224215a56df',
-    'assets/qvac/NOTICE': '0edbee0f2c5e6b82d5b90a644a0423a2e4608068aa03e9b9252f4307d5428004',
+    'assets/qvac/NOTICE': '32161a057484a15744458780ef91101a448219cc36c5a8ce829d5c12a911d3a4',
 }
 GUEST_DOCUMENTS = ('qvac-core-LICENSE.txt', 'qvac-core-NOTICE.txt', 'qvac-guest-NOTICES.txt',
                    'qvac-core-MODIFICATIONS.txt')

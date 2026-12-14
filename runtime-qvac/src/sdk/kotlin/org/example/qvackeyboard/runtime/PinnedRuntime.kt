@@ -35,6 +35,7 @@ internal fun createPinnedRuntime(context: Context, store: LocalModelStore, catal
                         put("loggerLevel", "off")
                         put("loggerConsoleOutput", false)
                         put("cacheDirectory", cache.absolutePath)
+                        put("appName", SdkModelCache.APP_NAME)
                         put("requireHttpChecksum", true)
                         put("requireSecureTransport", true)
                     })
@@ -83,9 +84,7 @@ private class SdkLocalInferenceConnection(
     private val staging = mutableListOf<File>()
 
     override suspend fun download(model: ModelArtifact, progress: (DownloadProgress) -> Unit): File {
-        val target = runtimeStep(FailureCode.MODEL_SOURCE_REJECTED) { SdkModelCache.file(cache, model) }
-        val partial = runtimeStep(FailureCode.MODEL_SOURCE_REJECTED) { SdkModelCache.partial(target) }
-        staging.addAll(listOf(target, partial))
+        staging.addAll(runtimeStep(FailureCode.MODEL_SOURCE_REJECTED) { SdkModelCache.stagingFiles(cache, model) })
         val request = UUID.randomUUID().toString()
         var complete = false
         try {

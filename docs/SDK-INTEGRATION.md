@@ -33,17 +33,18 @@ The candidate build and APK release check compare the packaged SDK worker with
 from `assets/io/tether/qvac/sdk/barekit/worker/index.bundle` in the verified SDK AAR
 before packaging the app.
 
-The current recipe uses QVAC SDK 0.24.2. The reviewed inputs under
-`gradle/qvac-sdk/` lock 244 registry package records with integrity hashes,
-including the selected Android platform peers. `tools/sdk_build_inputs.py`
-checks immutable copies of the manifest, lock and patch, their source paths,
-upstream file hashes, resolved SDK/security versions and acquisition origins.
-The patch changes upstream acquisition to `npm ci --ignore-scripts` and removes
-the broad late platform installer; the normal selected-bundle verifier remains
-enabled. The native shim maps its temporary source and NDK paths to stable compiler
-paths so different staging directories generate the same debug data and ELF
-build ID. Debug information and the build ID remain available for crash
-analysis. The SDK and Desktop guest both pin HyperDHT 6.37.0 and udx-native 1.22.2.
+The current recipe builds QVAC SDK 0.26.0 from its tagged Kotlin and
+Android sources. One `npm ci --ignore-scripts` installs the locked published
+worker and its Android peers. The preparation step checks the publisher's
+archive SHA-256 and the nested generated Kotlin contract SHA-256 before
+compiling the Kotlin client. Use `--contract-archive` to supply the same
+verified archive locally.
+
+The custom worker includes transcription, text generation and translation and
+excludes the FFmpeg decoder. The patch normalizes generated AIDL command-line
+comments in published source archives and maps native debug paths to stable
+values. These steps keep Gradle metadata independent of checkout paths and
+temporary filenames.
 
 ```mermaid
 flowchart LR

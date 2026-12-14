@@ -9,6 +9,7 @@ import java.security.MessageDigest
  * hash the registry path; HTTP cache names hash the entire URL. The response
  * names a source, never a trusted filesystem path. */
 internal object SdkModelCache {
+    const val APP_NAME = "qboard"
     private val huggingFacePath = Regex("/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/resolve/[a-f0-9]{40}/[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)*")
     private val registryPath = Regex("/qvac_models_compiled/ggml/[A-Za-z0-9_-]+/[0-9]{4}-[0-9]{2}-[0-9]{2}/[A-Za-z0-9_.-]+\\.gguf")
 
@@ -39,6 +40,15 @@ internal object SdkModelCache {
     }
 
     fun partial(file: File): File = privateFile(requireNotNull(file.parentFile), "${file.name}.part")
+
+    /** QVAC 0.26 hard-links downloads under the app name in a custom cache. */
+    fun stagingFiles(directory: File, model: ModelArtifact): List<File> {
+        val target = file(directory, model)
+        val apps = privateFile(directory, ".apps")
+        val app = privateFile(apps, APP_NAME)
+        val models = privateFile(app, "models")
+        return listOf(privateFile(models, target.name), partial(target), target)
+    }
 
     private fun privateFile(directory: File, filename: String) = File(directory, filename).also {
         require(!Files.isSymbolicLink(it.toPath()))

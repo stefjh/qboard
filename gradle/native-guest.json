@@ -46,7 +46,7 @@
       "adapter": "preview-encoder.mjs"
     }
   ],
-  "sdkVersion": "0.24.2",
+  "sdkVersion": "0.26.0",
   "androidAbi": "arm64-v8a",
   "upstreamMobileApi": false
 }

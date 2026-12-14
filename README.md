@@ -108,7 +108,7 @@ python3 ../qboard-review/fixtures/tests/pixel-acceptance.py \
 
 | Component | Versioned upstream input | Build record |
 | --- | --- | --- |
-| QVAC Android speech SDK 0.24.2 | [Source commit](https://github.com/tetherto/qvac/tree/9d48978649988e0488e4c6e8b394a970a40ffa6e/packages/sdk-kotlin) | [Revision, worker profile, patch and lock hashes](gradle/qvac-development.json) |
+| QVAC Android speech SDK 0.26.0 | [Release tag](https://github.com/tetherto/qvac/tree/sdk-v0.26.0/packages/sdk-kotlin) | [Revision, worker profile, contract and lock hashes](gradle/qvac-development.json) |
 | Desktop peer client | [Core 1.0.0](https://registry.npmjs.org/@qvac/core/-/core-1.0.0.tgz), [Harness 1.0.1](https://registry.npmjs.org/@qvac/harness/-/harness-1.0.1.tgz) | [Mobile adapter pin](gradle/native-guest.json) and [npm integrity lock](native-guest/package-lock.json) |
 | Peer transport | [Hyperswarm 4.17.2](https://registry.npmjs.org/hyperswarm/-/hyperswarm-4.17.2.tgz), [HyperDHT 6.37.0](https://registry.npmjs.org/hyperdht/-/hyperdht-6.37.0.tgz), [UDX 1.22.2](https://registry.npmjs.org/udx-native/-/udx-native-1.22.2.tgz) | [Guest dependency graph](native-guest/package-lock.json) |
 | Android and Kotlin libraries | Google Maven and Maven Central coordinates | [Version catalog](gradle/libs.versions.toml), Gradle locks and [artifact checksums](gradle/verification-metadata.xml) |

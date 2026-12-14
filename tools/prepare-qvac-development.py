@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Stage the pinned SDK and select its exact verified artifacts for QBoard."""
 import argparse
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -8,6 +9,8 @@ import shutil
 import subprocess
 import tarfile
 import tempfile
+import urllib.request
+import zipfile
 
 from qvac_sdk_cache import PACKAGE_DIR, REPOSITORY_DIR, ROOT, SPEC, publish, verify
 from sdk_build_inputs import reviewed_inputs
@@ -19,11 +22,31 @@ def run(*args):
     subprocess.run(args, check=True)
 
 
+def stage_release_contract(pin, archive_path, package):
+    """Use the tagged generated Kotlin schema without a second package resolver."""
+    if archive_path is None:
+        archive_path = package.parent.parent / 'qvac-release-contract.zip'
+        with urllib.request.urlopen(pin['archiveUrl'], timeout=60) as response, archive_path.open('wb') as output:
+            shutil.copyfileobj(response, output)
+    with archive_path.open('rb') as source:
+        if hashlib.file_digest(source, 'sha256').hexdigest() != pin['archiveSha256']:
+            raise ValueError('QVAC release contract archive checksum differs')
+        source.seek(0)
+        with zipfile.ZipFile(source) as archive:
+            contract = archive.read(pin['member'])
+    digest = hashlib.sha256(contract).hexdigest()
+    if digest != pin['memberSha256']:
+        raise ValueError('QVAC generated Kotlin contract checksum differs')
+    (package / 'qboard-contract-sources.jar').write_bytes(contract)
+    return digest
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--rebuild', action='store_true', help='Stage a fresh build of the reviewed SDK revision.')
     parser.add_argument('--source', type=Path, help='Build the pinned commit from an existing Git checkout.')
     parser.add_argument('--gradle', help='Use the builder-provided Gradle launcher for the SDK.')
+    parser.add_argument('--contract-archive', type=Path, help='Use a local copy of the exact published contract archive.')
     args = parser.parse_args()
     inputs = reviewed_inputs(ROOT, SPEC)
     pin = SPEC['revision']
@@ -35,7 +58,7 @@ def main():
     launcher = shutil.which(args.gradle) if args.gradle else None
     if args.gradle and not launcher:
         parser.exit(1, 'Builder Gradle launcher was not found.\n')
-    if not (args.rebuild or args.source or launcher):
+    if not (args.rebuild or args.source or launcher or args.contract_archive):
         try:
             existing = verify(CACHE)
         except (OSError, ValueError):
@@ -82,6 +105,7 @@ def main():
         # A lock also contains the optional Android peers. The patched bundler
         # refuses late resolution, so one npm ci owns the entire package graph.
         inputs.stage(source)
+        toolchain['release_contract_sha256'] = stage_release_contract(SPEC['releaseContract'], args.contract_archive, package)
         toolchain['npm_overrides'] = SPEC.get('npmOverrides', {})
         toolchain['npm_inputs'] = inputs.receipt
         config = SPEC['workerProfile']

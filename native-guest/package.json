@@ -21,7 +21,7 @@
   },
   "devDependencies": {
     "bare-bundle": "1.11.0",
-    "bare-link": "4.0.1",
+    "bare-link": "5.0.0",
     "bare-pack": "2.2.5"
   }
 }
