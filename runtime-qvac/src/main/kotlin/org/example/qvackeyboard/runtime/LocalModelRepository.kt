@@ -15,6 +15,7 @@ internal class LocalModelRepository(
     private val store: LocalModelStore,
     private val runtime: LocalRuntimeSession,
     private val qualification: ModelQualification,
+    private val staging: DownloadStagingRecovery,
 ) : LocalModelManagement {
     init { require(speech.isNotEmpty() && speech.map { it.id }.distinct().size == speech.size) }
     private val definitions = (speech + text + translation).associateBy { it.id }.also {
@@ -73,10 +74,20 @@ internal class LocalModelRepository(
         val parts = model.artifacts
         val total = parts.sumOf { it.bytes }
         var done = 0L
+        var recoveredStaging = false
         for ((index, part) in parts.withIndex()) {
             progress(ModelDownloadStatus.CheckingLocalFiles)
             if (verifyPart(part) != ModelInstallation.VERIFIED) {
-                if (!store.canDownload(part)) return@execute Outcome.Failed(FailureCode.INSUFFICIENT_STORAGE)
+                val hasSpace = if (!recoveredStaging) {
+                    staging.prepare(hasFullDownloadSpace = { store.canDownload(part) }) {
+                        lease.connection()
+                        lease.stopConnection()
+                    }.also {
+                        lease.processing()
+                        recoveredStaging = true
+                    }
+                } else store.canDownload(part)
+                if (!hasSpace) return@execute Outcome.Failed(FailureCode.INSUFFICIENT_STORAGE)
                 progress(DownloadProgress(done, total))
                 val connection = lease.connection()
                 val downloaded = withTimeout(30 * 60_000L) { connection.download(part) {

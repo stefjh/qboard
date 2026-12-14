@@ -6,6 +6,8 @@ import org.example.qvackeyboard.workflows.RecordedAudioReader
  * Keeping assembly independent of Context makes the actual SDK admission wiring host-testable. */
 internal fun assemblePinnedRuntime(store: LocalModelStore, catalogs: QvacCatalogs,
     audio: RecordedAudioReader, factory: LocalConnectionFactory,
-    diagnostics: RuntimeDiagnostics = RuntimeDiagnostics { _, _ -> }): LocalInferenceRuntime =
+    diagnostics: RuntimeDiagnostics = RuntimeDiagnostics { _, _ -> },
+    keepAlive: SpeechKeepAlive? = null,
+    staging: DownloadStagingRecovery = DownloadStagingRecovery { hasSpace, _ -> hasSpace() }): LocalInferenceRuntime =
     LocalInferenceRuntime(catalogs.speech, store, audio, factory, catalogs.text, diagnostics,
-        catalogs.translation, qualification = SdkModelQualification)
+        catalogs.translation, qualification = SdkModelQualification, keepAlive = keepAlive, staging = staging)

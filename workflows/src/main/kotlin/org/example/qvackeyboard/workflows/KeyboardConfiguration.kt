@@ -34,7 +34,11 @@ interface ModelSettings : VoiceSettings, TextModelSettings {
 }
 
 /** Policy depends on catalog values and saved choices, not Android preferences or a particular engine. */
-class ConfiguredModelSettings(private val models: LocalModelManagement, private val preferences: ModelPreferences) : ModelSettings {
+class ConfiguredModelSettings(
+    private val models: LocalModelManagement,
+    private val preferences: ModelPreferences,
+    private val onSpeechSettingsChanged: () -> Unit = {},
+) : ModelSettings {
     override val speechCatalog get() = models.catalog(Capability.TRANSCRIPTION)
     override val textCatalog get() = models.catalog(Capability.TEXT_GENERATION)
     override val translationCatalog get() = models.catalog(Capability.TRANSLATION)
@@ -44,12 +48,16 @@ class ConfiguredModelSettings(private val models: LocalModelManagement, private 
             if (config.policy == SpeechModelPolicy.MANUAL) preferences.preferredSpeech() else null, config.language, config.policy)
     override suspend fun useSpeechModel(model: LocalModelDescriptor) {
         require(model in speechCatalog)
+        val changed = preferences.voice().policy != SpeechModelPolicy.MANUAL || preferences.preferredSpeech() != model.id
         preferences.selectSpeech(model.id)
+        if (changed) onSpeechSettingsChanged()
     }
     override suspend fun saveVoiceSettings(config: VoiceConfiguration) {
         val language = requireNotNull(config.language)
         require(speechCatalog.any { language.languageTag in it.languages })
+        val changed = preferences.voice() != config
         preferences.saveVoice(config)
+        if (changed) onSpeechSettingsChanged()
     }
     override fun selectedTextModel(): LocalModelDescriptor {
         val id = preferences.selectedText()

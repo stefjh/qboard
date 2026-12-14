@@ -45,7 +45,9 @@ internal abstract class QBoardApplication : Application() {
     private val preferences by lazy { AndroidKeyboardPreferences({ getSharedPreferences("speech-model-settings", MODE_PRIVATE) }) }
     internal val preferencesLoaded get() = preferences.loaded
     internal suspend fun loadPreferences() = preferences.load()
-    internal val modelSettings: ModelSettings by lazy { ConfiguredModelSettings(localRuntime.models, preferences) }
+    internal val modelSettings: ModelSettings by lazy {
+        ConfiguredModelSettings(localRuntime.models, preferences, localRuntime.status::evictWarmSpeech)
+    }
     internal val setupPreferences: SetupPreferences get() = preferences
     internal val actionPreferences: ActionPreferences get() = preferences
     internal val readiness by lazy { org.example.qvackeyboard.keyboard.KeyboardReadinessChecks(localRuntime.models, modelSettings, textProviders::plan) }

@@ -22,6 +22,8 @@ internal class PrivateWorkerTermination private constructor(private val worker: 
             delay(25)
         }
     }
+    fun isAlive(): Boolean = !isDead()
+
     private fun isDead(): Boolean = try {
         Os.kill(worker.pid, 0)
         false

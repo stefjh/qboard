@@ -16,16 +16,25 @@ import java.util.UUID
 
 /** SDK types, source catalog and engine wire formats never cross into workflows. */
 internal fun createPinnedRuntime(context: Context, store: LocalModelStore, catalogs: QvacCatalogs,
-    audio: RecordedAudioReader): LocalInferenceRuntime {
+    audio: RecordedAudioReader, keepAlive: SpeechKeepAlive?): LocalInferenceRuntime {
+    val cache = File(context.noBackupFilesDir, "qvac-runtime")
+    val artifacts = (catalogs.speech + catalogs.text + catalogs.translation).flatMap { it.artifacts }
+    val stagingCache = SdkDownloadStaging(cache, artifacts)
     return assemblePinnedRuntime(store, catalogs, audio, LocalConnectionFactory { claim ->
         withContext(Dispatchers.IO) {
-            val transport = runtimeStep(FailureCode.WORKER_START_FAILED) { AndroidServiceTransport.connect(context) }
-            val cleanup = SdkWorkerCleanup(context, transport)
+            val binding = SdkWorkerBinding(context)
+            val transport = runtimeStep(FailureCode.WORKER_START_FAILED) {
+                try { AndroidServiceTransport.connect(binding) }
+                catch (failure: Exception) {
+                    binding.detach()
+                    throw failure
+                }
+            }
+            val cleanup = SdkWorkerCleanup(context, binding, transport)
             claim(cleanup)
             val client = runtimeStep(FailureCode.WORKER_START_FAILED) { QvacClient(transport) }
             cleanup.closeTransport = client::close
             runtimeStep(FailureCode.WORKER_IDENTITY_UNAVAILABLE) { cleanup.pin() }
-            val cache = File(context.noBackupFilesDir, "qvac-runtime")
             runtimeStep(FailureCode.SDK_CONFIGURATION_FAILED) { check(cache.isDirectory || cache.mkdirs()) }
             // Existing SDK control message, confined to this version-pinned adapter.
             runtimeStep(FailureCode.SDK_CONFIGURATION_FAILED) {
@@ -42,35 +51,33 @@ internal fun createPinnedRuntime(context: Context, store: LocalModelStore, catal
                 })
                 check(initialized["success"]?.jsonPrimitive?.booleanOrNull == true)
             }
-            SdkLocalInferenceConnection(client, cleanup, cache)
+            SdkLocalInferenceConnection(client, cleanup, cache, stagingCache)
         }
     }, RuntimeDiagnostics { stage, elapsed ->
         android.util.Log.i("QvacRuntime", "${stage.name} elapsed_ms=$elapsed")
-    })
+    }, keepAlive, stagingCache)
 }
 
-/** Closing the SDK transport cannot prove process termination. An unidentified
- * worker remains owned even if closing appeared to work. */
-private class SdkWorkerCleanup(private val context: Context, transport: AndroidServiceTransport) : RuntimeConnection {
+/** Local detach and process exit precede SDK client disposal. */
+private class SdkWorkerCleanup(private val context: Context, binding: SdkWorkerBinding,
+    transport: AndroidServiceTransport) : RuntimeConnection {
     var closeTransport: suspend () -> Unit = transport::close
-    private var closed = false
     private var termination: PrivateWorkerTermination? = null
+    private val shutdown = WorkerShutdown(binding::detach) { checkNotNull(termination).stopAndConfirm() }
 
     fun pin() {
         if (termination == null) termination = PrivateWorkerTermination.attach(context)
     }
 
-    override suspend fun shutdown() {
-        // Capture identity before unbinding if the first scan had not found it.
+    override fun isAlive(): Boolean = termination?.isAlive() == true
+
+    override suspend fun shutdown(): Unit = withContext(Dispatchers.IO) {
+        // Pin before dropping the binding, so a failed lookup cannot be mistaken for an exit.
         try { pin() } catch (_: Exception) { }
-        try {
-            if (!closed) {
-                closeTransport()
-                closed = true
-            }
-        } finally {
-            // Unbind first: killing a still-bound BIND_AUTO_CREATE service can respawn it.
-            checkNotNull(termination).stopAndConfirm()
+        shutdown.stop {
+            // The Binder endpoint is gone. Client disposal only affects this local client.
+            try { closeTransport() }
+            catch (_: Exception) { android.util.Log.w("QvacRuntime", "CLIENT_DISPOSAL_FAILED_AFTER_EXIT") }
         }
     }
 }
@@ -79,12 +86,16 @@ private class SdkLocalInferenceConnection(
     private val client: QvacClient,
     private val worker: SdkWorkerCleanup,
     private val cache: File,
+    private val stagingCache: SdkDownloadStaging,
 ) : LocalInferenceConnection {
-    private var loadedModel: String? = null
-    private val staging = mutableListOf<File>()
+    private val staging = mutableSetOf<ModelArtifact>()
+
+    override fun isAlive(): Boolean = worker.isAlive()
 
     override suspend fun download(model: ModelArtifact, progress: (DownloadProgress) -> Unit): File {
-        staging.addAll(runtimeStep(FailureCode.MODEL_SOURCE_REJECTED) { SdkModelCache.stagingFiles(cache, model) })
+        runtimeStep(FailureCode.MODEL_SOURCE_REJECTED) { SdkModelCache.stagingFiles(cache, model) }
+        staging.add(model)
+        withContext(Dispatchers.IO) { runtimeStep(FailureCode.STORAGE_FAILED) { stagingCache.begin() } }
         val request = UUID.randomUUID().toString()
         var complete = false
         try {
@@ -126,7 +137,7 @@ private class SdkLocalInferenceConnection(
         val response = client.models.load(source = file.absolutePath, modelType = model.binding.engine,
             modelName = model.id.value, modelConfig = engine.config(model, language))
         check(response.success)
-        return requireNotNull(response.modelId).also { loadedModel = it }
+        return requireNotNull(response.modelId)
     }
 
     override suspend fun loadText(file: File, model: ApprovedTextModel): String = withContext(Dispatchers.IO) {
@@ -142,7 +153,7 @@ private class SdkLocalInferenceConnection(
                 put("verbosity", 0)
             })
         check(response.success)
-        requireNotNull(response.modelId).also { loadedModel = it }
+        requireNotNull(response.modelId)
     }
 
     override suspend fun generate(modelId: String, request: org.example.qvackeyboard.core.GenerationRequest): GeneratedText = withContext(Dispatchers.IO) {
@@ -214,7 +225,7 @@ private class SdkLocalInferenceConnection(
                 put("maxlength", limit); put("beamsize", 4); put("normalize", 1)
             })
         check(response.success)
-        requireNotNull(response.modelId).also { loadedModel = it }
+        requireNotNull(response.modelId)
     }
 
     override suspend fun translate(modelId: String, input: PrivateText, stage: TranslationStage): NativeTranslation = withContext(Dispatchers.IO) {
@@ -253,23 +264,19 @@ private class SdkLocalInferenceConnection(
         PrivateText(client.speech.transcribe(modelId,
             QvacDataInput.Base64(Base64.encodeToString(audio, Base64.NO_WRAP)), metadata = false).text)
 
-    override suspend fun shutdown() = withContext(Dispatchers.IO) {
+    override suspend fun shutdown(): Unit = withContext(Dispatchers.IO) {
         android.util.Log.i("QvacRuntime", "WORKER_CLEANUP_STARTED")
         try {
-            withTimeout(2_000) { loadedModel?.let { id -> check(client.models.unload(id, clearStorage = false).success) } }
-        } catch (_: Exception) {
-            android.util.Log.w("QvacRuntime", "GRACEFUL_UNLOAD_FAILED_FORCE_STOP_REQUIRED")
-        } finally {
-            try {
-                worker.shutdown()
-                // Only after confirmed termination; never race a cancelled native download.
-                staging.forEach { if (it.exists()) check(it.delete()) }
-                android.util.Log.i("QvacRuntime", "WORKER_CLEANUP_READY")
-            } catch (failure: Exception) {
-                android.util.Log.w("QvacRuntime", "WORKER_CLEANUP_FAILED")
-                throw failure
+            worker.shutdown()
+            // Only after confirmed termination; never race a cancelled native download.
+            if (staging.isNotEmpty()) {
+                stagingCache.discard(staging)
+                staging.clear()
             }
+            android.util.Log.i("QvacRuntime", "WORKER_CLEANUP_READY")
+        } catch (failure: Exception) {
+            android.util.Log.w("QvacRuntime", "WORKER_CLEANUP_FAILED")
+            throw failure
         }
-        loadedModel = null
     }
 }

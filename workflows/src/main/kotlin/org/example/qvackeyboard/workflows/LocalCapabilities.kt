@@ -30,6 +30,8 @@ interface ModelImportSource : AutoCloseable {
 interface LocalRuntimeControl {
     val state: StateFlow<LocalRuntimeState>
     val activity: StateFlow<InferenceActivity?>
+    /** Release idle speech residency without cancelling current inference. */
+    fun evictWarmSpeech() = Unit
     suspend fun cancelAndUnload(): Outcome<Unit>
 }
 

@@ -14,7 +14,9 @@ object QvacRuntimeProvider {
         }
         // This private location and the catalog IDs are part of installed device continuity.
         val store = LocalModelStore(File(app.noBackupFilesDir, "speech-models"))
-        val runtime = createPinnedRuntime(app, store, catalogs, audio)
+        val warmSpeech = AndroidSpeechKeepAlive.create(app)
+        val runtime = createPinnedRuntime(app, store, catalogs, audio, warmSpeech?.policy)
+        warmSpeech?.observe(runtime::evictWarmSpeech)
         return LocalCapabilities(runtime, runtime, runtime, runtime, runtime)
     }
 }
