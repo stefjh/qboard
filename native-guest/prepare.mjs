@@ -183,7 +183,14 @@ async function publishAndroid(output, sdkAddons, offline) {
   }
 }
 
-if (import.meta.main) {
+// Older Node versions leave import.meta.main undefined. A direct invocation
+// must reject that runtime rather than exit without staging the Android guest.
+const directInvocation = import.meta.main ??
+  (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url))
+if (directInvocation) {
+  if (import.meta.main === undefined) {
+    throw new Error('Android guest preparation requires Node.js 22.21+ on 22.x or Node.js 24.9+')
+  }
   const [command, ...options] = process.argv.slice(2)
   const offline = options.at(-1) === '--offline'
   if (offline) options.pop()

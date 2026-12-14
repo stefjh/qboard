@@ -51,12 +51,17 @@ val prepareMobileGuest = tasks.register<PrepareMobileGuest>("prepareMobileGuest"
     val output = layout.buildDirectory.dir("generated/mobile-guest")
     val inventory = layout.buildDirectory.file("intermediates/mobile-guest-members.txt")
     outputs.file(inventory)
+    val requiredAssets = listOf("qboard-native-agent.bundle", "qboard-prompt-frames.json")
+    fun hasRequiredAssets(): Boolean = requiredAssets.all { member ->
+        assets.file(member).get().asFile.let { it.isFile && it.length() > 0 }
+    }
     // Gradle may ignore a new file under a task output. Rebuild before Android consumes it.
     outputs.upToDateWhen {
         val record = inventory.get().asFile
-        record.isFile && record.readLines() == generatedMembers(output.get().asFile)
+        hasRequiredAssets() && record.isFile && record.readLines() == generatedMembers(output.get().asFile)
     }
     doLast {
+        check(hasRequiredAssets()) { "Native guest preparation did not produce the worker bundle and prompt frames." }
         val record = inventory.get().asFile
         record.parentFile.mkdirs()
         record.writeText(generatedMembers(output.get().asFile).joinToString("\n", postfix = "\n"))

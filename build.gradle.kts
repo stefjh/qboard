@@ -91,7 +91,9 @@ fun verifyCandidateManifest(file: File, metadata: Map<String, Any>, buildType: S
         className(it) == "androidx.profileinstaller.ProfileInstallReceiver" &&
             it.getAttributeNS(android, "permission") == "android.permission.DUMP"
     }) { "Candidate contains an unreviewed broadcast receiver" }
-    val ime = elements(app, "service").filter { service -> elements(service, "action").any { name(it) == "android.view.InputMethod" } }.single()
+    val ime = services.single { service ->
+        elements(service, "action").any { name(it) == "android.view.InputMethod" }
+    }
     check("$packageId/${className(ime)}" == metadata.getValue("ime_component") &&
         ime.getAttributeNS(android, "enabled") == local.toString() &&
         ime.getAttributeNS(android, "exported") == "true" &&
@@ -180,7 +182,10 @@ project(":app") {
                     args("--guest-worker-pin", pin.asFile.absolutePath)
                 }
             }
-            tasks.register("verify${suffix}PackageLicenses") { dependsOn(verifyLibraries) }
+            tasks.register("verify${suffix}PackageLicenses") {
+                description = "Legacy alias for the $buildType packaged worker and native library checks."
+                dependsOn(verifyLibraries)
+            }
             tasks.register("write${suffix}CandidateManifest") {
                 group = "verification"
                 description = "Build and verify the exact $buildType APK for synthetic acceptance."
