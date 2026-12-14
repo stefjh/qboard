@@ -1,5 +1,6 @@
 package org.example.qvackeyboard.settings.panels
 
+import org.example.qvackeyboard.core.LocalModelDescriptor
 import org.example.qvackeyboard.keyboard.KeyboardSettingsPage
 import org.example.qvackeyboard.keyboard.ReadinessFix
 import org.example.qvackeyboard.keyboard.ReadinessIssue
@@ -16,6 +17,8 @@ import android.view.View
 import android.view.inputmethod.InputMethodManager
 import kotlinx.coroutines.*
 import org.example.qvackeyboard.R
+import org.example.qvackeyboard.settings.state.VoiceSetupAssessment
+import org.example.qvackeyboard.settings.state.VoiceSetupDeviceAdvice
 import org.example.qvackeyboard.workflows.*
 
 internal enum class VoiceSetupStep {
@@ -41,6 +44,7 @@ internal class VoiceSetupPanel(
     private val activity: Activity, ui: SettingsWidgets, private val owner: CoroutineScope,
     private val ime: ComponentName, private val settings: ModelSettings, private val preferences: SetupPreferences,
     private val checkSpeech: suspend () -> SpeechReadiness,
+    private val deviceAdvice: suspend (SpeechReadiness) -> VoiceSetupDeviceAdvice,
     private val permissionLabel: () -> Int, private val requestPermission: () -> Unit,
     private val repair: (ReadinessFix) -> Unit, private val practice: () -> Unit,
 ) {
@@ -56,7 +60,7 @@ internal class VoiceSetupPanel(
     private val manager = activity.getSystemService(InputMethodManager::class.java)
     private var enabled = false
     private var microphone = false
-    private var issue: ReadinessIssue? = ReadinessIssue.Checking
+    private var assessment = VoiceSetupAssessment()
     private var check: Job? = null
     private var saving = false
     private var languageDialog: AlertDialog? = null
@@ -72,23 +76,31 @@ internal class VoiceSetupPanel(
         check?.cancel()
         enabled = manager.enabledInputMethodList.any { it.component == ime }
         microphone = activity.checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED
-        issue = ReadinessIssue.Checking
+        assessment = VoiceSetupAssessment()
         val progress = try { preferences.setupProgress() } catch (_: Exception) {
             storageError()
             return
         }
         render(progress)
         if (enabled && microphone && progress.languageChosen) check = owner.launch {
-            val result = checkSpeech()
+            val speech = checkSpeech()
             ensureActive()
-            issue = result.issue
+            val ready = VoiceSetupAssessment(speech.issue)
+            assessment = ready
             render(progress)
+
+            val withAdvice = ready.withDeviceAdvice { deviceAdvice(speech) }
+            ensureActive()
+            if (withAdvice != ready) {
+                assessment = withAdvice
+                render(progress)
+            }
         }
     }
 
     // The system IME picker may only take window focus, without pausing this activity.
     fun selectionChanged() {
-        if (!saving && enabled && microphone && issue == null) {
+        if (!saving && enabled && microphone && assessment.issue == null) {
             val progress = try { preferences.setupProgress() } catch (_: Exception) { storageError(); return }
             if (progress.translationAnswered && progress.writingAnswered) render(progress)
         }
@@ -110,7 +122,7 @@ internal class VoiceSetupPanel(
         val selected = if (Build.VERSION.SDK_INT >= 34) manager.currentInputMethodInfo?.component == ime
             else Settings.Secure.getString(activity.contentResolver, Settings.Secure.DEFAULT_INPUT_METHOD)
                 ?.let(ComponentName::unflattenFromString) == ime
-        val problem = issue
+        val problem = assessment.issue
         when (VoiceSetupStep.current(enabled, microphone, progress, problem, selected)) {
             VoiceSetupStep.ENABLE -> show(R.string.setup_step_enable, text(R.string.setup_enable_detail), false,
                 text(R.string.setup_enable)) { activity.startActivity(Intent(Settings.ACTION_INPUT_METHOD_SETTINGS)) }
@@ -122,8 +134,18 @@ internal class VoiceSetupPanel(
                 val missing = requireNotNull(problem)
                 when (val fix = missing.fix) {
                     ReadinessFix.Retry -> show(R.string.setup_step_model, text(missing.message), true, text(R.string.keyboard_retry), ::refresh)
-                    is ReadinessFix.Model -> show(R.string.setup_step_model, text(R.string.setup_model_detail, fix.model.name),
-                        true, text(R.string.model_get_named, fix.model.name)) { repair(fix) }
+                    is ReadinessFix.Model -> {
+                        val advice = assessment.device.compactSpeech
+                        val body = if (missing.installation == ModelInstallation.MISSING)
+                            text(R.string.setup_model_detail, fix.model.name) else text(missing.message)
+                        val reason = advice?.let { text(when (it.reason) {
+                            CompactSpeechReason.LIMITED_MEMORY -> R.string.setup_compact_reason_memory
+                            CompactSpeechReason.PROCESSOR_PROFILE -> R.string.setup_compact_reason_processor
+                        }) }
+                        show(R.string.setup_step_model, listOfNotNull(body, reason).joinToString("\n\n"),
+                            true, text(R.string.model_get_named, fix.model.name)) { repair(fix) }
+                        if (advice != null) offerCompactSpeech(advice.model)
+                    }
                     is ReadinessFix.Settings -> show(R.string.setup_step_model, text(missing.message), missing.blocking,
                         text(fix.page.button)) { repair(fix) }
                     null -> show(R.string.setup_step_model, text(missing.message), missing.blocking)
@@ -135,6 +157,16 @@ internal class VoiceSetupPanel(
                 text(R.string.setup_choose_keyboard)) { manager.showInputMethodPicker() }
             VoiceSetupStep.READY -> show(R.string.setup_ready, text(R.string.setup_ready_detail), false,
                 text(R.string.setup_try_dictation), practice)
+        }
+    }
+
+    private fun offerCompactSpeech(alternative: LocalModelDescriptor) {
+        skip.visibility = View.VISIBLE
+        skip.isEnabled = !saving
+        val size = android.text.format.Formatter.formatShortFileSize(activity, alternative.bytes)
+        skip.text = text(R.string.setup_recommend_compact, alternative.name, size)
+        skip.setOnClickListener {
+            if (owner.isActive) repair(ReadinessFix.Model(alternative))
         }
     }
 
@@ -170,6 +202,8 @@ internal class VoiceSetupPanel(
         }
         skip.visibility = View.VISIBLE
         skip.isEnabled = !saving
+        skip.text = text(if (!translation && assessment.device.deferWriting)
+            R.string.setup_recommend_skip_writing else R.string.setup_skip)
         skip.setOnClickListener { save { preferences.finishOffer(feature) } }
     }
 

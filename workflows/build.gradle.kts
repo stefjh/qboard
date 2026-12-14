@@ -9,4 +9,5 @@ kotlin {
 dependencies {
     api(project(":core"))
     api(libs.coroutines.core)
+    testImplementation("junit:junit:4.13.2")
 }

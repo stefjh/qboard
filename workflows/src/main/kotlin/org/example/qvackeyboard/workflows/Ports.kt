@@ -82,8 +82,18 @@ interface PresetRepository {
 
 /** Metadata-only sink; implementations must not block or throw. No exception payloads. */
 fun interface WorkflowDiagnostics {
+    fun dictationDelivered(timing: DictationTiming) = Unit
+
     fun record(code: WorkflowDiagnostic)
 }
+
+data class DictationTiming(
+    val operation: OperationId,
+    val model: ModelSelection,
+    val language: LanguagePreference.Explicit,
+    val audioMillis: Long,
+    val stopToInsertionMillis: Long,
+)
 
 enum class WorkflowDiagnostic {
     ADAPTER_FAILED, STALE_RESULT, CLEANUP_BLOCKED, INVALID_ACTION, REFUSED_REQUEST,

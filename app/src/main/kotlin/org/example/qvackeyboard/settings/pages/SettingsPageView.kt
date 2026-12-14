@@ -9,6 +9,7 @@ import android.widget.ScrollView
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.isActive
+import kotlinx.coroutines.launch
 import org.example.qvackeyboard.R
 import org.example.qvackeyboard.core.LanguagePreference
 import org.example.qvackeyboard.core.LocalModelDescriptor
@@ -31,6 +32,7 @@ import org.example.qvackeyboard.settings.panels.PresetSetupPanel
 import org.example.qvackeyboard.settings.panels.SettingsOverview
 import org.example.qvackeyboard.settings.panels.SettingsWidgets
 import org.example.qvackeyboard.settings.panels.VoiceSettingsPanel
+import org.example.qvackeyboard.settings.state.VoiceSetupDeviceAdvice
 import org.example.qvackeyboard.settings.panels.VoiceSetupPanel
 import org.example.qvackeyboard.settings.panels.showStatus
 import org.example.qvackeyboard.settings.state.AgentPreferencesDraft
@@ -41,6 +43,9 @@ import org.example.qvackeyboard.settings.state.ParameterSchemaEditor
 import org.example.qvackeyboard.settings.state.SettingsPage
 import org.example.qvackeyboard.settings.state.VoiceSettingsDraft
 import org.example.qvackeyboard.workflows.ActionPreferences
+import org.example.qvackeyboard.workflows.DictationTiming
+import org.example.qvackeyboard.settings.state.PracticeDictation
+import org.example.qvackeyboard.workflows.SetupRecommendationPolicy
 import org.example.qvackeyboard.workflows.LocalModelManagement
 import org.example.qvackeyboard.workflows.LocalRuntimeControl
 import org.example.qvackeyboard.workflows.ModelImportSource
@@ -60,6 +65,7 @@ internal class VoiceSetupInputs(
     val models: ModelSettings,
     val preferences: SetupPreferences,
     val checkSpeech: suspend () -> SpeechReadiness,
+    val deviceAdvice: suspend (SpeechReadiness) -> VoiceSetupDeviceAdvice,
 )
 
 /** One rendered page owns its views and observers. Drafts are retained by the activity. */
@@ -87,6 +93,7 @@ internal class SettingsPageView(
     }
     private val overview = SettingsOverview(ui)
     private val presets = bindPresets(root, ui, owner)
+    private var practiceSession: PracticeDictation.Session? = null
     private var setup: VoiceSetupPanel? = null
     private var model: ModelSetupPanel? = null
     private var parameters: ParameterEditorPanel? = null
@@ -109,7 +116,7 @@ internal class SettingsPageView(
             root.addView(ui.button(activity.getString(R.string.agent_device_open_status)) { go(SettingsPage.AGENT) })
         }
         val panel = VoiceSetupPanel(activity, ui, owner, voiceSetup.ime, voiceSetup.models, voiceSetup.preferences,
-            voiceSetup.checkSpeech, { microphoneLabel(microphone()) }, request,
+            voiceSetup.checkSpeech, voiceSetup.deviceAdvice, { microphoneLabel(microphone()) }, request,
             { if (owner.isActive) repair(it) }, { go(SettingsPage.PRACTICE) })
         setup = panel
         panel.refresh()
@@ -117,13 +124,39 @@ internal class SettingsPageView(
         root.addView(ui.button(activity.getString(returnLabel)) { activity.finish() })
     }
 
-    fun practice() {
+    fun practice(settings: VoiceSettings, practice: PracticeDictation, openCompact: (ModelId) -> Unit) {
         root.isFocusableInTouchMode = true
         root.addView(ui.text(activity.getString(R.string.setup_try_dictation), true))
         root.addView(ui.text(activity.getString(R.string.setup_practice_help)))
         val (field, input) = ui.field(activity.getString(R.string.setup_practice_field), "", 2000, multiline = true)
+        val session = practice.open().also { practiceSession = it }
+        input.privateImeOptions = session.editorOptions
         input.hint = activity.getString(R.string.setup_practice_hint)
         root.addView(field)
+        val offer = LinearLayout(activity).apply {
+            orientation = LinearLayout.VERTICAL
+            visibility = View.GONE
+        }
+        root.addView(offer)
+        owner.launch {
+            val recent = ArrayDeque<DictationTiming>(3)
+            session.timings.collect { timing ->
+                if (offer.childCount > 0) return@collect
+                if (recent.size == 3) recent.removeFirst()
+                recent.addLast(timing)
+                val voice = settings.voiceConfiguration()
+                val current = settings.speechModel(voice) ?: return@collect
+                val compact = SetupRecommendationPolicy.suggestCompactAfterPractice(
+                    voice, current, settings.speechCatalog, recent.toList(),
+                ) ?: return@collect
+                offer.addView(ui.text(activity.getString(R.string.setup_practice_compact_detail)).apply {
+                    accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE
+                })
+                offer.addView(ui.button(activity.getString(R.string.model_get_named, compact.name)) { openCompact(compact.id) })
+                offer.addView(ui.button(activity.getString(R.string.setup_practice_keep_model)) { offer.visibility = View.GONE })
+                offer.visibility = View.VISIBLE
+            }
+        }
     }
 
     fun guide() { root.addView(InputGuidePanel(activity).view) }
@@ -239,6 +272,7 @@ internal class SettingsPageView(
     fun stop() { model?.cancelForeground() }
 
     override fun close() {
+        practiceSession?.close()
         owner.cancel()
         stop()
         voiceDialog?.dismiss()

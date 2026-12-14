@@ -78,7 +78,7 @@ class DefaultInputSession(
         fun clearInput() { supplied = null; write = EditorWrite.Insert }
         val voice get() = work.voice
         val admitted = CompletableDeferred<Unit>()
-        val stop = CompletableDeferred<Unit>()
+        val stop = CompletableDeferred<Long>()
         val recovery = Channel<RecoveryAction>(1)
         val choices = Channel<Int>(1)
         lateinit var job: Job
@@ -90,6 +90,7 @@ class DefaultInputSession(
         var processing: TextProcessing? = null
         var attempt = 0L
         var acknowledgedInsertion = false
+        var dictationAudioMillis: Long? = null
     }
 
     override suspend fun startVoice(request: InputRequest): Admission = admitInput(request, null)
@@ -155,7 +156,7 @@ class DefaultInputSession(
         val op = active ?: return ActionAdmission.STALE_OPERATION
         if (op.id != operation) return ActionAdmission.STALE_OPERATION
         if (op.reason != null || mutableState.value != SessionState.Active(operation, SessionStage.RECORDING) ||
-            !op.stop.complete(Unit)) return ActionAdmission.NOT_ALLOWED
+            !op.stop.complete(System.nanoTime())) return ActionAdmission.NOT_ALLOWED
         ActionAdmission.ACCEPTED
     }
 
@@ -452,6 +453,7 @@ class DefaultInputSession(
             is Outcome.Failed -> throw PortFailure(captured.code)
         }
         op.stage = FailedStage.TRANSCRIPTION
+        op.dictationAudioMillis = recording.durationMillis
         while (true) {
             val attempt = nextAttempt(op)
             val result = withPortTimeout(limits.transcriptionTimeoutMillis) {
@@ -469,6 +471,8 @@ class DefaultInputSession(
                 return result.value
             }
             val code = requireNotNull(failure)
+            // Exclude the user's time spent deciding whether to retry.
+            op.dictationAudioMillis = null
             when (code) {
                 FailureCode.WORKER_DIED, FailureCode.WORKER_START_FAILED, FailureCode.RUNTIME_BUSY,
                 FailureCode.MODEL_LOAD_TIMEOUT, FailureCode.GENERATION_TIMEOUT, FailureCode.DEADLINE_EXCEEDED,
@@ -481,6 +485,19 @@ class DefaultInputSession(
             }
             publish(op, SessionStage.TRANSCRIBING)
         }
+    }
+
+    private suspend fun recordDictationDelivery(op: Operation) {
+        val work = op.work as? Work.Input ?: return
+        if (work.voice == null || !op.stop.isCompleted) return
+        val audioMillis = op.dictationAudioMillis ?: return
+        val request = work.request
+        val language = request.language as? LanguagePreference.Explicit ?: return
+        if (InferenceRequirements.of(request.preset, request.parameters, request.modifiers.isNotEmpty()).text) return
+        try {
+            diagnostics.dictationDelivered(DictationTiming(op.id, request.inference.speech, language,
+                audioMillis, (System.nanoTime() - op.stop.await()) / 1_000_000))
+        } catch (_: Exception) { /* Optional timing cannot change a confirmed insertion. */ }
     }
 
     private suspend fun commit(op: Operation, text: PrivateText): Completion {
@@ -506,6 +523,7 @@ class DefaultInputSession(
         // Cleanup cannot undo that acceptance; pre-write guards and the editor own admission.
         if (result == CommitOutcome.INSERTED) {
             op.acknowledgedInsertion = true
+            recordDictationDelivery(op)
             return Completion.Inserted
         }
         guard(op)

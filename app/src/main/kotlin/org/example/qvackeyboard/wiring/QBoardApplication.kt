@@ -1,5 +1,6 @@
 package org.example.qvackeyboard.wiring
 
+import org.example.qvackeyboard.platform.AndroidDeviceHardwareSource
 import android.app.Application
 import org.example.qvackeyboard.platform.RecordingStore
 import java.io.File
@@ -7,12 +8,16 @@ import kotlinx.coroutines.*
 import org.example.qvackeyboard.core.*
 import org.example.qvackeyboard.workflows.*
 import org.example.qvackeyboard.runtime.QvacRuntimeProvider
+import org.example.qvackeyboard.settings.state.PracticeDictation
+import org.example.qvackeyboard.keyboard.SpeechReadiness
+import org.example.qvackeyboard.settings.state.VoiceSetupDeviceAdvice
 import org.example.qvackeyboard.platform.AndroidKeyboardPreferences
 
 /** One store per process; constructing another IME cannot sweep a live recording. */
 internal abstract class QBoardApplication : Application() {
     abstract val imeComponent: android.content.ComponentName
     internal val textProviders by lazy { TextInferenceProviders(localRuntime) { modelSettings.selectedTextModel().id } }
+    internal val practiceDictation = PracticeDictation()
     internal val outboundReview = OutboundTextReview(android.os.SystemClock::elapsedRealtime)
     internal val workspace by lazy { createWorkspaceConnection(this, outboundReview::authorize) }
     private val applicationScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
@@ -49,6 +54,32 @@ internal abstract class QBoardApplication : Application() {
         ConfiguredModelSettings(localRuntime.models, preferences, localRuntime.status::evictWarmSpeech)
     }
     internal val setupPreferences: SetupPreferences get() = preferences
+    private val setupHardware by lazy {
+        AndroidDeviceHardwareSource(this).read()
+    }
+    private val budgetProcessors by lazy {
+        try {
+            assets.open("budget-processors.txt").bufferedReader().useLines { lines ->
+                lines.map { it.substringBefore('#').trim().lowercase() }
+                    .filter(String::isNotEmpty).toSet()
+            }
+        } catch (_: java.io.IOException) {
+            emptySet()
+        }
+    }
+    internal suspend fun voiceSetupAdvice(speech: SpeechReadiness): VoiceSetupDeviceAdvice {
+        val (hardware, processors) = withContext(Dispatchers.IO) { setupHardware to budgetProcessors }
+        val model = speech.model
+        val installation = speech.issue?.installation
+        val advice = if (model != null && installation != null) {
+            val voice = modelSettings.voiceConfiguration()
+            SetupRecommendationPolicy.suggestCompactSpeech(
+                hardware, voice, modelSettings.speechCatalog, processors, model, installation,
+            )
+        } else null
+        return VoiceSetupDeviceAdvice(advice, SetupRecommendationPolicy.suggestDeferringWriting(hardware))
+    }
+
     internal val actionPreferences: ActionPreferences get() = preferences
     internal val readiness by lazy { org.example.qvackeyboard.keyboard.KeyboardReadinessChecks(localRuntime.models, modelSettings, textProviders::plan) }
     private val definitions by lazy { org.example.qvackeyboard.data.BundledKeyboardDefinitions { name ->

@@ -1,0 +1,7 @@
+# Exact Android SoC model aliases, one per line. These are setup hints.
+helio g81
+helio g81 extreme
+helio g81-ultra
+helio g85
+unisoc t7250
+t7250

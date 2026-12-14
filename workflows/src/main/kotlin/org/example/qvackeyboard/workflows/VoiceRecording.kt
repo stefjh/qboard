@@ -6,7 +6,7 @@ import org.example.qvackeyboard.core.*
 
 /** Capture borrows the session's operation and stop signal. The session owns release on every exit. */
 internal class VoiceRecording(private val audio: AudioCapture, private val diagnostics: WorkflowDiagnostics) {
-    suspend fun record(operation: OperationId, limits: ProcessingLimits, stop: Deferred<Unit>,
+    suspend fun record(operation: OperationId, limits: ProcessingLimits, stop: Deferred<*>,
                        explicitStop: Boolean, onStopped: suspend () -> Unit): Outcome<RecordedAudio> {
         when (val start = withPortTimeout(limits.loadTimeoutMillis) { audio.start(RecordingRequest(operation, limits.maxRecordingMillis)) }) {
             is Outcome.Failed -> return start

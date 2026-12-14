@@ -490,4 +490,10 @@ Source: %2$s</string>
     <string name="model_runtime_unloading">Finishing model cleanup…</string>
     <string name="model_runtime_blocked">Cleanup not confirmed. New inference is blocked.</string>
     <string name="model_runtime_management">Model management active…</string>
+    <string name="setup_practice_compact_detail">Text took longer to appear than the recording lasted. You can try the smaller speech model.</string>
+    <string name="setup_practice_keep_model">Keep current model</string>
+    <string name="setup_recommend_compact">Review %1$s · %2$s</string>
+    <string name="setup_compact_reason_memory">A smaller speech model may suit this phone’s available memory.</string>
+    <string name="setup_compact_reason_processor">You can start with a smaller speech model on this phone.</string>
+    <string name="setup_recommend_skip_writing">Skip for now (recommended for this phone)</string>
 </resources>

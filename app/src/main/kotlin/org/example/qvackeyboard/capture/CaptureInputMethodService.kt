@@ -49,7 +49,13 @@ class LocalSpeechInputMethodService : InputMethodService() {
 
     override fun onCreate() {
         super.onCreate()
-        val diagnostics = WorkflowDiagnostics { android.util.Log.w("QvacCapture", it.name) }
+        val diagnostics = object : WorkflowDiagnostics {
+            override fun record(code: WorkflowDiagnostic) { android.util.Log.w("QvacCapture", code.name) }
+            override fun dictationDelivered(timing: DictationTiming) {
+                android.util.Log.i("QvacCapture", "DICTATION_STOP_TO_INSERT elapsed_ms=${timing.stopToInsertionMillis}")
+                app.practiceDictation.delivered(timing)
+            }
+        }
         val audio: AudioCapture = try {
             AndroidAudioCapture(this, app.recordings, scope)
         } catch (_: Exception) {
@@ -179,7 +185,11 @@ class LocalSpeechInputMethodService : InputMethodService() {
                 val id = OperationId(UUID.randomUUID().toString())
                 val voice = readiness.speech.inputPlan(baseLimits) ?: return@launch
                 val request = inputRequest(id, destination, voice.speech, voice.language) ?: return@launch
-                presentAdmission(controller.listen(request))
+                if (target != destination) return@launch
+                val practiceField = currentInputEditorInfo?.takeIf { it.packageName == packageName }?.privateImeOptions
+                val admission = controller.listen(request)
+                if (admission == Admission.Accepted) app.practiceDictation.admitted(practiceField, id)
+                presentAdmission(admission)
             }
         }
     }

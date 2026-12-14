@@ -95,4 +95,5 @@ dependencies {
     implementation(project(":workspace-qr-android"))
     implementation(project(":runtime-peer"))
     implementation(libs.serialization.json)
+    testImplementation("junit:junit:4.13.2")
 }

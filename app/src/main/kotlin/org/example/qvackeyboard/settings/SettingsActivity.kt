@@ -151,13 +151,15 @@ class SettingsActivity : Activity() {
         when (state.page) {
             Page.HOME -> {
                 val setup = VoiceSetupInputs(app.imeComponent, app.modelSettings,
-                    app.setupPreferences, app.readiness::checkSpeechReadiness)
+                    app.setupPreferences, app.readiness::checkSpeechReadiness, app::voiceSetupAdvice)
                 val returnLabel = if (intent.action == Intent.ACTION_MAIN) android.R.string.ok else R.string.model_return_to_keyboard
                 page.home(returnLabel, app.workspacePairing.current != null, setup,
                     { app.modelSettings.voiceConfiguration().language }, app.modifierRoles,
                     ::microphonePermissionAction, ::microphonePermission, ::repair)
             }
-            Page.PRACTICE -> page.practice()
+            Page.PRACTICE -> page.practice(app.modelSettings, app.practiceDictation) {
+                openModel(it, ModelEntry.SETUP)
+            }
             Page.GUIDE -> page.guide()
             Page.AGENT -> {
                 val notice = scan.takeNotice()

@@ -27,7 +27,8 @@ internal sealed interface ReadinessFix {
     data class Settings(val page: KeyboardSettingsPage) : ReadinessFix
 }
 
-internal data class ReadinessIssue(val message: Int, val fix: ReadinessFix? = null) {
+internal data class ReadinessIssue(val message: Int, val fix: ReadinessFix? = null,
+    val installation: ModelInstallation? = null) {
     val blocking: Boolean get() = this != Checking
     companion object { val Checking = ReadinessIssue(R.string.keyboard_checking_requirements) }
 }
@@ -155,9 +156,11 @@ internal class KeyboardReadinessChecks(private val models: LocalModelManagement,
     private suspend fun verificationIssue(model: LocalModelDescriptor, missing: ReadinessIssue): ReadinessIssue? =
         when (models.verification(model.id)) {
             ModelInstallation.VERIFIED -> null
-            ModelInstallation.MISSING -> missing
-            ModelInstallation.INTEGRITY_MISMATCH -> ReadinessIssue(R.string.model_integrity_repair, ReadinessFix.Model(model))
-            ModelInstallation.INCOMPATIBLE -> ReadinessIssue(R.string.model_incompatible_runtime, ReadinessFix.Model(model))
+            ModelInstallation.MISSING -> missing.copy(installation = ModelInstallation.MISSING)
+            ModelInstallation.INTEGRITY_MISMATCH -> ReadinessIssue(R.string.model_integrity_repair,
+                ReadinessFix.Model(model), ModelInstallation.INTEGRITY_MISMATCH)
+            ModelInstallation.INCOMPATIBLE -> ReadinessIssue(R.string.model_incompatible_runtime,
+                ReadinessFix.Model(model), ModelInstallation.INCOMPATIBLE)
         }
 
     private fun modelCheckFailed() = ReadinessIssue(R.string.keyboard_model_check_failed,
