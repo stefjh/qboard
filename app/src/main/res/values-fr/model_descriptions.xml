@@ -1,0 +1,14 @@
+<resources>
+    <string name="model_description_transcribepsy2_0_6b_q4">Transcription sur l’appareil en 25 langues européennes.</string>
+    <string name="model_description_transcribepsy2_250m_eu_sub_q4">Modèle compact de transcription sur l’appareil en néerlandais, anglais, français, allemand, italien, polonais, portugais et espagnol.</string>
+    <string name="model_description_transcribepsy_eu_full_q8">Modèle de transcription de première génération en 25 langues européennes. Il se télécharge depuis le registre QVAC.</string>
+    <string name="model_description_transcribepsy_eu_q8">Reconnaissance vocale sur l’appareil en huit langues européennes, dont l’anglais, l’allemand, l’espagnol, l’italien et le portugais.</string>
+    <string name="model_description_whisper_tiny_q8_probe">Petit modèle multilingue et léger à télécharger. Choisissez TranscribePsy pour comparer la qualité de transcription.</string>
+    <string name="model_description_whisper_base_q8">Modèle multilingue plus volumineux que Whisper Tiny. Il prend en charge les cinq mêmes langues dans QBoard.</string>
+    <string name="model_description_whisper_tiny_en_q8">Modèle Tiny pour l’anglais. Taille comparable à celle de la version multilingue. Aucun gain de qualité sur Pixel n’est établi.</string>
+    <string name="model_description_parakeet_tdt_v3_q8">Modèle plus volumineux, compatible avec 25 langues. Il se télécharge sur demande depuis le registre QVAC.</string>
+    <string name="model_description_moss_transcribe_diarize_q8">Reconnaissance vocale expérimentale pour l’espagnol et le chinois. QBoard insère le texte sans identifier les locuteurs. Le modèle utilise le registre QVAC.</string>
+    <string name="model_description_qwen3_5_0_8b_q4">Transformation de texte multilingue, sans mode de raisonnement, module de vision ni modèle spéculatif. La qualité et la vitesse restent à tester sur téléphone.</string>
+    <string name="model_description_qwen3_5_2b_q4">Modèle facultatif plus volumineux pour traiter le texte sur l’appareil. Il occupe plus d’espace et peut se charger plus lentement que le modèle 0,8B.</string>
+    <string name="model_description_translatepsy_euronano_base_memory">Modèle de traduction INT8. Environ 65 Mo pour les deux sens et leurs vocabulaires. La traduction entre deux autres langues passe par l’anglais. La qualité sur Pixel reste à vérifier.</string>
+</resources>

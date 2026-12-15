@@ -1,0 +1,14 @@
+<resources>
+    <string name="model_description_transcribepsy2_0_6b_q4">Trascrizione sul dispositivo in 25 lingue europee.</string>
+    <string name="model_description_transcribepsy2_250m_eu_sub_q4">Modello compatto per la trascrizione sul dispositivo in olandese, inglese, francese, tedesco, italiano, polacco, portoghese e spagnolo.</string>
+    <string name="model_description_transcribepsy_eu_full_q8">Modello di trascrizione di prima generazione in 25 lingue europee. Si scarica dal registro QVAC.</string>
+    <string name="model_description_transcribepsy_eu_q8">Riconoscimento vocale sul dispositivo in otto lingue europee, tra cui inglese, tedesco, spagnolo, italiano e portoghese.</string>
+    <string name="model_description_whisper_tiny_q8_probe">Modello multilingue piccolo e leggero da scaricare. Scegli TranscribePsy per confrontare la qualità della trascrizione.</string>
+    <string name="model_description_whisper_base_q8">Modello multilingue più grande di Whisper Tiny, compatibile con le stesse cinque lingue di QBoard.</string>
+    <string name="model_description_whisper_tiny_en_q8">Modello Tiny per l’inglese. Ha dimensioni simili alla versione multilingue. La qualità su Pixel non ha un vantaggio dimostrato.</string>
+    <string name="model_description_parakeet_tdt_v3_q8">Modello più grande per 25 lingue. Si scarica dal registro QVAC su richiesta.</string>
+    <string name="model_description_moss_transcribe_diarize_q8">Riconoscimento vocale sperimentale per spagnolo e cinese. QBoard inserisce solo il testo, senza identificare chi parla. Usa il registro QVAC.</string>
+    <string name="model_description_qwen3_5_0_8b_q4">Trasformazione di testo multilingue, senza modalità di ragionamento, proiettore visivo o modello speculativo. Qualità e velocità vanno verificate sul telefono.</string>
+    <string name="model_description_qwen3_5_2b_q4">Modello opzionale più grande per l’elaborazione del testo sul dispositivo. Occupa più spazio e può caricarsi più lentamente del modello da 0,8B.</string>
+    <string name="model_description_translatepsy_euronano_base_memory">Traduttore dedicato INT8. Circa 65 MB per entrambe le direzioni e i vocabolari. La traduzione tra due lingue diverse dall’inglese passa per l’inglese. La qualità su Pixel è ancora da verificare.</string>
+</resources>

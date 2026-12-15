@@ -139,7 +139,7 @@ internal class KeyboardReadinessChecks(private val models: LocalModelManagement,
             when (val plan = planText(ModelSelection.Recommended, limits)) {
                 is Outcome.Failed -> if (plan.code == FailureCode.MODEL_MISSING)
                     missingText(ReadinessFix.Settings(KeyboardSettingsPage.MODELS))
-                else ReadinessIssue(ProblemPresentation.message(SessionProblem.Failed(plan.code)),
+                else ReadinessIssue(ProblemPresentation.message(plan.code),
                     ReadinessFix.Settings(KeyboardSettingsPage.TEXT))
                 is Outcome.Success -> {
                     val route = plan.value.selection.text as? TextRoutePlan.Local

@@ -1,0 +1,15 @@
+<resources>
+    <string name="workspace_qr_aim">Scan de QR-code van de uitnodiging die Desktop toont voor je gekozen koppeloptie.</string>
+    <string name="workspace_qr_wrong">Deze QR-code hoort bij een andere koppeloptie. Gebruik de uitnodiging voor de gekozen optie.</string>
+    <string name="workspace_qr_denied">Geef cameratoegang om de uitnodiging te scannen.</string>
+    <string name="workspace_qr_camera_failed">Camera niet beschikbaar. Probeer het opnieuw of annuleer en ga terug naar de werkruimte-instellingen.</string>
+    <string name="workspace_qr_retry">Camera opnieuw starten</string>
+    <string name="workspace_qr_permissions">Cameramachtiging</string>
+    <string name="workspace_qr_scanning">De camera scant. Centreer de hele QR-code en de witte rand.</string>
+    <string name="workspace_qr_closer">Ga dichterbij totdat de hele QR-code en de rand bijna het hele voorbeeld vullen. Houd je telefoon stil en tik op Code scherpstellen.</string>
+    <string name="workspace_qr_focus">Code scherpstellen</string>
+    <string name="workspace_qr_no_frames">Het cameravoorbeeld is geopend, maar de scanner ontvangt geen beelden. Tik op Camera opnieuw starten.</string>
+    <string name="workspace_qr_decode_failed">De scanner kon het camerabeeld niet verwerken. Tik op Camera opnieuw starten.</string>
+    <string name="workspace_qr_zoom_in">Inzoomen</string>
+    <string name="workspace_qr_zoom_out">Uitzoomen</string>
+</resources>

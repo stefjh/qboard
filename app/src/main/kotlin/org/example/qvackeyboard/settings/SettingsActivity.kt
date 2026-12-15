@@ -16,6 +16,7 @@ import android.widget.LinearLayout
 import android.widget.Toast
 import kotlinx.coroutines.*
 import org.example.qvackeyboard.R
+import org.example.qvackeyboard.presentation.PresetLabels
 import org.example.qvackeyboard.pairing.InvitationKind
 import org.example.qvackeyboard.wiring.ScannedInvitation
 import org.example.qvackeyboard.wiring.QBoardApplication
@@ -36,7 +37,7 @@ import java.util.UUID
 class SettingsActivity : Activity() {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate + CoroutineExceptionHandler { _, _ ->
         android.util.Log.e("QBoardSettings", "SETTINGS_OPERATION_FAILED")
-        runOnUiThread { message("Settings operation failed. Your saved configuration was not reset.") }
+        runOnUiThread { message(getString(R.string.settings_operation_failed)) }
     })
     private var pageView: SettingsPageView? = null
     private var preferenceLoad: Job? = null
@@ -47,6 +48,7 @@ class SettingsActivity : Activity() {
     private lateinit var controller: SettingsController
     private lateinit var ui: SettingsWidgets
     private val app get() = application as QBoardApplication
+    private val presetLabels by lazy { PresetLabels(this) { app.starterPresets } }
     private val modelPicker = ModelDocumentPicker<Uri>()
     private val scan by lazy { SettingsWorkspaceScan(this, app.workspace.invitationScanner) }
     private var backCallback: android.window.OnBackInvokedCallback? = null
@@ -64,7 +66,7 @@ class SettingsActivity : Activity() {
         ui = SettingsWidgets(this)
         state = lastNonConfigurationInstance as? SettingsState ?: SettingsState(PresetDraftSession(app.presets))
         state.microphoneDenialObserved = state.microphoneDenialObserved || savedInstanceState?.getBoolean("microphone-denial-observed") == true
-        controller = SettingsController(state, app.modelSettings, getString(R.string.agent_reply_settings_failed))
+        controller = SettingsController(state, app.modelSettings, ::getString)
         val pendingKind = savedInstanceState?.getInt("workspace-pairing-request")?.let(::invitationForRequest)
             ?: InvitationKind.ACCOUNT_DEVICE.takeIf { savedInstanceState?.getBoolean("account-device-review") == true }
         scan.restore(savedInstanceState?.getBoolean("workspace-scan-pending") == true,
@@ -84,7 +86,7 @@ class SettingsActivity : Activity() {
         }
         render()
         if (lastNonConfigurationInstance == null && savedInstanceState?.getBoolean("unsaved-settings-draft") == true)
-            message("Unsaved settings draft was lost when the app stopped. Saved settings were not reset.")
+            message(getString(R.string.settings_draft_lost))
     }
     override fun onRetainNonConfigurationInstance(): Any = state
     // Native dispatcher is registered on API 33+. This override serves API 29–32;
@@ -103,7 +105,7 @@ class SettingsActivity : Activity() {
                 message(getString(R.string.parameter_schema_finish_before_leaving))
                 return
             }
-            SettingsNavigationPolicy.Decision.BUSY -> { message("Save running. Please wait."); return }
+            SettingsNavigationPolicy.Decision.BUSY -> { message(getString(R.string.settings_save_running)); return }
             SettingsNavigationPolicy.Decision.PROCEED -> { proceed(); return }
             SettingsNavigationPolicy.Decision.CONFIRM -> Unit
         }
@@ -131,7 +133,7 @@ class SettingsActivity : Activity() {
         }
     }
     private fun bindPresets(root: LinearLayout, widgets: SettingsWidgets, owner: CoroutineScope) =
-        SettingsPresetActions(root, widgets, owner, app.presets, ::render, ::message) { preset, stillCurrent ->
+        SettingsPresetActions(root, widgets, owner, app.presets, presetLabels, ::render, ::message) { preset, stillCurrent ->
             navigate(Page.EDITOR, replaceDraft = true, stillCurrent = stillCurrent) {
                 check(state.draft.begin(preset)) { "Draft busy" }
             }
@@ -145,7 +147,7 @@ class SettingsActivity : Activity() {
             return
         }
         closePage()
-        val page = SettingsPageView(this, scope, { navigate(it) }, ::render, ::bindPresets)
+        val page = SettingsPageView(this, scope, presetLabels, { navigate(it) }, ::render, ::bindPresets)
         pageView = page
         if (state.page != Page.HOME) page.backButton(::back)
         when (state.page) {
@@ -271,7 +273,7 @@ class SettingsActivity : Activity() {
             VoiceSettingsDraft(configuration)
         }
         catch (_: Exception) {
-            message("Saved voice settings need repair. Review the proposed choices and Save explicitly.")
+            message(getString(R.string.settings_voice_repair))
             VoiceSettingsDraft(VoiceConfiguration(null, SpeechModelPolicy.default), true)
         }
     }
@@ -346,7 +348,7 @@ class SettingsActivity : Activity() {
             val id = ModelId(value)
             if (modelGroups(app.modelSettings).any { group -> group.catalog.any { it.id == id } })
                 openModel(id, ModelEntry.KEYBOARD)
-            else message("Requested model is unavailable.")
+            else message(getString(R.string.settings_requested_model_unavailable))
         }
     }
     private fun openRepairPage(page: KeyboardSettingsPage) {
@@ -414,7 +416,7 @@ class SettingsActivity : Activity() {
     }
 
     private fun importUnavailable() =
-        message("Import could not resume. Open the model and choose Import again. No model was imported.")
+        message(getString(R.string.settings_import_resume_failed))
 
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)

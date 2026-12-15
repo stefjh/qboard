@@ -4,8 +4,14 @@ import org.example.qvackeyboard.core.*
 
 /** Marker grammar is centralized; preset labels never participate in dispatch. */
 class LeadingCommandResolver : InstructionResolver {
-    private val start = Regex("^\\s*AI[\\s,.:;–—-]+COMMAND\\b", RegexOption.IGNORE_CASE)
-    private val end = Regex("\\bEND[\\s,.:;–—-]+AI[\\s,.:;–—-]+COMMAND\\b", RegexOption.IGNORE_CASE)
+    companion object {
+        const val OPEN_MARKER = "AI COMMAND"
+        const val CLOSE_MARKER = "END $OPEN_MARKER"
+        private const val WORD_SEPARATOR = "[\\s,.:;–—-]+"
+    }
+
+    private val start = Regex("^\\s*" + OPEN_MARKER.replace(" ", WORD_SEPARATOR) + "\\b", RegexOption.IGNORE_CASE)
+    private val end = Regex("\\b" + CLOSE_MARKER.replace(" ", WORD_SEPARATOR) + "\\b", RegexOption.IGNORE_CASE)
 
     override fun resolve(text: PrivateText, preset: PromptPreset, parameters: Map<String, String>): InstructionResolution {
         val leading = start.find(text.value)

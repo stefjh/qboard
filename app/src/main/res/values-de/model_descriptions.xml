@@ -1,0 +1,14 @@
+<resources>
+    <string name="model_description_transcribepsy2_0_6b_q4">Transkription auf dem Gerät für 25 europäische Sprachen.</string>
+    <string name="model_description_transcribepsy2_250m_eu_sub_q4">Kompaktes Modell zur Transkription auf dem Gerät für Niederländisch, Englisch, Französisch, Deutsch, Italienisch, Polnisch, Portugiesisch und Spanisch.</string>
+    <string name="model_description_transcribepsy_eu_full_q8">Transkriptionsmodell der ersten Generation für 25 europäische Sprachen. Es wird aus dem QVAC-Register heruntergeladen.</string>
+    <string name="model_description_transcribepsy_eu_q8">Spracherkennung auf dem Gerät für acht europäische Sprachen, darunter Englisch, Deutsch, Spanisch, Italienisch und Portugiesisch.</string>
+    <string name="model_description_whisper_tiny_q8_probe">Kleines mehrsprachiges Modell mit geringem Downloadvolumen. Wählen Sie TranscribePsy, um die Transkriptionsqualität zu vergleichen.</string>
+    <string name="model_description_whisper_base_q8">Größeres mehrsprachiges Modell als Whisper Tiny. Es unterstützt dieselben fünf QBoard-Sprachen.</string>
+    <string name="model_description_whisper_tiny_en_q8">Tiny-Modell für Englisch. Ähnlich groß wie die mehrsprachige Variante. Ein Qualitätsvorteil auf Pixel-Geräten ist nicht belegt.</string>
+    <string name="model_description_parakeet_tdt_v3_q8">Größeres Modell für 25 Sprachen. Der Download aus dem QVAC-Register startet auf Ihre Anforderung.</string>
+    <string name="model_description_moss_transcribe_diarize_q8">Experimentelle Spracherkennung für Spanisch und Chinesisch. QBoard fügt nur den Text ein, ohne Sprecherkennzeichnung. Das Modell nutzt das QVAC-Register.</string>
+    <string name="model_description_qwen3_5_0_8b_q4">Mehrsprachige Textbearbeitung ohne Denkmodus, Bildprojektor oder spekulatives Modell. Qualität und Geschwindigkeit müssen auf dem Telefon geprüft werden.</string>
+    <string name="model_description_qwen3_5_2b_q4">Optionales größeres Modell zur Textverarbeitung auf dem Gerät. Es belegt mehr Speicherplatz und lädt möglicherweise langsamer als das 0,8B-Modell.</string>
+    <string name="model_description_translatepsy_euronano_base_memory">INT8-Übersetzungsmodell. Rund 65 MB einschließlich beider Richtungen und der Vokabulare. Übersetzungen zwischen zwei anderen Sprachen laufen über Englisch. Qualität auf Pixel noch nicht geprüft.</string>
+</resources>

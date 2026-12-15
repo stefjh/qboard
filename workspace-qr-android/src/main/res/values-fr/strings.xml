@@ -1,0 +1,15 @@
+<resources>
+    <string name="workspace_qr_aim">Scannez le code QR de l’invitation affichée dans Desktop pour l’option d’association choisie.</string>
+    <string name="workspace_qr_wrong">Ce code QR correspond à une autre option d’association. Utilisez l’invitation affichée pour l’option choisie.</string>
+    <string name="workspace_qr_denied">Autorisez l’accès à l’appareil photo pour scanner l’invitation.</string>
+    <string name="workspace_qr_camera_failed">Appareil photo indisponible. Réessayez ou annulez et revenez aux paramètres de l’espace de travail.</string>
+    <string name="workspace_qr_retry">Relancer l’appareil photo</string>
+    <string name="workspace_qr_permissions">Autorisation de l’appareil photo</string>
+    <string name="workspace_qr_scanning">L’appareil photo scanne. Centrez le code QR entier et sa bordure blanche.</string>
+    <string name="workspace_qr_closer">Rapprochez-vous jusqu’à ce que le code QR entier et sa bordure occupent presque tout l’aperçu. Tenez le téléphone immobile et touchez Faire la mise au point.</string>
+    <string name="workspace_qr_focus">Faire la mise au point</string>
+    <string name="workspace_qr_no_frames">L’aperçu est affiché, mais le lecteur n’a reçu aucune image. Touchez Relancer l’appareil photo.</string>
+    <string name="workspace_qr_decode_failed">Le lecteur n’a pas pu traiter l’image. Touchez Relancer l’appareil photo.</string>
+    <string name="workspace_qr_zoom_in">Zoom avant</string>
+    <string name="workspace_qr_zoom_out">Zoom arrière</string>
+</resources>

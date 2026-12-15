@@ -10,7 +10,7 @@ import org.example.qvackeyboard.R
 
 /** Rendering/binding only. Draft ownership, validation and writes belong to PresetDraftSession. */
 internal class PresetSetupPanel(
-    activity: Activity,
+    private val activity: Activity,
     ui: SettingsWidgets,
     scope: CoroutineScope,
     starters: List<PromptPreset>,
@@ -36,11 +36,13 @@ internal class PresetSetupPanel(
         // Mechanical capabilities, not named modes. Every choice supplies a complete
         // schema from the same public examples used for initial setup.
         val templates = starters.distinctBy { it.processing::class }
-        val labels = templates.map { when (it.processing) {
-            PresetProcessing.PassThrough -> "Write what I say"
-            is PresetProcessing.Transform -> "Follow an instruction"
-            is PresetProcessing.Translate -> "Translate"
-        } }
+        val labels = templates.map {
+            activity.getString(when (it.processing) {
+                PresetProcessing.PassThrough -> R.string.action_kind_dictate
+                is PresetProcessing.Transform -> R.string.action_kind_instruction
+                is PresetProcessing.Translate -> R.string.action_name_translate
+            })
+        }
         val index = templates.indexOfFirst { it.processing::class == draft.processing::class }.coerceAtLeast(0)
         view.addView(ui.choices(activity.getString(R.string.settings_action_behavior), labels, index) { position ->
             session.apply(templates[position]); changed()
@@ -54,7 +56,9 @@ internal class PresetSetupPanel(
                 view.addView(ui.text(activity.getString(R.string.instruction_field_help)))
             }
             is PresetProcessing.Translate -> view.addView(ui.text(activity.getString(R.string.translation_action_help)))
-            PresetProcessing.PassThrough -> view.addView(ui.text(activity.getString(R.string.unchanged_action_help)))
+            PresetProcessing.PassThrough -> view.addView(ui.text(
+                activity.getString(R.string.unchanged_action_help, LeadingCommandResolver.OPEN_MARKER)
+            ))
         }
         view.addView(ui.button(activity.getString(R.string.settings_action_advanced), advanced))
         view.addView(feedback)
@@ -68,10 +72,10 @@ internal class PresetSetupPanel(
                                 if (!ActionRolePolicy.isModifier(result.preset, modifierIds)) preferences.selectPreset(result.preset.id)
                             }
                             catch (cancelled: CancellationException) { throw cancelled }
-                            catch (_: Exception) { Toast.makeText(activity, "Action saved. Select it from the keyboard manually.", Toast.LENGTH_LONG).show() }
+                            catch (_: Exception) { Toast.makeText(activity, R.string.action_saved_select_manually, Toast.LENGTH_LONG).show() }
                             saved()
                         }
-                        is DraftSave.Invalid -> feedback.text = result.fields.joinToString("\n", transform = PresetPresentation::error)
+                        is DraftSave.Invalid -> feedback.text = result.fields.joinToString("\n", transform = ::error)
                         DraftSave.Conflict -> feedback.setText(R.string.action_save_conflict)
                         DraftSave.Busy -> feedback.setText(R.string.action_save_busy)
                         is DraftSave.Failed -> { feedback.setText(R.string.action_save_unconfirmed); feedback.tooltipText = result.code.name }
@@ -86,13 +90,15 @@ internal class PresetSetupPanel(
         scope.launch { session.status.collect { status -> refresh(status, preserveMessage = true) } }
     }
 
+    private fun error(field: PresetField) = activity.getString(PresetPresentation.error(field))
+
     private fun refresh(status: PresetDraftStatus = session.status.value, preserveMessage: Boolean = false) {
         // A recreated panel must reflect an in-flight save, not only its button state.
         SettingsWidgets.enabled(view, !status.busy)
         val issues = status.fields
-        (fields.getOrNull(0) as? EditText)?.error = if (PresetField.NAME in issues) PresetPresentation.error(PresetField.NAME) else null
-        (fields.getOrNull(1) as? EditText)?.error = if (PresetField.INSTRUCTION in issues) PresetPresentation.error(PresetField.INSTRUCTION) else null
-        if (!preserveMessage || issues.isNotEmpty()) feedback.text = issues.joinToString("\n", transform = PresetPresentation::error)
+        (fields.getOrNull(0) as? EditText)?.error = if (PresetField.NAME in issues) error(PresetField.NAME) else null
+        (fields.getOrNull(1) as? EditText)?.error = if (PresetField.INSTRUCTION in issues) error(PresetField.INSTRUCTION) else null
+        if (!preserveMessage || issues.isNotEmpty()) feedback.text = issues.joinToString("\n", transform = ::error)
         if (status.saveUncertain) feedback.setText(R.string.action_save_interrupted)
         save.isEnabled = !status.busy && !status.saveUncertain && status.dirty && issues.isEmpty()
     }

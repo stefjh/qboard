@@ -21,6 +21,8 @@ import org.example.qvackeyboard.keyboard.ReadinessObservation
 import org.example.qvackeyboard.keyboard.KeyboardSettingsPage
 import org.example.qvackeyboard.keyboard.ReadinessFix
 import org.example.qvackeyboard.keyboard.ReadinessIssue
+import org.example.qvackeyboard.keyboard.ProblemPresentation
+import org.example.qvackeyboard.presentation.PresetLabels
 import org.example.qvackeyboard.workflows.*
 import java.util.UUID
 
@@ -82,7 +84,8 @@ class LocalSpeechInputMethodService : InputMethodService() {
         requireNotNull(window.window).addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE)
         observer?.cancel()
         keyboard?.close()
-        val next = KeyboardView(this, layoutInflater, scope, ::handle, ::pressKey) { target != null }
+        val labels = PresetLabels(this) { app.starterPresets }
+        val next = KeyboardView(this, layoutInflater, scope, labels, ::handle, ::pressKey) { target != null }
         keyboard = next
         refreshPresets()
         refreshReadiness()
@@ -144,13 +147,13 @@ class LocalSpeechInputMethodService : InputMethodService() {
                         if (generation != presetGeneration || keyboard !== view) return@launch
                         selectedPreset = choice
                         keyboard?.bindActions(flows, selectedPreset, modifiers.isNotEmpty(),
-                            app.modifierRoles.values)
+                            app.modifierRoles)
                         bindParameters(); refreshActionReadiness()
                     } catch (cancelled: CancellationException) { throw cancelled }
                     catch (_: Exception) {
                         if (generation == presetGeneration && keyboard === view) {
                             keyboard?.bindActions(flows, selectedPreset, modifiers.isNotEmpty(),
-                                app.modifierRoles.values)
+                                app.modifierRoles)
                             notice(R.string.keyboard_preset_error)
                         }
                     }
@@ -215,7 +218,7 @@ class LocalSpeechInputMethodService : InputMethodService() {
                     readinessObservation.generation == generation && view.selection() == visible
             }) {
             is KeyboardInputPreparation.Ready -> result.request
-            is KeyboardInputPreparation.Failed -> { notice(org.example.qvackeyboard.keyboard.ProblemPresentation.message(SessionProblem.Failed(result.code))); null }
+            is KeyboardInputPreparation.Failed -> { notice(ProblemPresentation.message(result.code)); null }
             is KeyboardInputPreparation.Refused -> {
                 if (result.problem == KeyboardRequestProblem.VISIBLE_PRESET_CHANGED)
                     android.util.Log.w("QvacCapture", "FLOW_SELECTION_MISMATCH")
@@ -272,7 +275,7 @@ class LocalSpeechInputMethodService : InputMethodService() {
     private fun presentAdmission(admission: Admission) = when (admission) {
         Admission.Accepted -> consumeModifiers()
         Admission.Busy -> notice(R.string.problem_busy)
-        is Admission.Refused -> notice(org.example.qvackeyboard.keyboard.ProblemPresentation.message(SessionProblem.Failed(admission.code)))
+        is Admission.Refused -> notice(ProblemPresentation.message(admission.code))
     }
 
     private fun consumeModifiers() {
@@ -305,7 +308,7 @@ class LocalSpeechInputMethodService : InputMethodService() {
             }
             flows = items.filter { item -> modifiers.none { it.preset.id == item.id } }
             selectedPreset = flows.singleOrNull { it.id == preferred } ?: flows.firstOrNull()
-            keyboard?.bindActions(flows, selectedPreset, modifiers.isNotEmpty(), roles.values)
+            keyboard?.bindActions(flows, selectedPreset, modifiers.isNotEmpty(), roles)
             bindParameters()
             refreshReadiness()
         }

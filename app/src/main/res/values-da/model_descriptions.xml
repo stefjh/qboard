@@ -1,0 +1,14 @@
+<resources>
+    <string name="model_description_transcribepsy2_0_6b_q4">Transskription på enheden på 25 europæiske sprog.</string>
+    <string name="model_description_transcribepsy2_250m_eu_sub_q4">Kompakt model til transskription på enheden på nederlandsk, engelsk, fransk, tysk, italiensk, polsk, portugisisk og spansk.</string>
+    <string name="model_description_transcribepsy_eu_full_q8">Transskriptionsmodel af første generation til 25 europæiske sprog. Hentes fra QVACs modelregister.</string>
+    <string name="model_description_transcribepsy_eu_q8">Talegenkendelse på enheden på otte europæiske sprog, herunder engelsk, tysk, spansk, italiensk og portugisisk.</string>
+    <string name="model_description_whisper_tiny_q8_probe">Lille flersproget model med en kompakt download. Vælg TranscribePsy for at sammenligne transskriptionskvaliteten.</string>
+    <string name="model_description_whisper_base_q8">Flersproget model, der er større end Whisper Tiny og understøtter de samme fem sprog i QBoard.</string>
+    <string name="model_description_whisper_tiny_en_q8">Tiny-model til engelsk, omtrent lige så stor som den flersprogede version. Der er ikke påvist en kvalitetsfordel på Pixel.</string>
+    <string name="model_description_parakeet_tdt_v3_q8">Større model til 25 sprog. Hentes fra QVACs modelregister, når du beder om det.</string>
+    <string name="model_description_moss_transcribe_diarize_q8">Eksperimentel talegenkendelse til spansk og kinesisk. QBoard indsætter kun teksten uden at angive talere. Bruger QVACs modelregister.</string>
+    <string name="model_description_qwen3_5_0_8b_q4">Flersproget tekstbearbejdning uden ræsonneringstilstand, billedprojektor eller spekulativ model. Kvalitet og hastighed skal testes på telefonen.</string>
+    <string name="model_description_qwen3_5_2b_q4">Større valgfri model til tekstbehandling på enheden. Bruger mere lagerplads og kan være langsommere at indlæse end 0,8B-modellen.</string>
+    <string name="model_description_translatepsy_euronano_base_memory">Dedikeret INT8-oversætter. Ca. 65 MB for begge retninger og ordforråd. Oversættelse mellem to andre sprog går via engelsk. Kvaliteten på Pixel er endnu ikke verificeret.</string>
+</resources>

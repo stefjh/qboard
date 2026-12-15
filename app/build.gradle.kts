@@ -46,6 +46,12 @@ android {
     namespace = "org.example.qvackeyboard"
     compileSdk = libs.versions.compileSdk.get().toInt()
 
+    androidResources {
+        generateLocaleConfig = true
+        // Advertise the interface languages QBoard ships, even when libraries supply others.
+        localeFilters += listOf("da", "de", "en", "es", "fr", "it", "nl", "pt", "sv")
+    }
+
     // Smaller delivery without deleting CPU/GPU libraries. Android extracts these
     // files on install; mmap remains available for comparison/storage trade-offs.
     packaging { jniLibs { useLegacyPackaging = nativePackaging == "compressed" } }

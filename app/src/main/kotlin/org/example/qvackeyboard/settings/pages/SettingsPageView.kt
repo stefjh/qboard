@@ -11,6 +11,7 @@ import kotlinx.coroutines.cancel
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import org.example.qvackeyboard.R
+import org.example.qvackeyboard.presentation.PresetLabels
 import org.example.qvackeyboard.core.LanguagePreference
 import org.example.qvackeyboard.core.LocalModelDescriptor
 import org.example.qvackeyboard.core.ModelId
@@ -72,6 +73,7 @@ internal class VoiceSetupInputs(
 internal class SettingsPageView(
     private val activity: Activity,
     parent: CoroutineScope,
+    private val presetLabels: PresetLabels,
     private val navigate: (SettingsPage) -> Unit,
     private val refresh: () -> Unit,
     bindPresets: (LinearLayout, SettingsWidgets, CoroutineScope) -> PresetPageActions,
@@ -210,7 +212,7 @@ internal class SettingsPageView(
     }
 
     private fun modifierEntries(roles: Map<PresetId, String>) {
-        for ((id, label) in roles) {
+        for ((id, label) in presetLabels.modifiers(roles)) {
             val title = activity.getString(R.string.edit_modifier_prompt, label)
             val summary = activity.getString(R.string.modifier_editor_summary)
             root.addView(ui.button("$title\n$summary") { openPreset(id) })
@@ -225,7 +227,7 @@ internal class SettingsPageView(
         root.addView(ui.text(activity.getString(R.string.settings_action_templates_help)))
         for (template in starters) {
             val summary = activity.getString(PresetPresentation.behavior(template))
-            root.addView(ui.button("${template.name.value}\n$summary") { create(template) })
+            root.addView(ui.button("${presetLabels.name(template)}\n$summary") { create(template) })
         }
     }
 

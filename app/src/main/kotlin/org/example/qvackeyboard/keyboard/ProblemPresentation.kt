@@ -1,5 +1,6 @@
 package org.example.qvackeyboard.keyboard
 
+import android.content.Context
 import org.example.qvackeyboard.R
 import org.example.qvackeyboard.core.*
 import org.example.qvackeyboard.workflows.*
@@ -20,20 +21,25 @@ internal object ProblemPresentation {
         is SessionProblem.InvalidCommand -> problem.reason.name
         is SessionProblem.CommitFailed -> problem.outcome.name
     }
-    fun message(problem: SessionProblem): Int = when (problem) {
+    fun message(context: Context, problem: SessionProblem): String = when (problem) {
         is SessionProblem.InvalidCommand -> when (problem.reason) {
-            CommandProblem.INCOMPLETE -> R.string.problem_command_incomplete
-            CommandProblem.EMPTY_INSTRUCTION -> R.string.problem_command_instruction
-            CommandProblem.EMPTY_INPUT -> R.string.problem_command_input
-            CommandProblem.INVALID_PARAMETERS -> R.string.parameter_required
+            CommandProblem.INCOMPLETE -> context.getString(R.string.problem_command_incomplete, LeadingCommandResolver.CLOSE_MARKER)
+            CommandProblem.EMPTY_INSTRUCTION -> context.getString(R.string.problem_command_instruction,
+                LeadingCommandResolver.OPEN_MARKER, LeadingCommandResolver.CLOSE_MARKER)
+            CommandProblem.EMPTY_INPUT -> context.getString(R.string.problem_command_input, LeadingCommandResolver.CLOSE_MARKER)
+            CommandProblem.INVALID_PARAMETERS -> context.getString(R.string.parameter_required)
         }
-        is SessionProblem.CommitFailed -> when (problem.outcome) {
+        is SessionProblem.CommitFailed -> context.getString(when (problem.outcome) {
             CommitOutcome.UNKNOWN -> R.string.problem_commit_unknown
             CommitOutcome.TARGET_INVALID -> R.string.problem_commit_target
             CommitOutcome.REJECTED -> R.string.problem_commit_rejected
             CommitOutcome.INSERTED -> R.string.problem_commit_changed
-        }
-        is SessionProblem.Failed -> when (problem.code) {
+        })
+        is SessionProblem.Failed -> context.getString(message(problem.code))
+    }
+
+    fun message(code: FailureCode): Int =
+        when (code) {
             FailureCode.TEXT_REVIEW_DISMISSED -> R.string.text_review_dismissed
             FailureCode.PERMISSION_DENIED -> R.string.problem_permission
             FailureCode.RESTRICTED_EDITOR -> R.string.keyboard_restricted
@@ -90,5 +96,4 @@ internal object ProblemPresentation {
             FailureCode.WORKER_START_FAILED, FailureCode.WORKER_IDENTITY_UNAVAILABLE,
             FailureCode.SDK_CONFIGURATION_FAILED, FailureCode.ADAPTER_FAILED -> R.string.problem_runtime
         }
-    }
 }

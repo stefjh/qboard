@@ -2,6 +2,7 @@ package org.example.qvackeyboard.settings.panels
 
 import android.content.Context
 import org.example.qvackeyboard.R
+import org.example.qvackeyboard.workflows.LeadingCommandResolver
 
 /** Reopenable help, not a second prompt editor or input preview. All examples are public resources. */
 internal class InputGuidePanel(context: Context) {
@@ -16,10 +17,15 @@ internal class InputGuidePanel(context: Context) {
                 R.string.guide_polish_title to R.string.guide_polish_body,
                 R.string.guide_output_title to R.string.guide_output_body,
             )) {
-                addView(text(context.getString(heading), true)); addView(text(context.getString(body)))
+                addView(text(context.getString(heading), true))
                 if (heading == R.string.guide_command_title) {
-                    addView(text(context.getString(R.string.guide_command_example)))
+                    val open = LeadingCommandResolver.OPEN_MARKER
+                    val close = LeadingCommandResolver.CLOSE_MARKER
+                    addView(text(context.getString(body, open, close)))
+                    addView(text(context.getString(R.string.guide_command_example, open, close)))
                     addView(text(context.getString(R.string.guide_command_parts)))
+                } else {
+                    addView(text(context.getString(body)))
                 }
             }
         }

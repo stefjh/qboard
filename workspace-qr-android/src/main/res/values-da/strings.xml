@@ -1,0 +1,15 @@
+<resources>
+    <string name="workspace_qr_aim">Scan invitationens QR-kode i Desktop for den valgte parringsmulighed.</string>
+    <string name="workspace_qr_wrong">Denne QR-kode gælder en anden parringsmulighed. Brug invitationen til den mulighed, du valgte.</string>
+    <string name="workspace_qr_denied">Tillad kameraadgang for at scanne invitationen.</string>
+    <string name="workspace_qr_camera_failed">Kameraet er ikke tilgængeligt. Prøv igen, eller annullér og gå tilbage til indstillingerne for arbejdsområdet.</string>
+    <string name="workspace_qr_retry">Start kameraet igen</string>
+    <string name="workspace_qr_permissions">Kameratilladelse</string>
+    <string name="workspace_qr_scanning">Kameraet scanner. Centrér hele QR-koden og dens hvide kant.</string>
+    <string name="workspace_qr_closer">Gå tættere på, indtil hele QR-koden og kanten næsten fylder forhåndsvisningen. Hold telefonen stille, og tryk på Fokusér på koden.</string>
+    <string name="workspace_qr_focus">Fokusér på koden</string>
+    <string name="workspace_qr_no_frames">Kameraets forhåndsvisning er åben, men scanneren har ikke modtaget billeder. Tryk på Start kameraet igen.</string>
+    <string name="workspace_qr_decode_failed">Scanneren kunne ikke behandle kamerabilledet. Tryk på Start kameraet igen.</string>
+    <string name="workspace_qr_zoom_in">Zoom ind</string>
+    <string name="workspace_qr_zoom_out">Zoom ud</string>
+</resources>

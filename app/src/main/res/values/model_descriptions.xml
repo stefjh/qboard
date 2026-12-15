@@ -1,0 +1,14 @@
+<resources>
+    <string name="model_description_transcribepsy2_0_6b_q4">On-device transcription in 25 European languages.</string>
+    <string name="model_description_transcribepsy2_250m_eu_sub_q4">Compact on-device transcription in Dutch, English, French, German, Italian, Polish, Portuguese and Spanish.</string>
+    <string name="model_description_transcribepsy_eu_full_q8">First-generation transcription in 25 European languages. Downloaded from the QVAC registry.</string>
+    <string name="model_description_transcribepsy_eu_q8">On-device speech recognition in eight European languages, including English, German, Spanish, Italian and Portuguese.</string>
+    <string name="model_description_whisper_tiny_q8_probe">Small multilingual model with a compact download. Choose TranscribePsy for evaluation of higher transcription quality.</string>
+    <string name="model_description_whisper_base_q8">A larger multilingual choice than Whisper Tiny; compatible with the same five QBoard languages.</string>
+    <string name="model_description_whisper_tiny_en_q8">English-only Tiny. Similar size to multilingual Tiny; no measured Pixel quality advantage is claimed.</string>
+    <string name="model_description_parakeet_tdt_v3_q8">Larger 25-language model. Uses the QVAC registry for an explicit model download.</string>
+    <string name="model_description_moss_transcribe_diarize_q8">Experimental recognition for Spanish and Chinese. QBoard inserts only text, without speaker labels. Uses the QVAC registry.</string>
+    <string name="model_description_qwen3_5_0_8b_q4">Multilingual text transformation. Non-thinking, text-only use; no vision projector or speculative model. Quality and speed require phone tests.</string>
+    <string name="model_description_qwen3_5_2b_q4">Optional larger model for on-device text processing. Uses more storage and may load more slowly than the 0.8B model.</string>
+    <string name="model_description_translatepsy_euronano_base_memory">Dedicated INT8 translator. About 65 MB including both directions and vocabularies; non-English pairs use English as pivot. Pixel quality not yet verified.</string>
+</resources>

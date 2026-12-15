@@ -13,12 +13,12 @@ import org.example.qvackeyboard.core.*
 import org.example.qvackeyboard.settings.state.ModelEntry
 import org.example.qvackeyboard.workflows.LocalModelManagement
 import org.example.qvackeyboard.workflows.LocalRuntimeControl
-import org.example.qvackeyboard.workflows.SessionProblem
 import org.example.qvackeyboard.workflows.ModelSettings
 import org.example.qvackeyboard.workflows.SpeechModelRecommendation
 import org.example.qvackeyboard.workflows.ModelImportSource
 import org.example.qvackeyboard.workflows.ModelInstallation
-import java.util.Locale
+import org.example.qvackeyboard.presentation.languageLabel
+import org.example.qvackeyboard.presentation.modelDescription
 
 internal data class ModelGroup(
     val title: Int,
@@ -93,8 +93,7 @@ internal class ModelSetupPanel(
                 if (visibleModel()?.id != described) describe()
             }
         }
-        val browseLabel = if (catalog.size == 1) label(R.string.model_browse)
-            else label(R.string.model_browse_options, catalog.size)
+        val browseLabel = activity.resources.getQuantityString(R.plurals.model_browse_options, catalog.size, catalog.size)
         view.addView(ui.text(browseLabel).apply { labelFor = selector.id })
         view.addView(selector)
         listOfNotNull(info, readiness, feedback, retry, download, import, done, use, cancel).forEach { view.addView(it) }
@@ -210,12 +209,12 @@ internal class ModelSetupPanel(
         }
         onModelViewed(model.id)
         info.text = buildString {
-            append(label(R.string.model_details, model.bytes / 1_000_000, model.description))
+            append(label(R.string.model_details, model.bytes / 1_000_000, modelDescription(activity, model)))
             model.license?.let { license ->
                 append('\n').append(label(R.string.model_license_source, license.identifier, license.source))
             }
             if (model.languages.isNotEmpty()) {
-                val names = model.languages.map { Locale.forLanguageTag(it).displayLanguage }.sorted().joinToString(", ")
+                val names = model.languages.map { languageLabel(activity, it) }.sorted().joinToString(", ")
                 append('\n').append(label(R.string.model_supported_languages, names))
             }
         }
@@ -295,7 +294,7 @@ internal class ModelSetupPanel(
         feedback.showStatus(when (result) {
             is Outcome.Success -> success
             is Outcome.Failed -> if (result.code == FailureCode.MODEL_INVALID && invalid != null) invalid
-                else label(ProblemPresentation.message(SessionProblem.Failed(result.code)))
+                else label(ProblemPresentation.message(result.code))
         }, result is Outcome.Failed)
     }
 

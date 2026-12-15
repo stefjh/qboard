@@ -1,0 +1,15 @@
+<resources>
+    <string name="workspace_qr_aim">Escanea el QR de invitación que muestra Desktop para la opción de vinculación que elegiste.</string>
+    <string name="workspace_qr_wrong">Este QR corresponde a otra opción de vinculación. Usa la invitación que aparece para la opción que elegiste.</string>
+    <string name="workspace_qr_denied">Permite el acceso a la cámara para escanear la invitación.</string>
+    <string name="workspace_qr_camera_failed">Cámara no disponible. Reintenta o cancela y vuelve a la configuración del espacio de trabajo.</string>
+    <string name="workspace_qr_retry">Reintentar con la cámara</string>
+    <string name="workspace_qr_permissions">Permiso de cámara</string>
+    <string name="workspace_qr_scanning">La cámara está escaneando. Centra todo el código QR y su borde blanco.</string>
+    <string name="workspace_qr_closer">Acércate hasta que el código QR y su borde casi llenen la vista. Mantén el teléfono quieto y toca Enfocar código.</string>
+    <string name="workspace_qr_focus">Enfocar código</string>
+    <string name="workspace_qr_no_frames">La vista de la cámara está abierta, pero el lector aún no recibe imágenes. Toca Reintentar con la cámara.</string>
+    <string name="workspace_qr_decode_failed">El lector no pudo procesar la imagen de la cámara. Toca Reintentar con la cámara.</string>
+    <string name="workspace_qr_zoom_in">Acercar</string>
+    <string name="workspace_qr_zoom_out">Alejar</string>
+</resources>

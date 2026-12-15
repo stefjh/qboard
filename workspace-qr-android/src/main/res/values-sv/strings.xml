@@ -1,0 +1,15 @@
+<resources>
+    <string name="workspace_qr_aim">Skanna inbjudans QR-kod som visas i Desktop för det parkopplingsalternativ du valde.</string>
+    <string name="workspace_qr_wrong">Den här QR-koden gäller ett annat parkopplingsalternativ. Använd inbjudan för alternativet du valde.</string>
+    <string name="workspace_qr_denied">Tillåt kameraåtkomst för att skanna inbjudan.</string>
+    <string name="workspace_qr_camera_failed">Kameran är inte tillgänglig. Försök igen eller avbryt och gå tillbaka till inställningarna för arbetsytan.</string>
+    <string name="workspace_qr_retry">Starta om kameran</string>
+    <string name="workspace_qr_permissions">Kamerabehörighet</string>
+    <string name="workspace_qr_scanning">Kameran skannar. Centrera hela QR-koden och den vita kanten.</string>
+    <string name="workspace_qr_closer">Gå närmare tills hela QR-koden och kanten nästan fyller förhandsvisningen. Håll telefonen stilla och tryck på Fokusera på koden.</string>
+    <string name="workspace_qr_focus">Fokusera på koden</string>
+    <string name="workspace_qr_no_frames">Förhandsvisningen är öppen men skannern har inte fått några bilder. Tryck på Starta om kameran.</string>
+    <string name="workspace_qr_decode_failed">Skannern kunde inte bearbeta kamerabilden. Tryck på Starta om kameran.</string>
+    <string name="workspace_qr_zoom_in">Zooma in</string>
+    <string name="workspace_qr_zoom_out">Zooma ut</string>
+</resources>

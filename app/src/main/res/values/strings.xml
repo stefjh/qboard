@@ -138,7 +138,10 @@
     <string name="model_get_named">Get %1$s</string>
     <string name="model_selection_help">To switch models, install the one you want, then tap Use this model. Installing files alone keeps your current choice.</string>
     <string name="model_browse">Choose a model to view or install</string>
-    <string name="model_browse_options">Choose from %1$d models to view or install</string>
+    <plurals name="model_browse_options">
+        <item quantity="one">View or install %1$d model</item>
+        <item quantity="other">Choose from %1$d models to view or install</item>
+    </plurals>
     <string name="model_details">%1$d MB · %2$s</string>
     <string name="model_supported_languages">Supported languages: %1$s</string>
     <string name="model_checking">Verifying local model files…</string>
@@ -202,7 +205,7 @@
     <string name="instruction_field">Instruction — what AI should do</string>
     <string name="instruction_field_help">Save the instruction here. Speak or highlight the input later; do not paste your message into this setting. Example: Improve clarity; preserve meaning and language.</string>
     <string name="translation_action_help">Choose the original language under From and the output language under To. With Correction off, this uses only the translation pack. Auto detects the original language using a text model.</string>
-    <string name="unchanged_action_help">Spoken or highlighted input is written unchanged. A leading AI COMMAND can override this action for one input.</string>
+    <string name="unchanged_action_help">Spoken or highlighted input is written unchanged. A leading %1$s can override this action for one input.</string>
     <string name="guide_title">How to use QBoard</string>
     <string name="guide_home_summary">Choose an action. Speak new input or process highlighted text. QBoard writes the result without sending.</string>
     <string name="guide_action_title">1. Instruction: what should happen?</string>
@@ -210,8 +213,8 @@
     <string name="guide_input_title">2. Input: what should it work on?</string>
     <string name="guide_input_body">Listen uses what you say. Selection uses only highlighted text in the current app, without recording. QBoard does not fetch the conversation, clipboard or surrounding document. Saving an action saves its configuration, not your future inputs.</string>
     <string name="guide_command_title">3. Override once with a spoken command</string>
-    <string name="guide_command_body">Choose any required action options before starting. Begin the input with AI COMMAND. Put the instruction before END AI COMMAND, then the input after it. This replaces the selected action for this input only. The opening AI COMMAND must be at the beginning. Markers are case-insensitive; an incomplete command inserts nothing.</string>
-    <string name="guide_command_example">AI COMMAND Make this shorter END AI COMMAND I will arrive at noon.</string>
+    <string name="guide_command_body">Choose any required action options before starting. Begin the input with %1$s. Put the instruction before %2$s, then the input after it. This replaces the selected action for this input only. The opening %1$s must be at the beginning. Markers are case-insensitive; an incomplete command inserts nothing.</string>
+    <string name="guide_command_example">%1$s Make this shorter %2$s I will arrive at noon.</string>
     <string name="guide_command_parts">Instruction: Make this shorter\nInput: I will arrive at noon.\n\nThe markers are English even when the input is another language. A command later in ordinary text is treated as input.</string>
     <string name="guide_language_title">4. Translation: choose To</string>
     <string name="guide_language_body">Choose the input language under From and the output under To. From set to Auto uses a text model to detect the original language before correction. If detection is uncertain, recordings may use an explicitly configured speech language. Selected text never inherits that setting. Otherwise QBoard asks for this input only. A leading command replaces the selected action.</string>
@@ -226,9 +229,9 @@
         <item quantity="one">%d action</item>
         <item quantity="other">%d actions</item>
     </plurals>
-    <string name="problem_command_incomplete">Finish the instruction with END AI COMMAND, then give the input.</string>
-    <string name="problem_command_instruction">Give an instruction between AI COMMAND and END AI COMMAND.</string>
-    <string name="problem_command_input">Give input after END AI COMMAND.</string>
+    <string name="problem_command_incomplete">Finish the instruction with %1$s, then give the input.</string>
+    <string name="problem_command_instruction">Give an instruction between %1$s and %2$s.</string>
+    <string name="problem_command_input">Give input after %1$s.</string>
     <string name="problem_commit_unknown">Insertion not confirmed. Check your text before starting again.</string>
     <string name="problem_commit_target">Text field changed. Start again in the current field.</string>
     <string name="problem_commit_rejected">This field refused the result. Choose another text field.</string>
@@ -400,6 +403,20 @@ Source: %2$s</string>
     <string name="model_runtime_processing">Processing with %1$s…</string>
     <string name="action_save_conflict">This action changed elsewhere. Your draft is kept. Return to Actions and reload after reviewing it.</string>
     <string name="action_save_busy">Save already running.</string>
+    <string name="action_invalid_name">Give this action a name (up to 48 characters).</string>
+    <string name="action_invalid_instruction">Add an instruction (up to 3000 characters).</string>
+    <string name="action_invalid_parameters">Check language choices, parameter keys and instruction placeholders in Advanced.</string>
+    <string name="action_invalid_identity">Configuration identity is invalid. Create a new action or reload it.</string>
+    <string name="action_saved_select_manually">Action saved. Select it from the keyboard manually.</string>
+    <string name="action_kind_dictate">Write what I say</string>
+    <string name="action_kind_instruction">Follow an instruction</string>
+    <string name="action_name_dictate">Dictate</string>
+    <string name="action_name_rewrite">Rewrite</string>
+    <string name="action_name_translate">Translate</string>
+    <string name="action_name_draft">Draft</string>
+    <string name="action_translate_from">From</string>
+    <string name="action_translate_to">To</string>
+    <string name="action_translate_auto">Auto — local detection</string>
     <string name="action_save_unconfirmed">Save not confirmed. Draft kept; reload the saved action before trying again.</string>
     <string name="action_selection_failed">Selection update failed. Reload Actions before saving again.</string>
     <string name="action_save_interrupted">Save interrupted. Reload the saved action to check what was kept before saving again.</string>
@@ -430,12 +447,20 @@ Source: %2$s</string>
     <string name="text_review_insert">Insert text</string>
 
     <!-- Settings actions, model status and parameter editing. -->
+    <string name="settings_operation_failed">Settings operation failed. Your saved configuration was not reset.</string>
+    <string name="settings_draft_lost">Unsaved settings draft was lost when the app stopped. Saved settings were not reset.</string>
+    <string name="settings_save_running">Save running. Please wait.</string>
+    <string name="settings_voice_repair">Saved voice settings need repair. Review the proposed choices and save explicitly.</string>
+    <string name="settings_requested_model_unavailable">Requested model is unavailable.</string>
+    <string name="settings_import_resume_failed">Import could not resume. Open the model and choose Import again. No model was imported.</string>
     <string name="settings_device_link_question">Link QBoard to your QV.AC account?</string>
     <string name="settings_actions">Actions</string>
     <string name="settings_actions_description">The subtitle shows actual behavior. The name alone never changes what an action does.</string>
     <string name="settings_action_new">New action</string>
     <string name="settings_action_delete_named">Delete %1$s</string>
     <string name="settings_action_delete_question">Delete this action?</string>
+    <string name="settings_action_delete_changed">Action changed. Reload before deleting.</string>
+    <string name="settings_action_delete_unconfirmed">Delete not confirmed.</string>
     <string name="settings_keep">Keep</string>
     <string name="settings_delete">Delete</string>
     <string name="settings_action_reload_question">Discard this draft and reload the saved action?</string>
@@ -474,6 +499,14 @@ Source: %2$s</string>
     <string name="settings_voice_save">Save voice settings</string>
     <string name="settings_voice_languages">Voice &amp; languages</string>
     <string name="settings_voice_model_preference">Model preference</string>
+    <string name="settings_voice_policy_compact">Smaller compatible download</string>
+    <string name="settings_voice_policy_recommended">Recommended compatible model</string>
+    <string name="settings_voice_policy_manual">My selected model</string>
+    <string name="settings_voice_save_interrupted">Save interrupted or failed. Reload saved settings before trying again.</string>
+    <string name="settings_voice_save_unconfirmed">Save unconfirmed. Your draft is kept. Reload after an interruption.</string>
+    <string name="settings_voice_model_needs_repair">Saved model choice needs repair. Choose a model in Models &amp; storage or review another model preference.</string>
+    <string name="settings_voice_model_unavailable">No compatible transcription model for this language.</string>
+    <string name="settings_voice_model_summary">Speech model: %1$s. Language compatibility is based on the model catalog.</string>
     <string name="settings_voice_specific_model_help">Choose a specific transcription model in Models &amp; storage.</string>
     <string name="settings_voice_reload">Reload saved voice settings</string>
     <string name="settings_title">QBoard Settings</string>

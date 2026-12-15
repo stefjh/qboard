@@ -11,6 +11,7 @@ import org.example.qvackeyboard.core.InferencePhase
 import org.example.qvackeyboard.settings.state.SettingsPage
 import org.example.qvackeyboard.workflows.LocalRuntimeControl
 import org.example.qvackeyboard.R
+import org.example.qvackeyboard.presentation.languageLabel
 import org.example.qvackeyboard.core.LanguagePreference
 import org.example.qvackeyboard.core.ModelId
 
@@ -28,7 +29,9 @@ internal class SettingsOverview(private val ui: SettingsWidgets) {
         root.addView(ui.text(context.getString(R.string.guide_home_summary)))
         root.addView(ui.button(context.getString(R.string.guide_title)) { navigate(SettingsPage.GUIDE) })
         val voice = try {
-            context.getString(R.string.transcription_summary, language()?.let(::languageLabel) ?: context.getString(R.string.setup_choose_language))
+            val label = language()?.let { languageLabel(context, it.languageTag) }
+                ?: context.getString(R.string.setup_choose_language)
+            context.getString(R.string.transcription_summary, label)
         } catch (_: Exception) { context.getString(R.string.settings_voice_attention) }
         link(SettingsPage.VOICE, context.getString(R.string.settings_voice_languages), voice)
         root.addView(ui.text(context.getString(R.string.local_processing_summary)))

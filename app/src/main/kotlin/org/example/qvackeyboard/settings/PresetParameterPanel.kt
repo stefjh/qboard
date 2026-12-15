@@ -5,9 +5,14 @@ import android.view.View
 import android.widget.*
 import org.example.qvackeyboard.core.*
 import org.example.qvackeyboard.R
+import org.example.qvackeyboard.presentation.PresetLabels
 
 /** The same bounded form renders any preset. Read visible values only at submission. */
-internal class PresetParameterPanel(private val context: Context, private val changed: () -> Unit) {
+internal class PresetParameterPanel(
+    private val context: Context,
+    private val presetLabels: PresetLabels,
+    private val changed: () -> Unit,
+) {
     val view = LinearLayout(context).apply { orientation = LinearLayout.VERTICAL }
     private val selectors = linkedMapOf<String, Pair<PresetParameter, CompactSpinner>>()
     private val labels = linkedMapOf<String, TextView>()
@@ -23,17 +28,19 @@ internal class PresetParameterPanel(private val context: Context, private val ch
         selectors.clear(); labels.clear(); view.removeAllViews()
         preset?.parameters?.forEach { p ->
             val row = LinearLayout(context)
-            val label = TextView(context).apply { text = p.label; textSize = 12f; setTextColor(context.getColor(R.color.keyboard_text)) }
+            val title = presetLabels.parameter(preset, p)
+            val label = TextView(context).apply { text = title; textSize = 12f; setTextColor(context.getColor(R.color.keyboard_text)) }
             labels[p.id] = label
             row.addView(label)
-            val choices = listOf(context.getString(R.string.parameter_choose)) + p.choices.map { it.label }
+            val choices = listOf(context.getString(R.string.parameter_choose)) +
+                p.choices.map { presetLabels.choice(preset, p, it) }
             val spinner = CompactSpinner(context).apply {
-                contentDescription = p.label
+                contentDescription = title
                 if (kind != null && p.id == kind.sourceParameter) {
-                    contentDescription = context.getString(R.string.translation_source_description, p.label)
+                    contentDescription = context.getString(R.string.translation_source_description, title)
                     tooltipText = context.getString(R.string.translation_source_help)
                 } else if (kind != null && p.id == kind.targetParameter) {
-                    contentDescription = context.getString(R.string.translation_target_description, p.label)
+                    contentDescription = context.getString(R.string.translation_target_description, title)
                     tooltipText = context.getString(R.string.translation_target_help)
                 }
                 adapter = CompactChoices(context, choices)
@@ -53,8 +60,8 @@ internal class PresetParameterPanel(private val context: Context, private val ch
     fun values(): Map<String, String> = selectors.mapValues { (_, pair) ->
         pair.first.choices.getOrNull(pair.second.selectedItemPosition - 1)?.value.orEmpty()
     }
-    fun choiceLabel(id: String): String? = selectors[id]?.let { (parameter, spinner) ->
-        parameter.choices.getOrNull(spinner.selectedItemPosition - 1)?.label
+    fun choiceLabel(id: String): String? = selectors[id]?.second?.let { spinner ->
+        if (spinner.selectedItemPosition > 0) spinner.selectedItem as? String else null
     }
     fun enabled(enabled: Boolean) { selectors.values.forEach { it.second.isEnabled = enabled } }
 }

@@ -10,10 +10,10 @@ internal object PresetPresentation {
         is PresetProcessing.Transform -> R.string.action_behavior_instruction
         is PresetProcessing.Translate -> R.string.action_behavior_translation
     }
-    fun error(field: PresetField) = when (field) {
-        PresetField.NAME -> "Give this action a name (up to 48 characters)."
-        PresetField.INSTRUCTION -> "Add an instruction (up to 3000 characters)."
-        PresetField.PARAMETERS -> "Check language choices, parameter keys and instruction placeholders in Advanced."
-        else -> "Configuration identity is invalid. Create a new action or reload it."
+    fun error(field: PresetField): Int = when (field) {
+        PresetField.NAME -> R.string.action_invalid_name
+        PresetField.INSTRUCTION -> R.string.action_invalid_instruction
+        PresetField.PARAMETERS -> R.string.action_invalid_parameters
+        PresetField.IDENTITY, PresetField.REVISION -> R.string.action_invalid_identity
     }
 }

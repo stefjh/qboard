@@ -6,6 +6,7 @@ import android.widget.LinearLayout
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 import org.example.qvackeyboard.R
+import org.example.qvackeyboard.presentation.PresetLabels
 import org.example.qvackeyboard.settings.pages.PresetPageActions
 import org.example.qvackeyboard.settings.panels.PresetPresentation
 import org.example.qvackeyboard.settings.panels.SettingsWidgets
@@ -22,6 +23,7 @@ internal class SettingsPresetActions(
     private val ui: SettingsWidgets,
     private val owner: CoroutineScope,
     private val repository: PresetRepository,
+    private val presetLabels: PresetLabels,
     private val refresh: () -> Unit,
     private val message: (String) -> Unit,
     private val edit: (PromptPreset, () -> Boolean) -> Unit,
@@ -77,8 +79,10 @@ internal class SettingsPresetActions(
                         list.addView(ui.text(if (count == 0) context.getString(R.string.actions_empty)
                             else context.resources.getQuantityString(R.plurals.action_count, count, count)))
                         for (preset in listing.presets) {
-                            list.addView(ui.button("${preset.name.value}\n${context.getString(PresetPresentation.behavior(preset))}") { open(preset.id) })
-                            list.addView(ui.button(context.getString(R.string.settings_action_delete_named, preset.name.value)) { confirmDelete(preset) })
+                            val name = presetLabels.name(preset)
+                            val behavior = context.getString(PresetPresentation.behavior(preset))
+                            list.addView(ui.button("$name\n$behavior") { open(preset.id) })
+                            list.addView(ui.button(context.getString(R.string.settings_action_delete_named, name)) { confirmDelete(preset) })
                         }
                     }
                 }
@@ -92,8 +96,8 @@ internal class SettingsPresetActions(
             .setNegativeButton(R.string.settings_keep, null).setPositiveButton(R.string.settings_delete) { _, _ -> owner.launch {
                 when (repository.delete(preset.id, preset.revision)) {
                     PresetWriteOutcome.Deleted -> refresh()
-                    PresetWriteOutcome.RevisionConflict -> message("Action changed. Reload before deleting.")
-                    else -> message("Delete not confirmed.")
+                    PresetWriteOutcome.RevisionConflict -> message(context.getString(R.string.settings_action_delete_changed))
+                    else -> message(context.getString(R.string.settings_action_delete_unconfirmed))
                 }
             } }.show()
     }

@@ -1,0 +1,14 @@
+<resources>
+    <string name="model_description_transcribepsy2_0_6b_q4">Transkribering på enheten på 25 europeiska språk.</string>
+    <string name="model_description_transcribepsy2_250m_eu_sub_q4">Kompakt modell för transkribering på enheten på nederländska, engelska, franska, tyska, italienska, polska, portugisiska och spanska.</string>
+    <string name="model_description_transcribepsy_eu_full_q8">Första generationens transkriberingsmodell för 25 europeiska språk. Hämtas från QVAC:s modellregister.</string>
+    <string name="model_description_transcribepsy_eu_q8">Taligenkänning på enheten på åtta europeiska språk, däribland engelska, tyska, spanska, italienska och portugisiska.</string>
+    <string name="model_description_whisper_tiny_q8_probe">Liten flerspråkig modell med kompakt nedladdning. Välj TranscribePsy för att jämföra transkriberingskvaliteten.</string>
+    <string name="model_description_whisper_base_q8">Flerspråkig modell som är större än Whisper Tiny och stöder samma fem QBoard-språk.</string>
+    <string name="model_description_whisper_tiny_en_q8">Tiny-modell för engelska, ungefär lika stor som den flerspråkiga versionen. Ingen kvalitetsfördel på Pixel har påvisats.</string>
+    <string name="model_description_parakeet_tdt_v3_q8">Större modell för 25 språk. Hämtas från QVAC:s modellregister på begäran.</string>
+    <string name="model_description_moss_transcribe_diarize_q8">Experimentell taligenkänning för spanska och kinesiska. QBoard infogar bara texten, utan talaretiketter. Använder QVAC:s modellregister.</string>
+    <string name="model_description_qwen3_5_0_8b_q4">Flerspråkig textbearbetning utan resonemangsläge, bildprojektor eller spekulativ modell. Kvalitet och hastighet behöver testas på telefonen.</string>
+    <string name="model_description_qwen3_5_2b_q4">Större valfri modell för textbearbetning på enheten. Den tar mer lagringsutrymme och kan läsas in långsammare än 0,8B-modellen.</string>
+    <string name="model_description_translatepsy_euronano_base_memory">Dedikerad INT8-översättare. Cirka 65 MB för båda riktningarna och ordlistorna. Översättning mellan två andra språk går via engelska. Kvaliteten på Pixel är ännu inte verifierad.</string>
+</resources>

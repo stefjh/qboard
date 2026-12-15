@@ -1,0 +1,15 @@
+<resources>
+    <string name="workspace_qr_aim">Scannen Sie den QR-Code der Einladung, den Desktop für die gewählte Kopplungsoption anzeigt.</string>
+    <string name="workspace_qr_wrong">Dieser QR-Code gehört zu einer anderen Kopplungsoption. Verwenden Sie die Einladung für die gewählte Option.</string>
+    <string name="workspace_qr_denied">Erlauben Sie den Kamerazugriff, um die Einladung zu scannen.</string>
+    <string name="workspace_qr_camera_failed">Kamera nicht verfügbar. Versuchen Sie es erneut oder brechen Sie ab und kehren Sie zu den Arbeitsbereichseinstellungen zurück.</string>
+    <string name="workspace_qr_retry">Kamera erneut starten</string>
+    <string name="workspace_qr_permissions">Kameraberechtigung</string>
+    <string name="workspace_qr_scanning">Die Kamera scannt. Richten Sie den gesamten QR-Code samt weißem Rand mittig aus.</string>
+    <string name="workspace_qr_closer">Gehen Sie näher heran, bis der gesamte QR-Code samt Rand fast die Vorschau ausfüllt. Halten Sie das Telefon ruhig und tippen Sie auf Code fokussieren.</string>
+    <string name="workspace_qr_focus">Code fokussieren</string>
+    <string name="workspace_qr_no_frames">Die Kameravorschau ist geöffnet, der Scanner empfängt jedoch keine Bilder. Tippen Sie auf Kamera erneut starten.</string>
+    <string name="workspace_qr_decode_failed">Der Scanner konnte das Kamerabild nicht verarbeiten. Tippen Sie auf Kamera erneut starten.</string>
+    <string name="workspace_qr_zoom_in">Vergrößern</string>
+    <string name="workspace_qr_zoom_out">Verkleinern</string>
+</resources>

@@ -1,0 +1,15 @@
+<resources>
+    <string name="workspace_qr_aim">Scansiona il codice QR dell’invito mostrato in Desktop per l’opzione di associazione scelta.</string>
+    <string name="workspace_qr_wrong">Questo codice QR è per un’altra opzione di associazione. Usa l’invito mostrato per l’opzione scelta.</string>
+    <string name="workspace_qr_denied">Consenti l’accesso alla fotocamera per scansionare l’invito.</string>
+    <string name="workspace_qr_camera_failed">Fotocamera non disponibile. Riprova oppure annulla e torna alle impostazioni dell’area di lavoro.</string>
+    <string name="workspace_qr_retry">Riavvia la fotocamera</string>
+    <string name="workspace_qr_permissions">Autorizzazione della fotocamera</string>
+    <string name="workspace_qr_scanning">Scansione in corso. Centra il codice QR intero e il bordo bianco.</string>
+    <string name="workspace_qr_closer">Avvicinati finché il codice QR intero e il bordo occupano quasi tutta l’anteprima. Tieni fermo il telefono e tocca Metti a fuoco il codice.</string>
+    <string name="workspace_qr_focus">Metti a fuoco il codice</string>
+    <string name="workspace_qr_no_frames">L’anteprima è aperta, ma il lettore non ha ricevuto immagini. Tocca Riavvia la fotocamera.</string>
+    <string name="workspace_qr_decode_failed">Il lettore non ha potuto elaborare l’immagine. Tocca Riavvia la fotocamera.</string>
+    <string name="workspace_qr_zoom_in">Ingrandisci</string>
+    <string name="workspace_qr_zoom_out">Riduci</string>
+</resources>

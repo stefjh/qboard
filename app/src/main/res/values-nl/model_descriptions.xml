@@ -1,0 +1,14 @@
+<resources>
+    <string name="model_description_transcribepsy2_0_6b_q4">Transcriptie op het apparaat in 25 Europese talen.</string>
+    <string name="model_description_transcribepsy2_250m_eu_sub_q4">Compact model voor transcriptie op het apparaat in het Nederlands, Engels, Frans, Duits, Italiaans, Pools, Portugees en Spaans.</string>
+    <string name="model_description_transcribepsy_eu_full_q8">Transcriptiemodel van de eerste generatie voor 25 Europese talen. Het wordt opgehaald uit het QVAC-register.</string>
+    <string name="model_description_transcribepsy_eu_q8">Spraakherkenning op het apparaat in acht Europese talen, waaronder Engels, Duits, Spaans, Italiaans en Portugees.</string>
+    <string name="model_description_whisper_tiny_q8_probe">Klein meertalig model met een compacte download. Kies TranscribePsy om de transcriptiekwaliteit te vergelijken.</string>
+    <string name="model_description_whisper_base_q8">Groter meertalig model dan Whisper Tiny, met ondersteuning voor dezelfde vijf QBoard-talen.</string>
+    <string name="model_description_whisper_tiny_en_q8">Tiny-model voor Engels, ongeveer even groot als de meertalige variant. Een kwaliteitsvoordeel op Pixel is niet aangetoond.</string>
+    <string name="model_description_parakeet_tdt_v3_q8">Groter model voor 25 talen. Je haalt het op aanvraag uit het QVAC-register.</string>
+    <string name="model_description_moss_transcribe_diarize_q8">Experimentele spraakherkenning voor Spaans en Chinees. QBoard voegt alleen de tekst in, zonder sprekerlabels. Gebruikt het QVAC-register.</string>
+    <string name="model_description_qwen3_5_0_8b_q4">Meertalige tekstbewerking zonder redeneermodus, vision-projector of speculatief model. Kwaliteit en snelheid moeten op de telefoon worden getest.</string>
+    <string name="model_description_qwen3_5_2b_q4">Groter optioneel model voor tekstverwerking op het apparaat. Neemt meer opslagruimte in en laadt mogelijk langzamer dan het 0,8B-model.</string>
+    <string name="model_description_translatepsy_euronano_base_memory">Speciaal INT8-vertaalmodel. Ongeveer 65 MB met beide richtingen en de woordenlijsten. Vertalingen tussen twee andere talen lopen via het Engels. De kwaliteit op Pixel is nog niet geverifieerd.</string>
+</resources>

@@ -14,6 +14,7 @@ import kotlinx.coroutines.CoroutineScope
 import org.example.qvackeyboard.R
 import org.example.qvackeyboard.core.*
 import org.example.qvackeyboard.platform.EditorBlock
+import org.example.qvackeyboard.presentation.PresetLabels
 import org.example.qvackeyboard.platform.EditorKey
 import org.example.qvackeyboard.platform.HeldKeyRepeater
 import org.example.qvackeyboard.settings.ActionChoices
@@ -50,6 +51,7 @@ internal class KeyboardView(
     private val context: Context,
     inflater: LayoutInflater,
     scope: CoroutineScope,
+    private val presetLabels: PresetLabels,
     private val command: (KeyboardCommand) -> Unit,
     private val pressKey: (EditorKey) -> Boolean,
     private val hasEditor: () -> Boolean,
@@ -73,7 +75,7 @@ internal class KeyboardView(
         R.id.keyboard_enter to EditorKey.ENTER, R.id.keyboard_space to EditorKey.SPACE)
         .map { (id, key) -> content.findViewById<Button>(id).apply { setOnClickListener { edit(key) } } }
     private val question = ChoiceQuestionPanel(context)
-    private val parameters = PresetParameterPanel(context) { emit(KeyboardCommand.ParametersChanged) }
+    private val parameters = PresetParameterPanel(context, presetLabels) { emit(KeyboardCommand.ParametersChanged) }
     private val exposure = KeyboardExposureRenderer(content, content.findViewById(R.id.keyboard_exposure), record)
     private val repeater = HeldKeyRepeater(scope)
     private var repeatEpoch = 0L
@@ -133,14 +135,15 @@ internal class KeyboardView(
     fun modifierEnabled() = polish.isChecked
     fun disablePresetSelection() { presetSelector.isEnabled = false }
     fun bindParameters(preset: PromptPreset?, values: Map<String, String>) = parameters.bind(preset, values)
-    fun bindActions(items: List<PromptPreset>, selected: PromptPreset?, modifiersPresent: Boolean, labels: Collection<String>) {
+    fun bindActions(items: List<PromptPreset>, selected: PromptPreset?, modifiersPresent: Boolean, roles: Map<PresetId, String>) {
         presets = items.toList()
         hasModifiers = modifiersPresent
         polish.visibility = if (hasModifiers) View.VISIBLE else View.GONE
-        polish.textOn = text(R.string.keyboard_correction_checked, labels.joinToString(" + "))
-        polish.textOff = labels.joinToString(" + ")
+        val modifierLabel = presetLabels.modifiers(roles).values.joinToString(" + ")
+        polish.textOn = text(R.string.keyboard_correction_checked, modifierLabel)
+        polish.textOff = modifierLabel
         presetSelector.onItemSelectedListener = null
-        presetSelector.adapter = ActionChoices(context, presets)
+        presetSelector.adapter = ActionChoices(context, presets, presetLabels)
         presetSelector.setSelection(presets.indexOf(selected).coerceAtLeast(0))
         presetSelector.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
             override fun onNothingSelected(parent: AdapterView<*>?) = Unit
@@ -310,7 +313,7 @@ internal class KeyboardView(
                 })
                 show(message)
             }
-            is SessionState.RecoveryRequired -> show(text(R.string.keyboard_recovery, text(ProblemPresentation.message(state.problem))), true)
+            is SessionState.RecoveryRequired -> show(text(R.string.keyboard_recovery, ProblemPresentation.message(context, state.problem)), true)
             is SessionState.QuestionRequired -> show(text(if (state.question.offersInsertion)
                 R.string.agent_insert_offer else R.string.agent_choice_waiting))
             is SessionState.Completed -> {
@@ -326,7 +329,7 @@ internal class KeyboardView(
                         else -> completed(correctionHint(facts) ?: text(R.string.speech_inserted))
                     }
                     is Completion.Cancelled -> completed(text(R.string.keyboard_cancelled))
-                    is Completion.Failed -> completed(text(R.string.keyboard_failure, text(ProblemPresentation.message(outcome.problem))), true)
+                    is Completion.Failed -> completed(text(R.string.keyboard_failure, ProblemPresentation.message(context, outcome.problem)), true)
                 }
             }
             is SessionState.CleanupBlocked -> show(text(R.string.keyboard_cleanup_blocked), true)

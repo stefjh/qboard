@@ -6,12 +6,13 @@ import android.view.ViewGroup
 import android.widget.LinearLayout
 import android.widget.TextView
 import org.example.qvackeyboard.R
+import org.example.qvackeyboard.presentation.PresetLabels
 import org.example.qvackeyboard.core.*
 import org.example.qvackeyboard.settings.panels.PresetPresentation
 
 /** Closed selector stays compact; the picker explains mechanics even for misleading custom names. */
-internal class ActionChoices(context: Context, presets: List<PromptPreset>) :
-    CompactChoices(context, presets.map { it.name.value }) {
+internal class ActionChoices(context: Context, presets: List<PromptPreset>, labels: PresetLabels) :
+    CompactChoices(context, presets.map(labels::name)) {
     private val presets = presets.map { it.detached() }
     private class Row(val title: TextView, val detail: TextView)
     override fun getDropDownView(position: Int, convertView: View?, parent: ViewGroup): View {

@@ -1,5 +1,6 @@
 package org.example.qvackeyboard.settings
 
+import org.example.qvackeyboard.R
 import org.example.qvackeyboard.core.*
 import org.example.qvackeyboard.settings.panels.PresetPresentation
 import org.example.qvackeyboard.settings.state.AgentPreferencesDraft
@@ -35,7 +36,7 @@ internal class SettingsNavigation internal constructor(val decision: SettingsNav
 
 /** Own draft/navigation policy independently of Android dialogs and activity-result dispatch. */
 internal class SettingsController(private val state: SettingsState, private val voice: VoiceSettings,
-    private val agentPreferenceFailure: String) {
+    private val text: (Int) -> String) {
     private var active = true
     fun close() { active = false }
 
@@ -43,16 +44,15 @@ internal class SettingsController(private val state: SettingsState, private val 
         fun config(save: suspend () -> Outcome<Unit>, failure: String): suspend () -> String? = {
             if (save() is Outcome.Success) null else failure
         }
-        val configFailure = "Save not confirmed. Draft kept; reload if interrupted."
         return when (page) {
             SettingsPage.EDITOR, SettingsPage.ADVANCED -> state.draft.draftIdentity?.let { identity ->
                 val draft = state.draft
                 SettingsPageDraft(identity, { draft.dirty }, { draft.busy }, { draft.discard() }) {
                     when (val result = draft.save()) {
                         is DraftSave.Saved -> null
-                        is DraftSave.Invalid -> result.fields.joinToString("\n", transform = PresetPresentation::error)
-                        DraftSave.Conflict -> "Action changed elsewhere. Draft kept; discard or reload after reviewing."
-                        else -> "Save not confirmed. Draft kept."
+                        is DraftSave.Invalid -> result.fields.joinToString("\n") { text(PresetPresentation.error(it)) }
+                        DraftSave.Conflict -> text(R.string.action_save_conflict)
+                        else -> text(R.string.action_save_unconfirmed)
                     }
                 }
             }
@@ -60,11 +60,11 @@ internal class SettingsController(private val state: SettingsState, private val 
                 SettingsPageDraft(draft, { draft.dirty }, { draft.busy.value }, { state.voice = null },
                     config({ draft.save { value ->
                         voice.saveVoiceSettings(value)
-                    } }, configFailure))
+                    } }, text(R.string.settings_voice_save_unconfirmed)))
             }
             SettingsPage.AGENT_PREFERENCES -> state.agentPreferences?.let { draft ->
                 SettingsPageDraft(draft, { draft.dirty }, { draft.busy.value }, { state.agentPreferences = null },
-                    config(draft::save, agentPreferenceFailure))
+                    config(draft::save, text(R.string.agent_reply_settings_failed)))
             }
             else -> null
         }

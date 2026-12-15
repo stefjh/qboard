@@ -17,6 +17,7 @@ import android.view.View
 import android.view.inputmethod.InputMethodManager
 import kotlinx.coroutines.*
 import org.example.qvackeyboard.R
+import org.example.qvackeyboard.presentation.languageLabel
 import org.example.qvackeyboard.settings.state.VoiceSetupAssessment
 import org.example.qvackeyboard.settings.state.VoiceSetupDeviceAdvice
 import org.example.qvackeyboard.workflows.*
@@ -176,8 +177,9 @@ internal class VoiceSetupPanel(
             repair(ReadinessFix.Settings(KeyboardSettingsPage.VOICE))
             return
         }
+        val labels = languages.map { languageLabel(activity, it.languageTag) }.toTypedArray()
         languageDialog = AlertDialog.Builder(activity).setTitle(R.string.transcription_language)
-            .setSingleChoiceItems(languages.map(::languageLabel).toTypedArray(), languages.indexOf(current.language)) { dialog, index ->
+            .setSingleChoiceItems(labels, languages.indexOf(current.language)) { dialog, index ->
                 dialog.dismiss()
                 save { settings.saveVoiceSettings(current.copy(language = languages[index])) }
             }.setNegativeButton(android.R.string.cancel, null).show()
