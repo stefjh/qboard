@@ -1,8 +1,8 @@
 # QBoard
 
-**[Download QBoard v0.1-rc1 (signed APK)](https://github.com/stefjh/qboard/releases/download/v0.1-rc1/qboard-0.1-rc1-arm64.apk)**
+**[Download QBoard v0.1-rc2 (signed APK)](https://github.com/stefjh/qboard/releases/download/v0.1-rc2/qboard-0.1-rc2-arm64.apk)**
 
-Android 10+ · ARM64 · Prerelease · [Release notes and SHA-256](https://github.com/stefjh/qboard/releases/tag/v0.1-rc1)
+Android 10+ · ARM64 · Prerelease · [Release notes and SHA-256](https://github.com/stefjh/qboard/releases/tag/v0.1-rc2)
 
 QBoard is an independent, open-source voice keyboard for Android. Use it
 alongside your typing keyboard. QBoard inserts text into the active field so
