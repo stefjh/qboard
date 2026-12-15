@@ -48,7 +48,7 @@ python3 tools/prepare-qvac-development.py &&
 
 Gradle installs the guest packages from their npm lock into a temporary build directory. For an offline build, populate the npm cache as well as the Gradle dependencies and use `--offline`.
 
-The result is an unsigned arm64 APK for `io.github.stefjh.qboard`, version `0.1-rc1` (103). This build includes the real keyboard, local inference, the QR scanner and the Desktop workspace client.
+The result is an unsigned arm64 APK for `io.github.stefjh.qboard`, version `0.1-rc2` (104). This build includes the real keyboard, local inference, the QR scanner and the Desktop workspace client.
 
 ### Qualify the signed APK for a Pixel
 
