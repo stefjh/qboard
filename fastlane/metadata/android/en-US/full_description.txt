@@ -1,28 +1,16 @@
-QBoard is a voice input method used alongside your typing keyboard.
+QBoard adds voice input alongside your typing keyboard. Dictate, correct
+wording, translate or use editable prompts. QBoard inserts text into the
+active field so you can review and send it yourself.
 
-<ul>
-<li>Transcribe speech on your phone with downloaded models.</li>
-<li>Optionally correct wording or translate before inserting text.</li>
-<li>Edit the action prompts and use spoken AI COMMAND instructions.</li>
-<li>Insert text into the current field without pressing Send.</li>
-<li>Optionally connect your own QV.AC Desktop workspace agent for research and message drafts.</li>
-</ul>
+Local processing works offline after model installation on ARM64 Android
+devices. Storage, languages and speed depend on the model and phone.
 
-Local speech and text processing work offline after model installation. Models
-are separate downloads; storage, supported languages and speed depend on the
-model and phone. The current QVAC runtime targets ARM64 Android devices.
+You can also pair QV.AC Desktop to send a request to an approved workspace
+project. Desktop requests require a connection. Microphone audio stays on
+your phone. Requests and answers sync in the workspace, and enabled Desktop
+tools can contact external services. Linking an account device can also sync
+private chats to the phone. To disconnect, unlink in QBoard and revoke the
+device under Desktop Settings → Devices.
 
-Desktop use requires QV.AC Desktop, an explicitly connected workspace and agent,
-and a network connection. Linking QBoard as an account device can sync account data,
-including private chats, to the phone. Keyboard requests go only to the approved project.
-Disconnect locally in QBoard and revoke the device in Desktop Settings → Devices. Submitted instructions and answers are retained and
-synced in that workspace. Enabled desktop tools may contact external services.
-Review their configuration and approvals. QBoard keeps microphone audio on the
-phone and never sends a completed draft automatically.
-
-AI output can be wrong. Review the draft, names, facts and meeting times before
-you send it. If the recipient is not stated, QBoard cannot identify them from
-the text field; include their name in your instruction when needed.
-
-No ads, analytics or automatic crash uploads. Source code is available under
-Apache License 2.0; third-party components and models keep their own licenses.
+No ads, analytics or automatic crash uploads. QBoard is licensed under
+Apache 2.0. Third-party components and models have their own licenses.

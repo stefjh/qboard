@@ -1,40 +1,28 @@
 # QBoard
 
-QBoard is an independent, open-source voice keyboard for Android. It inserts
-text into the active field and never submits the message. Use it alongside
-your usual typing keyboard. Dictation, correction and translation run on the phone
-with supported models you download or import. With an optional paired QV.AC
-Desktop agent, you can review the outgoing text and destination chat before
-sending a request to Desktop.
+QBoard is an independent, open-source voice keyboard for Android. Use it
+alongside your typing keyboard. QBoard inserts text into the active field so
+you can review and send it yourself.
 
-The tests, architecture audits and verification results are preserved in the [engineering review snapshot](https://github.com/stefjh/qboard-pub/blob/711a075c6420d92fde5fd2ce82f3762fc611e39c/docs/ENGINEERING-REVIEW.md).
+Dictation, correction, translation and editable prompts work offline after
+you download or import the models. Say `AI COMMAND … END AI COMMAND` to give
+an instruction for the current recording.
 
-## What it does
-
-- Dictation, optional Correction, translation and editable prompt actions run
-  on the phone after the selected models are downloaded or imported.
-- Spoken `AI COMMAND … END AI COMMAND` gives an explicit instruction for that
-  input. Actions and modifiers use the same local processing pipeline.
-- **Ask QV.AC** transcribes a question or drafting request and sends it to
-  the approved agent’s shared project. QBoard inserts the agent’s answer in
-  the original field. Device pairing lets stock Desktop 0.22.0 run the agent and its tools.
-  Keyboard requests use the shared project that you approved. Linking the phone as an account device also permits private account chats to sync to it. See the [workspace guide](docs/QVAC-DESKTOP.md).
-
-Desktop pairing is optional. Dictation, correction and translation run on the phone.
-When you choose **Ask QV.AC**, the phone sends the transcript, confirmed clarification
-choices, configured writing guidance and the phone’s time and timezone. The original
-audio and editor contents stay on the phone. Follow-ups reuse the approved project
-chat until you choose **New chat**. The workspace syncs its chats, and enabled
-Desktop tools can use external services.
+Pairing with QV.AC Desktop 0.22.0 adds **Ask QV.AC**. Review the transcript and
+destination before sending it to the approved project. Requests can include
+confirmed clarification choices, your writing guidance and the phone’s time
+and timezone. Audio and existing editor text stay on the phone. QBoard inserts
+the answer in the original field, and follow-ups use the same chat until you
+choose **New chat**. Linking an account device can sync private chats to the
+phone. Enabled Desktop tools can use external services. [Desktop guide](docs/QVAC-DESKTOP.md)
 
 ## First use
 
 1. Open **QBoard**, enable the keyboard in Android, and grant microphone access.
-2. Tap **Choose transcription language** and select the language you will speak. QBoard remembers it for later recordings.
-   Open the named transcription model, download or import it, and tap **Continue setup**.
-3. Answer the two optional questions: **translation** opens the TranslatePsy pack;
-   **Draft and AI commands** opens the on-device text model choices. Either can
-   be skipped and set up later under **Models & storage**.
+2. Choose your transcription language, then download or import the suggested
+   model and tap **Continue setup**.
+3. Set up translation or **Draft and AI commands** if you use them. Both are
+   available later under **Models & storage**.
 4. Tap **Choose keyboard**, select QBoard, then open **Try dictation**. In the
    practice field, tap **Listen**, speak, and tap **Stop**.
 5. For desktop research, open **Connect QV.AC Desktop** in Settings and follow
@@ -118,6 +106,6 @@ Gradle fetches the pinned font for the first build and checks its bytes before p
 
 ## Distribution
 
-The SDK and Desktop worker have separate pinned inputs. [SDK build guide](docs/SDK-INTEGRATION.md) · [Desktop runtime](docs/WORKSPACE-RUNTIME.md)
+The SDK and Desktop worker have separate pinned inputs. [SDK build guide](docs/SDK-INTEGRATION.md) · [Desktop runtime](docs/WORKSPACE-RUNTIME.md) · [Engineering review](https://github.com/stefjh/qboard-pub/blob/711a075c6420d92fde5fd2ce82f3762fc611e39c/docs/ENGINEERING-REVIEW.md)
 
 Before publishing the signed APK, verify its contents and complete the physical keyboard and Desktop pairing checks. QBoard’s own code is licensed under [Apache-2.0](LICENSE). Third-party packages, fonts and model weights retain their respective licenses. See the [notices](docs/THIRD-PARTY.md).

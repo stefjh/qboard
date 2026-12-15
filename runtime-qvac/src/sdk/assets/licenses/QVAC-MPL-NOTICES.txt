@@ -1,34 +1,44 @@
-QBoard — notices for components of the local QVAC runtime
+QBoard — notices for components distributed under Mozilla Public License 2.0
+
+See the accompanying MPL-2.0.txt for the license text. The links below provide
+the source and build patches for the covered components in this APK.
 
 Bergamot Translator
 -------------------
-Android arm64-v8a members and SHA-256
-libqvac__translation-nmtcpp.0.25.1.so  46801c64590e9115b3ded1d467e12066c65baeb45c40e17b7e9040a5da0a5eb8
+Android arm64-v8a library and SHA-256
+libqvac__translation-nmtcpp.0.30.0.so  16ac40278cf4ffaa081e549d7fd4ad155e8b4294b3aad141cca03741cb21bc3a
 
-The Android @qvac/translation-nmtcpp 0.25.1 addon embeds the Bergamot
-Translator from the Tether fork. This component is distributed under
-Mozilla Public License 2.0; see the accompanying MPL-2.0.txt.
+The Android @qvac/translation-nmtcpp 0.30.0 addon embeds Bergamot Translator
+from the Tether fork. Download the source at revision
+277df452a2a8f6c2083899e3ac62056fb704836e.
+https://codeload.github.com/tetherto/qvac-ext-bergamot-translator/tar.gz/277df452a2a8f6c2083899e3ac62056fb704836e
 
-Source at revision 277df452a2a8f6c2083899e3ac62056fb704836e:
-https://github.com/tetherto/qvac-ext-bergamot-translator/tree/277df452a2a8f6c2083899e3ac62056fb704836e
-
-The vcpkg 1.0.2 port for that source, including its build patch:
-https://github.com/tetherto/qvac-registry-vcpkg/tree/7973816ab7d47772b45924736cb183877fdf2ca9/ports/bergamot-translator
+The vcpkg port 1.0.2#1 pins that source archive and provides the build patches
+remove_build_type_flag.patch and respect-msvc-runtime.patch.
+https://github.com/tetherto/qvac-registry-vcpkg/tree/d2b3431852dc948afb3d8d7da65cdacd0c793f35/ports/bergamot-translator
 
 Mozilla CA Root Certificates
 -----------------------------
-Android arm64-v8a members and SHA-256
-libbare-tls.4.0.0.so  fa7d6eaf60fdeab5d7f3a41922ce671ee44edb8b990b31e1ca9ff3a032a3350f
-libbare-tls.4.2.0.so  67cc3eb05aee0c11aec2f7f6d658c6a2751a682fceb23bda4a3256430f6c8565
+Android arm64-v8a libraries and SHA-256
+libbare-tls.4.2.0.so  b5139316ab950328d5e217a109a5f37f08f2c686e88656936724707df8738dde
+libbare-tls.4.2.2.so  efe5ae018f94766cd03ce30830de32ede32c4f8c99a60476485bb34af7ab9621
 
-The SDK bare-tls 4.0.0 and workspace guest bare-tls 4.2.0 libraries embed curl's November 5,
-2026 PEM conversion of the Mozilla root certificate data. The certificate
-data is distributed under Mozilla Public License 2.0; see MPL-2.0.txt.
+Desktop workspace worker — bare-tls 4.2.0
 
-Matching Mozilla source:
+Mozilla NSS source for the certificates
 https://github.com/mozilla-firefox/firefox/blob/7ff62457dcf126523608e2f4b90d232d49d58185/security/nss/lib/ckfw/builtins/certdata.txt
-Source SHA-256: 3ec2b4d240dc12c747eaf450061db84af757c483bbda302f9e29ceb5d70be510
+Source SHA-256  3ec2b4d240dc12c747eaf450061db84af757c483bbda302f9e29ceb5d70be510
 
-Matching conversion by curl (mk-ca-bundle.pl 1.35):
+curl's November 5, 2026 PEM conversion embedded in the library
 https://curl.se/ca/cacert-2026-11-05.pem
-PEM SHA-256: 427c064216761a1e72a8b30f0d954d08cb6e4435a82091fb865afd20c8497285
+PEM SHA-256  427c064216761a1e72a8b30f0d954d08cb6e4435a82091fb865afd20c8497285
+
+QVAC inference worker — bare-tls 4.2.2
+
+Mozilla NSS source for the certificates
+https://github.com/mozilla-firefox/firefox/blob/6fa1b15d2bfca8e1bef7516890dec7ae48f4c756/security/nss/lib/ckfw/builtins/certdata.txt
+Source SHA-256  6d177e33ab54b338edfee24dc3868585833636716a320a725137ab4a15927292
+
+curl's December 3, 2026 PEM conversion embedded in the library
+https://curl.se/ca/cacert-2026-12-03.pem
+PEM SHA-256  e356a5219f234da64b8589947e3a6f1ed9fc0906358c8d354d804bf3c0ff2f12

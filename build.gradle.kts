@@ -1,3 +1,5 @@
+import com.android.build.api.artifact.SingleArtifact
+import com.android.build.api.variant.ApplicationAndroidComponentsExtension
 import groovy.json.JsonOutput
 import java.io.InputStream
 import java.nio.file.Files
@@ -8,6 +10,28 @@ import javax.xml.parsers.DocumentBuilderFactory
 import org.gradle.api.artifacts.component.ModuleComponentIdentifier
 import org.gradle.api.artifacts.component.ProjectComponentIdentifier
 import org.w3c.dom.Element
+
+buildscript {
+    // The Gradle plugin classpath and Android lint run on the build host.
+    val buildTools = listOf(
+        "com.google.guava:guava:33.7.2-jre",
+        "org.apache.commons:commons-lang3:3.18.0",
+        "org.apache.httpcomponents:httpclient:4.5.14",
+        "org.bitbucket.b_c:jose4j:0.9.6",
+        "org.bouncycastle:bcpkix-jdk18on:1.85",
+        "org.jdom:jdom2:2.0.6.1",
+    )
+    dependencies {
+        constraints { buildTools.forEach { add("classpath", it) } }
+    }
+    subprojects {
+        val lintTool = "androidLintTool"
+        val constraints = dependencies.constraints
+        configurations.matching { it.name == lintTool }.configureEach {
+            buildTools.forEach { constraints.add(lintTool, it) }
+        }
+    }
+}
 
 plugins {
     alias(libs.plugins.android.application) apply false
@@ -29,14 +53,11 @@ fun verifyCandidateManifest(file: File, metadata: Map<String, Any>, buildType: S
     }
     fun name(element: Element) = element.getAttributeNS(android, "name")
     fun className(element: Element) = name(element).let { if (it.startsWith('.')) packageId + it else it }
-    val capabilities = metadata.getValue("capabilities") as List<*>
-    val local = "local-inference" in capabilities
-    val workspace = "workspace-agent" in capabilities
-    val expectedPermissions = buildSet {
-        add("android.permission.RECORD_AUDIO")
-        if (local) add("android.permission.INTERNET")
-        if (workspace) add("android.permission.CAMERA")
-    }
+    val expectedPermissions = setOf(
+        "android.permission.RECORD_AUDIO",
+        "android.permission.INTERNET",
+        "android.permission.CAMERA",
+    )
     val permissionTags = listOf("uses-permission", "uses-permission-sdk-23", "uses-permission-sdk-m")
     val platformPermissions = permissionTags.flatMap { elements(root, it) }.map(::name)
         .filter { it.startsWith("android.permission.") }.toSet()
@@ -52,7 +73,7 @@ fun verifyCandidateManifest(file: File, metadata: Map<String, Any>, buildType: S
     val setup = "org.example.qvackeyboard.settings.SettingsActivity"
     val scanner = "org.example.qvackeyboard.workspaceqr.WorkspaceQrActivity"
     val activities = elements(app, "activity")
-    check(activities.map(::className).toSet() == setOf(setup) + if (workspace) setOf(scanner) else emptySet()) {
+    check(activities.map(::className).toSet() == setOf(setup, scanner)) {
         "Candidate contains an unintended activity"
     }
     check(activities.all { (it.getAttributeNS(android, "exported") == "true") == (className(it) == setup) }) {
@@ -95,7 +116,7 @@ fun verifyCandidateManifest(file: File, metadata: Map<String, Any>, buildType: S
         elements(service, "action").any { name(it) == "android.view.InputMethod" }
     }
     check("$packageId/${className(ime)}" == metadata.getValue("ime_component") &&
-        ime.getAttributeNS(android, "enabled") == local.toString() &&
+        ime.getAttributeNS(android, "enabled") == "true" &&
         ime.getAttributeNS(android, "exported") == "true" &&
         ime.getAttributeNS(android, "permission") == "android.permission.BIND_INPUT_METHOD") { "Merged manifest IME differs from the build profile" }
     val descriptor = elements(ime, "meta-data").single { it.parentNode === ime && name(it) == "android.view.im" }
@@ -119,18 +140,17 @@ fun candidateDigest(input: InputStream): String = input.use {
 // One verification path for development and unsigned public APKs. The artifact
 // identity, manifest and dependency closure are bound together before acceptance.
 project(":app") {
-    afterEvaluate {
-        @Suppress("UNCHECKED_CAST")
-        val metadata = (extra["qboardBuildMetadata"] as Map<String, Any>).toMutableMap()
-        val capabilities = metadata.getValue("capabilities") as List<*>
-        val workspace = "workspace-agent" in capabilities
+    pluginManager.withPlugin("com.android.application") {
         @Suppress("UNCHECKED_CAST")
         val sdk = rootProject.extra["qboardSdk"] as Provider<Map<String, String>>
         val provenance = sdk.map { info ->
             listOf("source_revision", "sdk_version", "artifact_set_sha256", "cache_origin").associateWith(info::getValue)
         }
-        metadata["schema"] = "qboard-apk-candidate-1"
-        val audit = rootProject.layout.projectDirectory.file("tools/apk-audit.py")
+        val repository = rootProject.layout.projectDirectory
+        val audit = repository.file("tools/apk-audit.py")
+        val workerPolicy = repository.file("gradle/release-workers.properties")
+        val sdkWorker = repository.file("docs/release-evidence/sdk-worker.sha256")
+        val guestWorker = repository.file("docs/release-evidence/guest-worker.sha256")
         val sourceRevision = providers.provider {
             val root = rootProject.projectDir
             fun git(vararg args: String): String? {
@@ -145,17 +165,31 @@ project(":app") {
             if (root.resolve(".git").exists() && git("status", "--porcelain", "--untracked-files=normal") == "")
                 git("rev-parse", "--verify", "HEAD").orEmpty() else ""
         }
-        for (buildType in listOf("debug", "release")) {
+        extensions.getByType<ApplicationAndroidComponentsExtension>().onVariants { variant ->
+            val buildType = requireNotNull(variant.buildType)
             val suffix = buildType.replaceFirstChar { it.uppercaseChar() }
+            val applicationId = variant.applicationId
+            val output = variant.outputs.single()
+            val versionCode = output.versionCode
+            val versionName = output.versionName
+            val metadata = providers.provider {
+                val packageId = applicationId.get()
+                mapOf(
+                    "schema" to "qboard-apk-candidate-1",
+                    "application_id" to packageId,
+                    "ime_component" to "$packageId/org.example.qvackeyboard.capture.LocalSpeechInputMethodService",
+                    "version_code" to versionCode.get(),
+                    "version_name" to versionName.get(),
+                    "capabilities" to listOf("local-inference", "workspace-agent"),
+                )
+            }
             val apkName = if (buildType == "release") "app-release-unsigned.apk" else "app-debug.apk"
             val apk = layout.buildDirectory.file("outputs/apk/$buildType/$apkName")
             val manifest = layout.buildDirectory.file("outputs/apk/$buildType/qboard-candidate.json")
-            val mergedManifest = providers.provider {
-                @Suppress("UNCHECKED_CAST")
-                (extra["qboardMergedManifest:$buildType"] as Provider<RegularFile>)
-            }.flatMap { it }
+            val mergedManifest = variant.artifacts.get(SingleArtifact.MERGED_MANIFEST)
+            val runtimeClasspath = variant.runtimeConfiguration
             val runtimeGraph = providers.provider {
-                configurations.getByName("${buildType}RuntimeClasspath").incoming.resolutionResult.allComponents.mapNotNull { component ->
+                runtimeClasspath.incoming.resolutionResult.allComponents.mapNotNull { component ->
                     when (val id = component.id) {
                         is ModuleComponentIdentifier -> "${id.group}:${id.module}:${id.version}"
                         is ProjectComponentIdentifier -> id.projectPath
@@ -165,22 +199,14 @@ project(":app") {
             }
             val verifyLibraries = tasks.register<Exec>("verify${suffix}PackagedWorkersAndNativeLibraries") {
                 group = "verification"
-                description = "Verify that the packaged native libraries exclude FFmpeg."
+                description = "Verify packaged worker checksums and reject FFmpeg in the APK."
                 dependsOn("assemble$suffix")
-                inputs.file(audit)
+                inputs.files(audit, sdkWorker, guestWorker)
                 inputs.file(apk).withPathSensitivity(PathSensitivity.NONE)
                 commandLine("python3", audit.asFile.absolutePath, apk.get().asFile.absolutePath,
-                    "--require-no-ffmpeg", "--quiet")
-                if ("local-inference" in capabilities) {
-                    val pin = rootProject.layout.projectDirectory.file("docs/release-evidence/sdk-worker.sha256")
-                    inputs.file(pin)
-                    args("--sdk-worker-pin", pin.asFile.absolutePath)
-                }
-                if (workspace) {
-                    val pin = rootProject.layout.projectDirectory.file("docs/release-evidence/guest-worker.sha256")
-                    inputs.file(pin)
-                    args("--guest-worker-pin", pin.asFile.absolutePath)
-                }
+                    "--require-no-ffmpeg", "--quiet",
+                    "--sdk-worker-pin", sdkWorker.asFile.absolutePath,
+                    "--guest-worker-pin", guestWorker.asFile.absolutePath)
             }
             tasks.register("verify${suffix}PackageLicenses") {
                 description = "Legacy alias for the $buildType packaged worker and native library checks."
@@ -191,22 +217,22 @@ project(":app") {
                 description = "Build and verify the exact $buildType APK for synthetic acceptance."
                 dependsOn(verifyLibraries)
                 inputs.file(apk).withPathSensitivity(PathSensitivity.NONE)
-                val workerPolicy = rootProject.file("gradle/release-workers.properties")
                 inputs.file(workerPolicy).withPathSensitivity(PathSensitivity.RELATIVE)
                 inputs.file(mergedManifest).withPathSensitivity(PathSensitivity.NONE)
-                inputs.property("configuration", JsonOutput.toJson(metadata))
+                inputs.property("configuration", metadata.map { JsonOutput.toJson(it) })
                 inputs.property("sdk", provenance)
                 inputs.property("runtimeGraph", runtimeGraph)
                 inputs.property("qboardSourceRevision", sourceRevision)
                 outputs.file(manifest)
                 doLast {
-                    verifyCandidateManifest(mergedManifest.get().asFile, metadata, buildType, workerPolicy)
+                    val identity = metadata.get()
+                    verifyCandidateManifest(mergedManifest.get().asFile, identity, buildType, workerPolicy.asFile)
                     val graph = runtimeGraph.get()
                     check(":runtime-http" !in graph && graph.none { it.startsWith("com.squareup.okhttp3:") }) {
                         "Publication contains an unintended HTTP inference capability"
                     }
-                    val projects = setOf(":app", ":core", ":workflows", ":platform-android", ":runtime-qvac") +
-                        if (workspace) setOf(":runtime-peer", ":workspace-qr-android") else emptySet()
+                    val projects = setOf(":app", ":core", ":workflows", ":platform-android",
+                        ":runtime-qvac", ":runtime-peer", ":workspace-qr-android")
                     check(graph.filter { it.startsWith(":") }.toSet() == projects) {
                         "Resolved dependency graph differs from the selected publication capabilities"
                     }
@@ -214,7 +240,7 @@ project(":app") {
                     check(sdk.get().getValue("sdk_coordinate") in sdkModules) {
                         "Resolved SDK differs from the reviewed selection"
                     }
-                    val evidence = metadata + mapOf("sdk" to provenance.get(), "build_type" to buildType,
+                    val evidence = identity + mapOf("sdk" to provenance.get(), "build_type" to buildType,
                         "apk_sha256" to candidateDigest(apk.get().asFile.inputStream()),
                         "runtime_dependencies" to graph)
                     val identified = sourceRevision.get().takeIf { it.isNotEmpty() }?.let {

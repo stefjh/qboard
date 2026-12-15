@@ -65,27 +65,26 @@ would still distribute any native library that appears in the artifact.
 The SDK build packages the [MPL notices and source links](../runtime-qvac/src/sdk/assets/licenses/QVAC-MPL-NOTICES.txt)
 and [MPL 2.0 license text](../runtime-qvac/src/sdk/assets/licenses/MPL-2.0.txt).
 These cover the Bergamot Translator embedded by `@qvac/translation-nmtcpp`
-and the Mozilla CA data embedded by `bare-tls`. The Bergamot fork revision,
-vcpkg port and build patch are pinned in the notice. The translation binary's
-build path contains the vcpkg hash prefix `a66e624b81`, which matches the
-published source archive checksum and build patch. The Mozilla source link
-is pinned to a commit that matches the SHA-256 inside the PEM embedded in
-both TLS libraries. These notices supplement the SDK's bundled `LICENSE`
-and `NOTICE`.
+and the Mozilla CA data embedded by `bare-tls`. These notices supplement the
+SDK's bundled `LICENSE` and `NOTICE`. The release audit compares the library
+names and SHA-256 digests in the notice with the packaged Android libraries.
 
-For RC1, the retrieved fork archive matched the SHA-512 in the pinned port.
-The patch applied cleanly and reproduced the vcpkg directory fingerprint in the
-translation library. The fork's empty `.gitmodules` declares no submodules.
-The Android port supplies Marian, protobuf and ssplit through vcpkg.
-Both packaged TLS libraries contain the complete dated PEM file, and all 118
-distinct certificates match DER values in the pinned Mozilla source.
+For translation addon `0.30.0`, the Bergamot archive matches the SHA-512 in
+vcpkg port `1.0.2#1`. Its two build patches apply cleanly. The archive and
+patches reproduce the vcpkg source directory fingerprint `8330308760`
+recorded in the APK's translation library. An independent build of the
+complete translation binary remains open.
 
-The companion archive `qboard-0.1-rc1-mpl-sources.tar.gz` contains the fork
-archive, port and patch, Mozilla data, curl PEM, packaged notices and an offline
-verifier. The recorded check used the unsigned build from `61302af`. Recheck it
-against the final signed APK and keep the sources alongside that release.
-Independent reproduction of the complete translation binary and review of
-separately distributed model weights remain separate work.
+The Desktop worker's `bare-tls` `4.2.0` contains curl's November 5, 2026 PEM
+byte for byte. The QVAC worker's `bare-tls` `4.2.2` contains the December 3 PEM
+byte for byte. The 118 and 113 distinct certificates, respectively, match
+the pinned Mozilla NSS source snapshots linked from the notice.
+
+Keep the companion archive `qboard-0.1-rc1-mpl-sources.tar.gz` alongside the
+signed APK on the release page. It contains the Bergamot source, port and
+patches, both Mozilla NSS source snapshots and their matching curl PEMs, the
+packaged MPL notice and license, and checksums. Recheck the packaged notice
+and its library hashes against the final signed APK.
 
 ## Geist font (2026-11-03)
 
@@ -103,7 +102,7 @@ On 5 December 2026 the publisher reviewed corestore 7.16.1 and varint 5.0.0. Eve
 
 On 5 December 2026 the publisher accepted the packaged Apache-2.0 terms for autobee 2.15.0. Its manifest and README declare Apache-2.0. All 26 published files match the pinned revision. Neither the npm archive nor that source tree includes a NOTICE file. The inventory links this version to the full license in the offline guest notices. [autobee 2.15.0 source](https://github.com/holepunchto/autobee/tree/6fd54b429129bb2614fa9c8f1fa77b6b6a36a086) · [Apache License section 4](https://www.apache.org/licenses/LICENSE-2.0#redistribution)
 
-The only pending guest notice is for noise-curve-ed 2.1.0. Its manifest declares ISC and leaves the author field empty. All four published files match the upstream tag. The offline notices identify the copyright holder and year as unspecified by upstream. Issue 8 requests the notice applicable to this version. Public qualification compares the final inventory to `docs/release-evidence/guest-inventory.sha256` and requires an empty pending list. [Pinned package manifest](https://github.com/holepunchto/noise-curve-ed/blob/c58b822af403fd1966d46c6f5e116932cba3c1eb/package.json) · [Upstream notice request](https://github.com/holepunchto/noise-curve-ed/issues/8)
+On 15 December 2026 the publisher chose to include the full ISC terms and a reconstructed copyright notice for noise-curve-ed 2.1.0. Its manifest declares ISC and leaves the author field empty. All four published files match the upstream tag. The offline notice identifies the repository owner and npm release year as the basis for the attribution. Issue 8 requests upstream confirmation. Public qualification checks the notice text and the reviewed inventory digest. [Pinned package manifest](https://github.com/holepunchto/noise-curve-ed/blob/c58b822af403fd1966d46c6f5e116932cba3c1eb/package.json) · [Upstream notice request](https://github.com/holepunchto/noise-curve-ed/issues/8)
 
 | Archive | Declared terms | Missing evidence | Locked integrity |
 |---|---|---|---|

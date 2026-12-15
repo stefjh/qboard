@@ -1,134 +1,392 @@
 {
-  "track": "Desktop-enabled dev device test",
-  "candidate": "io.github.stefjh.qboard 1.0.0-rc3 (102)",
+  "track": "Desktop-enabled Android release candidate",
+  "candidate": "io.github.stefjh.qboard 0.1-rc1 (103)",
   "abi": "arm64-v8a",
-  "apk_sha256": "a10efb5c4b7ee836f349e9ac4cf35c1a398ef4d9fcf6bd8864e95199fd6df9a9",
+  "apk_sha256": "401adab0d27618501fd21ba0128eb7b7b69c292e820d0ea8468383b1bd955ae3",
   "previous_inventory": "rc3-native-origins.json",
   "previous_inventory_sha256": "052eaac2f29967a73a145e5aa60626e481943a2e53455352a6268924c35fb38a",
-  "guest_package_lock_sha256": "96dd8ab37d06a6f7667fd53b0cf33d0829cb39f8e7f8605291606594d207e4f0",
-  "native_count": 65,
-  "matching_previous": 59,
+  "guest_package_lock_sha256": "749328ca72fa89ad2a20809f3b1486e7edab1a52101edb8acc46b1b568a03eac",
+  "native_count": 58,
+  "matching_previous": 5,
   "removed": [
-    "lib/arm64-v8a/libbare-tls.3.2.0.so"
+    "lib/arm64-v8a/libbare-buffer.3.7.1.so",
+    "lib/arm64-v8a/libbare-buffer.3.7.2.so",
+    "lib/arm64-v8a/libbare-cpu-info.0.1.1.so",
+    "lib/arm64-v8a/libbare-crypto.1.15.4.so",
+    "lib/arm64-v8a/libbare-dns.2.3.1.so",
+    "lib/arm64-v8a/libbare-dns.2.3.2.so",
+    "lib/arm64-v8a/libbare-fs.4.8.4.so",
+    "lib/arm64-v8a/libbare-gpu-info.0.1.3.so",
+    "lib/arm64-v8a/libbare-hrtime.2.1.2.so",
+    "lib/arm64-v8a/libbare-inspect.3.1.10.so",
+    "lib/arm64-v8a/libbare-inspect.3.1.11.so",
+    "lib/arm64-v8a/libbare-kit.so",
+    "lib/arm64-v8a/libbare-os.3.9.4.so",
+    "lib/arm64-v8a/libbare-path.3.1.2.so",
+    "lib/arm64-v8a/libbare-path.3.1.3.so",
+    "lib/arm64-v8a/libbare-performance.2.1.1.so",
+    "lib/arm64-v8a/libbare-pipe.4.4.0.so",
+    "lib/arm64-v8a/libbare-tls.3.2.0.so",
+    "lib/arm64-v8a/libbare-tls.4.0.0.so",
+    "lib/arm64-v8a/libbare-type.1.4.0.so",
+    "lib/arm64-v8a/libbare-url.2.5.6.so",
+    "lib/arm64-v8a/libbare-url.2.5.7.so",
+    "lib/arm64-v8a/libbare-zlib.1.4.1.so",
+    "lib/arm64-v8a/libfs-native-extensions.1.5.3.so",
+    "lib/arm64-v8a/libquickbit-native.2.4.9.so",
+    "lib/arm64-v8a/libqvac-ggml-cpu-android_armv8.0_1.so",
+    "lib/arm64-v8a/libqvac-ggml-cpu-android_armv8.2_1.so",
+    "lib/arm64-v8a/libqvac-ggml-cpu-android_armv8.2_2.so",
+    "lib/arm64-v8a/libqvac-ggml-cpu-android_armv8.6_1.so",
+    "lib/arm64-v8a/libqvac-ggml-cpu-android_armv9.0_1.so",
+    "lib/arm64-v8a/libqvac-ggml-cpu-android_armv9.2_1.so",
+    "lib/arm64-v8a/libqvac-ggml-cpu-android_armv9.2_2.so",
+    "lib/arm64-v8a/libqvac-ggml-opencl.so",
+    "lib/arm64-v8a/libqvac-ggml-rpc.so",
+    "lib/arm64-v8a/libqvac-ggml-vulkan.so",
+    "lib/arm64-v8a/libqvac-speech-ggml-cpu-android_armv8.0_1.so",
+    "lib/arm64-v8a/libqvac-speech-ggml-cpu-android_armv8.2_1.so",
+    "lib/arm64-v8a/libqvac-speech-ggml-cpu-android_armv8.2_2.so",
+    "lib/arm64-v8a/libqvac-speech-ggml-cpu-android_armv8.6_1.so",
+    "lib/arm64-v8a/libqvac-speech-ggml-cpu-android_armv9.0_1.so",
+    "lib/arm64-v8a/libqvac-speech-ggml-cpu-android_armv9.2_1.so",
+    "lib/arm64-v8a/libqvac-speech-ggml-cpu-android_armv9.2_2.so",
+    "lib/arm64-v8a/libqvac-speech-ggml-opencl.so",
+    "lib/arm64-v8a/libqvac-speech-ggml-vulkan.so",
+    "lib/arm64-v8a/libqvac__asr-ggml-android-arm64.0.12.1.so",
+    "lib/arm64-v8a/libqvac__fabric-android-arm64.0.29.2.so",
+    "lib/arm64-v8a/libqvac__llm-llamacpp.0.70.1.so",
+    "lib/arm64-v8a/libqvac__translation-nmtcpp.0.25.1.so",
+    "lib/arm64-v8a/librabin-native.2.0.1.so",
+    "lib/arm64-v8a/librocksdb-native.3.19.3.so",
+    "lib/arm64-v8a/librocksdb-native.3.19.5.so",
+    "lib/arm64-v8a/libsimdle-native.1.3.10.so",
+    "lib/arm64-v8a/libsodium-native.5.2.0.so",
+    "lib/arm64-v8a/libsodium-native.5.2.1.so",
+    "lib/arm64-v8a/libudx-native.1.22.2.so"
   ],
   "added": [
     {
+      "path": "lib/arm64-v8a/libbare-buffer.3.7.1.so",
+      "sha256": "e5415d94bfa212a1ce9a17a185d5e227f5a10f3909bbc0e7b05f5a3b9bc410cd",
+      "input": "Locked Desktop guest rebuild",
+      "npm_package": "bare-buffer@3.7.1"
+    },
+    {
+      "path": "lib/arm64-v8a/libbare-buffer.3.7.4.so",
+      "sha256": "c5ff48127fb10f69e275352cf8d44ad5d2825a47d3a04308addb40e504173b94",
+      "input": "io.tether:qvac-sdk-android-speech:0.26.0",
+      "npm_package": "bare-buffer@3.7.4"
+    },
+    {
       "path": "lib/arm64-v8a/libbare-cpu-info.0.1.2.so",
-      "sha256": "be57c41e8dc035c502dba926d9cad10420709e0b54d1d2f0c1bc280edd9795c3",
-      "input": "bare-cpu-info@0.1.2",
-      "lock_paths": [
-        "node_modules/bare-cpu-info"
-      ],
-      "archive_integrity": "sha512-Wc6uUEovm280m7/m+xuiCcsNErmPoYY0CJLVC18Sjnh6q2Pw/c2Gp4MZa7j78LNgKK09uqEMvDtEVvM8EuOdug==",
-      "archive_member": "package/prebuilds/android-arm64/bare-cpu-info.bare",
-      "member_sha256": "11f327ff67034c342adfebdc18663345717406f69d1556f20f0a6b0f557fe042",
-      "repository": {
-        "type": "git",
-        "url": "git+https://github.com/holepunchto/bare-cpu-info.git"
-      },
-      "declared_license": "Apache-2.0",
-      "notice_sha256": {
-        "package/LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
-      }
+      "sha256": "87f10150c4d8f0360a65bbef495f217ac3d2765feba63d19368067e64dafe0df",
+      "input": "io.tether:qvac-sdk-android-speech:0.26.0",
+      "npm_package": "bare-cpu-info@0.1.2"
     },
     {
       "path": "lib/arm64-v8a/libbare-crypto.1.16.1.so",
-      "sha256": "91ffb3b7b4ec69214e1071c957645506c36a914e4a92e144c63c23c0875206e8",
-      "input": "bare-crypto@1.16.1",
-      "lock_paths": [
-        "node_modules/bare-crypto"
-      ],
-      "archive_integrity": "sha512-yUCTVph18+oZ7h0znegBe3lBDYS7iLLuQ+WNqWS1tU/X6B6bm4Bm7PpxEGHR9tE/Gcp4QbxhBO/vf+IxhoQnig==",
-      "archive_member": "package/prebuilds/android-arm64/bare-crypto.bare",
-      "member_sha256": "ac513d6a797f969bdec3aa6404f196416f2afa5f7e086ae2d2573811017b758a",
-      "repository": {
-        "type": "git",
-        "url": "git+https://github.com/holepunchto/bare-crypto.git"
-      },
-      "declared_license": "Apache-2.0",
-      "notice_sha256": {
-        "package/LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
-      }
+      "sha256": "c851d0daf9cf6ef6923a2b31c5fb5fc7226fec60a015930f0a36da133dacc69f",
+      "input": "Locked Desktop guest rebuild",
+      "npm_package": "bare-crypto@1.16.1"
+    },
+    {
+      "path": "lib/arm64-v8a/libbare-crypto.1.18.0.so",
+      "sha256": "6be11622159d23536454161995880efc66f6db1500b7aaf5dd8f6e6ba3b59854",
+      "input": "io.tether:qvac-sdk-android-speech:0.26.0",
+      "npm_package": "bare-crypto@1.18.0"
+    },
+    {
+      "path": "lib/arm64-v8a/libbare-dns.2.3.1.so",
+      "sha256": "cdc3d6514bfbcafcb3c9542623ffa6dd6cd69b6ec1da5faba9ba1db9dc50d6ae",
+      "input": "Locked Desktop guest rebuild",
+      "npm_package": "bare-dns@2.3.1"
+    },
+    {
+      "path": "lib/arm64-v8a/libbare-dns.2.3.5.so",
+      "sha256": "977e90cf491d20c67b462ebdafde2ec4d03a3ec2d6372748339f6293f5b8c399",
+      "input": "io.tether:qvac-sdk-android-speech:0.26.0",
+      "npm_package": "bare-dns@2.3.5"
+    },
+    {
+      "path": "lib/arm64-v8a/libbare-fs.4.10.0.so",
+      "sha256": "8e4d5d134c3cdfed677ab5456c222f6ec03bcd02cf0e251660365f4944e26b44",
+      "input": "io.tether:qvac-sdk-android-speech:0.26.0",
+      "npm_package": "bare-fs@4.10.0"
+    },
+    {
+      "path": "lib/arm64-v8a/libbare-fs.4.8.4.so",
+      "sha256": "4d06fd0934e1f3d24e2d7f48a098278a50b91241c81d7f5fb3aaaca9564ac552",
+      "input": "Locked Desktop guest rebuild",
+      "npm_package": "bare-fs@4.8.4"
     },
     {
       "path": "lib/arm64-v8a/libbare-gpu-info.0.1.4.so",
-      "sha256": "47b2072d57d532eece291b701a6268c4a09cd445403efac6e5ac506cb0fe6be8",
-      "input": "bare-gpu-info@0.1.4",
-      "lock_paths": [
-        "node_modules/bare-gpu-info"
-      ],
-      "archive_integrity": "sha512-Sx5oWdJtiLPdftZr9/5Xkzo1w5MppWrORCwVnm4hVNDjB3Bf24ejQeC1mExZIknBE8/BSzHkl1jhb7gKmFIn7w==",
-      "archive_member": "package/prebuilds/android-arm64/bare-gpu-info.bare",
-      "member_sha256": "72038d98c4f72325bee3f3c81ff429f0885243fb12a823158e9d773c3cd28a11",
-      "repository": {
-        "type": "git",
-        "url": "git+https://github.com/holepunchto/bare-gpu-info.git"
-      },
-      "declared_license": "Apache-2.0",
-      "notice_sha256": {
-        "package/LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
-      }
+      "sha256": "eeb034c90d796dc8e43b21f0cd1bf1d089431280155c1ff0030391324fdf58cc",
+      "input": "io.tether:qvac-sdk-android-speech:0.26.0",
+      "npm_package": "bare-gpu-info@0.1.4"
+    },
+    {
+      "path": "lib/arm64-v8a/libbare-hrtime.2.1.2.so",
+      "sha256": "797d83060dd5133749f367b9f6829849f74f145979e58ce56e93982e72e1c8dd",
+      "input": "io.tether:qvac-sdk-android-speech:0.26.0",
+      "npm_package": "bare-hrtime@2.1.2"
+    },
+    {
+      "path": "lib/arm64-v8a/libbare-inspect.3.1.10.so",
+      "sha256": "02214f1cecee3ed96bd46432326d615ffa5c1ac4a0b580264a54a26a8d7db9f2",
+      "input": "Locked Desktop guest rebuild",
+      "npm_package": "bare-inspect@3.1.10"
+    },
+    {
+      "path": "lib/arm64-v8a/libbare-inspect.3.1.11.so",
+      "sha256": "4e76a9c972fceeb0a2a644f7ccbae1bd6d30588d983398bba12e0e3e5c5d7ccb",
+      "input": "io.tether:qvac-sdk-android-speech:0.26.0",
+      "npm_package": "bare-inspect@3.1.11"
+    },
+    {
+      "path": "lib/arm64-v8a/libbare-kit.so",
+      "sha256": "7d9eca58c984cf4cdb30043f7053daaa677be5ab41251f32e09b40f04189e3f8",
+      "input": "com.github.holepunchto.bare-kit-kotlin:bare-kit-kotlin-android:v0.2.10"
+    },
+    {
+      "path": "lib/arm64-v8a/libbare-os.3.9.4.so",
+      "sha256": "1edab05986e8b79b07e4996a3f9f8d624ce7e4db33995a283e11d80c64b43485",
+      "input": "io.tether:qvac-sdk-android-speech:0.26.0",
+      "npm_package": "bare-os@3.9.4"
+    },
+    {
+      "path": "lib/arm64-v8a/libbare-path.3.1.2.so",
+      "sha256": "447a19004c96a22e72cef1dba59ee3baccce53226125bbbd04aa743e647c2c11",
+      "input": "Locked Desktop guest rebuild",
+      "npm_package": "bare-path@3.1.2"
+    },
+    {
+      "path": "lib/arm64-v8a/libbare-path.3.1.3.so",
+      "sha256": "aeee187c551978ea29a7c0cb17bc15a3e86ef9d33d6c4bbaa3fb746611fffca1",
+      "input": "io.tether:qvac-sdk-android-speech:0.26.0",
+      "npm_package": "bare-path@3.1.3"
     },
     {
       "path": "lib/arm64-v8a/libbare-performance.2.1.2.so",
-      "sha256": "cbf369f68014e5ecb00049bd6a55b4af05875f63884a4d60e233d66c7cecd42c",
-      "input": "bare-performance@2.1.2",
-      "lock_paths": [
-        "node_modules/bare-performance"
-      ],
-      "archive_integrity": "sha512-YeeBc/VsS0Q0UvsB5OiKYMqpZ/8e9mrDLHcm/503dyUgxeWA9rkGnA1S6OKAfzkJHfw4Juv5ZTnxdLpmJvoIVA==",
-      "archive_member": "package/prebuilds/android-arm64/bare-performance.bare",
-      "member_sha256": "511ae2ace3b708b15f32c6e2fade72d05ffe798bca3bcb919b0ea18fca620fdf",
-      "repository": {
-        "type": "git",
-        "url": "git+https://github.com/holepunchto/bare-performance.git"
-      },
-      "declared_license": "Apache-2.0",
-      "notice_sha256": {
-        "package/LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
-      }
+      "sha256": "6e929a6943286ed04f6bda9ce31c2c4740db6e7b2c482f9863460fa6e674f8cd",
+      "input": "Locked Desktop guest rebuild",
+      "npm_package": "bare-performance@2.1.2"
+    },
+    {
+      "path": "lib/arm64-v8a/libbare-pipe.4.4.0.so",
+      "sha256": "1517ac0e4c979a3197fa6735c737824abd939406b61cbeb36e581a024a314aad",
+      "input": "Locked Desktop guest rebuild",
+      "npm_package": "bare-pipe@4.4.0"
+    },
+    {
+      "path": "lib/arm64-v8a/libbare-pipe.4.4.2.so",
+      "sha256": "24a992f6f8190050b588bd06e201347a5ae7e4b33f8a80de58d42a92f1fb4d87",
+      "input": "io.tether:qvac-sdk-android-speech:0.26.0",
+      "npm_package": "bare-pipe@4.4.2"
     },
     {
       "path": "lib/arm64-v8a/libbare-tls.4.2.0.so",
-      "sha256": "67cc3eb05aee0c11aec2f7f6d658c6a2751a682fceb23bda4a3256430f6c8565",
-      "input": "bare-tls@4.2.0",
-      "lock_paths": [
-        "node_modules/bare-fetch/node_modules/bare-tls",
-        "node_modules/bare-ws/node_modules/bare-tls"
-      ],
-      "archive_integrity": "sha512-skWnOwNHYsOEX7ln1hAuOBJ7WZR/6cEniPXck+0cEvzlDh7jAbR3JSZm0NsjRDYgv2TpeuiadasQPZ79AtaIAg==",
-      "archive_member": "package/prebuilds/android-arm64/bare-tls.bare",
-      "member_sha256": "35465ca56dd0b88afcfb2cf768695becac3bd2d79e1ff20e7e57a408552a5fac",
-      "repository": {
-        "type": "git",
-        "url": "git+https://github.com/holepunchto/bare-tls.git"
-      },
-      "declared_license": "Apache-2.0",
-      "notice_sha256": {
-        "package/LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
-      }
+      "sha256": "b5139316ab950328d5e217a109a5f37f08f2c686e88656936724707df8738dde",
+      "input": "Locked Desktop guest rebuild",
+      "npm_package": "bare-tls@4.2.0"
+    },
+    {
+      "path": "lib/arm64-v8a/libbare-tls.4.2.2.so",
+      "sha256": "efe5ae018f94766cd03ce30830de32ede32c4f8c99a60476485bb34af7ab9621",
+      "input": "io.tether:qvac-sdk-android-speech:0.26.0",
+      "npm_package": "bare-tls@4.2.2"
+    },
+    {
+      "path": "lib/arm64-v8a/libbare-type.1.4.0.so",
+      "sha256": "8715c3d10edaded22a1b48ba796af08e06b44f0d8bbbf7ef13832ae4565f66e9",
+      "input": "io.tether:qvac-sdk-android-speech:0.26.0",
+      "npm_package": "bare-type@1.4.0"
+    },
+    {
+      "path": "lib/arm64-v8a/libbare-url.2.5.6.so",
+      "sha256": "56d578d0f465bb7983928bc42915815e03285e055c72a303f986681fa0785551",
+      "input": "Locked Desktop guest rebuild",
+      "npm_package": "bare-url@2.5.6"
+    },
+    {
+      "path": "lib/arm64-v8a/libbare-url.2.7.0.so",
+      "sha256": "ca94660badb1bbdddb66bd7334410b98971326b257c81b734fbb1a18d1db5367",
+      "input": "io.tether:qvac-sdk-android-speech:0.26.0",
+      "npm_package": "bare-url@2.7.0"
     },
     {
       "path": "lib/arm64-v8a/libbare-zlib.1.4.2.so",
-      "sha256": "2da3f2603d595edf347515aceff8f60185d04602139048c7e9298f22618b9a7e",
-      "input": "bare-zlib@1.4.2",
-      "lock_paths": [
-        "node_modules/bare-zlib"
-      ],
-      "archive_integrity": "sha512-ZnEEAQIZ+jGlRTHrCs7rgpR+ilIhUMRdJFAHZMEkAgLeAQQysHCbaY71/DHCx1wyX5xisT9vGUjbZfeu5y7fIw==",
-      "archive_member": "package/prebuilds/android-arm64/bare-zlib.bare",
-      "member_sha256": "4ce78baeea4dbd99f086b8cf98e46d844a0489782be94ba871232cc4f946d69b",
-      "repository": {
-        "type": "git",
-        "url": "git+https://github.com/holepunchto/bare-zlib.git"
-      },
-      "declared_license": "Apache-2.0",
-      "notice_sha256": {
-        "package/LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
-      }
+      "sha256": "98ff3966abb69f26a45a50dcce169701d9a78e19ab7a4d6ba113c8f0ff502085",
+      "input": "io.tether:qvac-sdk-android-speech:0.26.0",
+      "npm_package": "bare-zlib@1.4.2"
+    },
+    {
+      "path": "lib/arm64-v8a/libfs-native-extensions.1.5.3.so",
+      "sha256": "17ff77f88a35ad1218a0bfcf2f36da09e8f7642d93f90db8cdc499670b7a7d2f",
+      "input": "Locked Desktop guest rebuild",
+      "npm_package": "fs-native-extensions@1.5.3"
+    },
+    {
+      "path": "lib/arm64-v8a/libfs-native-extensions.1.6.0.so",
+      "sha256": "fa04a89eaa1f77558efd7ce0b74d6ddd68e6249a89f9c8b31adf664bd5e89e49",
+      "input": "io.tether:qvac-sdk-android-speech:0.26.0",
+      "npm_package": "fs-native-extensions@1.6.0"
+    },
+    {
+      "path": "lib/arm64-v8a/libquickbit-native.2.4.9.so",
+      "sha256": "e9bd48eaf554e2e74993fc3a0a574dbfd8d00dc9b413de72326e43f461526c75",
+      "input": "io.tether:qvac-sdk-android-speech:0.26.0",
+      "npm_package": "quickbit-native@2.4.9"
+    },
+    {
+      "path": "lib/arm64-v8a/libqvac-ggml-1.so",
+      "sha256": "836a05a7ade8dfbbccf3817efa4fcf97909483b852b42dbd3cc7a7c55b10668b",
+      "input": "io.tether:qvac-sdk-android-speech:0.26.0",
+      "npm_package": "@qvac/fabric-android-arm64@0.36.1"
+    },
+    {
+      "path": "lib/arm64-v8a/libqvac-ggml-base-1.so",
+      "sha256": "3d7bcfdfa9d5c38642a4bd791b0b4e22b19aad3ace80fcf38e4f2c49ba6cc9dc",
+      "input": "io.tether:qvac-sdk-android-speech:0.26.0",
+      "npm_package": "@qvac/fabric-android-arm64@0.36.1"
+    },
+    {
+      "path": "lib/arm64-v8a/libqvac-ggml-cpu-android_armv8.0_1.so",
+      "sha256": "6de3a8c5e41dae467143089ed0d6c8ed5dc244c81bc485afaa5dc8fe1cf4b18a",
+      "input": "io.tether:qvac-sdk-android-speech:0.26.0",
+      "npm_package": "@qvac/fabric-android-arm64@0.36.1"
+    },
+    {
+      "path": "lib/arm64-v8a/libqvac-ggml-cpu-android_armv8.2_1.so",
+      "sha256": "6995f055823b015a106db0155474142595b05302999f8d606e5c33271b88b30f",
+      "input": "io.tether:qvac-sdk-android-speech:0.26.0",
+      "npm_package": "@qvac/fabric-android-arm64@0.36.1"
+    },
+    {
+      "path": "lib/arm64-v8a/libqvac-ggml-cpu-android_armv8.2_2.so",
+      "sha256": "4b483129ac261ef3d7c764ecfa90dc22b812fcde771612281ca9b9c2d6711e01",
+      "input": "io.tether:qvac-sdk-android-speech:0.26.0",
+      "npm_package": "@qvac/fabric-android-arm64@0.36.1"
+    },
+    {
+      "path": "lib/arm64-v8a/libqvac-ggml-cpu-android_armv8.6_1.so",
+      "sha256": "13e775cb7b4307af1e33f895be45e494f942468ebf9c288eb57b2c8ef4dca950",
+      "input": "io.tether:qvac-sdk-android-speech:0.26.0",
+      "npm_package": "@qvac/fabric-android-arm64@0.36.1"
+    },
+    {
+      "path": "lib/arm64-v8a/libqvac-ggml-cpu-android_armv9.0_1.so",
+      "sha256": "cbd9c4274de7b76ea0db2db9683e5e05c6de7b5306eeafc6b6dee50c6b8dc367",
+      "input": "io.tether:qvac-sdk-android-speech:0.26.0",
+      "npm_package": "@qvac/fabric-android-arm64@0.36.1"
+    },
+    {
+      "path": "lib/arm64-v8a/libqvac-ggml-cpu-android_armv9.2_1.so",
+      "sha256": "eef83d63b726cf3d1f07f7659630b3cba5eeda292c0e00cf7466353cc2c161a9",
+      "input": "io.tether:qvac-sdk-android-speech:0.26.0",
+      "npm_package": "@qvac/fabric-android-arm64@0.36.1"
+    },
+    {
+      "path": "lib/arm64-v8a/libqvac-ggml-cpu-android_armv9.2_2.so",
+      "sha256": "91a5b82e7c4711ca94d7641c0554cafb5a0a6c560c1006303da399a72841e0c7",
+      "input": "io.tether:qvac-sdk-android-speech:0.26.0",
+      "npm_package": "@qvac/fabric-android-arm64@0.36.1"
+    },
+    {
+      "path": "lib/arm64-v8a/libqvac-ggml-opencl.so",
+      "sha256": "7b8ac461fa4e8896e281ab3be98a11aa6c30c15f2ed2bcedbfa46706ceef5621",
+      "input": "io.tether:qvac-sdk-android-speech:0.26.0",
+      "npm_package": "@qvac/fabric-android-arm64@0.36.1"
+    },
+    {
+      "path": "lib/arm64-v8a/libqvac-ggml-rpc.so",
+      "sha256": "2c6d2d99fc2f7c02b0b340e709d2f51af0d43c666d09fc9814f87dff1dd430b5",
+      "input": "io.tether:qvac-sdk-android-speech:0.26.0",
+      "npm_package": "@qvac/fabric-android-arm64@0.36.1"
+    },
+    {
+      "path": "lib/arm64-v8a/libqvac-ggml-vector-index-1.so",
+      "sha256": "89ffb0f781edbbd78d11134d5b3b850ecafb3b47c9776cc756e35706201f6cef",
+      "input": "io.tether:qvac-sdk-android-speech:0.26.0",
+      "npm_package": "@qvac/fabric-android-arm64@0.36.1"
+    },
+    {
+      "path": "lib/arm64-v8a/libqvac-ggml-vulkan.so",
+      "sha256": "7e37c3ea304e290db403e561fd443c8c0e9bf16fc4009937fa1ec0080eccba0f",
+      "input": "io.tether:qvac-sdk-android-speech:0.26.0",
+      "npm_package": "@qvac/fabric-android-arm64@0.36.1"
+    },
+    {
+      "path": "lib/arm64-v8a/libqvac__asr-ggml-android-arm64.0.16.0.so",
+      "sha256": "f346cbc0799e2626c98e6c7c69f5e49ef6ac7d9f9f3a35a7cca5dab6510f5ed9",
+      "input": "io.tether:qvac-sdk-android-speech:0.26.0",
+      "npm_package": "@qvac/asr-ggml-android-arm64@0.16.0"
+    },
+    {
+      "path": "lib/arm64-v8a/libqvac__fabric-android-arm64.0.36.1.so",
+      "sha256": "61c4b76c963373d621912e5aa89b973f66737a8f0579f244bfb59a858d737cf9",
+      "input": "io.tether:qvac-sdk-android-speech:0.26.0",
+      "npm_package": "@qvac/fabric-android-arm64@0.36.1"
+    },
+    {
+      "path": "lib/arm64-v8a/libqvac__llm-llamacpp.0.77.0.so",
+      "sha256": "6eb7da67d7d0886c59c8851756349dfb89a94b474b033adae0d110139e8ea7b8",
+      "input": "io.tether:qvac-sdk-android-speech:0.26.0",
+      "npm_package": "@qvac/llm-llamacpp@0.77.0"
+    },
+    {
+      "path": "lib/arm64-v8a/libqvac__translation-nmtcpp.0.30.0.so",
+      "sha256": "16ac40278cf4ffaa081e549d7fd4ad155e8b4294b3aad141cca03741cb21bc3a",
+      "input": "io.tether:qvac-sdk-android-speech:0.26.0",
+      "npm_package": "@qvac/translation-nmtcpp@0.30.0"
+    },
+    {
+      "path": "lib/arm64-v8a/librabin-native.2.0.1.so",
+      "sha256": "c2fa6bb87123c879e1d92cef5b738a6e4f8c110496f213c2ffd4e0e0e38540d3",
+      "input": "io.tether:qvac-sdk-android-speech:0.26.0",
+      "npm_package": "rabin-native@2.0.1"
+    },
+    {
+      "path": "lib/arm64-v8a/librocksdb-native.3.19.3.so",
+      "sha256": "128bff12c283187a1552edb32ffc34141ff380b93780901c8ad002384522faa6",
+      "input": "Locked Desktop guest rebuild",
+      "npm_package": "rocksdb-native@3.19.3"
+    },
+    {
+      "path": "lib/arm64-v8a/librocksdb-native.3.21.1.so",
+      "sha256": "b0a215b130d86b1c8a380fc8b24287a1ae5b02bbf91fb799363156717e2ad4db",
+      "input": "io.tether:qvac-sdk-android-speech:0.26.0",
+      "npm_package": "rocksdb-native@3.21.1"
+    },
+    {
+      "path": "lib/arm64-v8a/libsimdle-native.1.3.10.so",
+      "sha256": "3496d4928033c6d0ae88017c1f2b64f6e9e3f80eae753c7d14b21b8e1a878e4c",
+      "input": "io.tether:qvac-sdk-android-speech:0.26.0",
+      "npm_package": "simdle-native@1.3.10"
+    },
+    {
+      "path": "lib/arm64-v8a/libsodium-native.5.2.0.so",
+      "sha256": "08668be206eec83f64c4bbf94690f06e0daa9515604c50dde82b4938d5e0b0f5",
+      "input": "Locked Desktop guest rebuild",
+      "npm_package": "sodium-native@5.2.0"
+    },
+    {
+      "path": "lib/arm64-v8a/libsodium-native.5.2.2.so",
+      "sha256": "56da244b086d94776361a5c168aafb25163e54a84566f243e7166d2d0228d03e",
+      "input": "io.tether:qvac-sdk-android-speech:0.26.0",
+      "npm_package": "sodium-native@5.2.2"
+    },
+    {
+      "path": "lib/arm64-v8a/libudx-native.1.22.2.so",
+      "sha256": "8e391b34b241f50ed6e46134dba79eb64bedac53c4702ebd777b2ccb8d3bd807",
+      "input": "io.tether:qvac-sdk-android-speech:0.26.0",
+      "npm_package": "udx-native@1.22.2"
     }
   ],
-  "android_link": "bare-link@4.0.1",
-  "measurement": "Verified the cached npm archive integrity, package version, notice bytes, installed Android prebuild and freshly linked ELF bytes for each addition. The other 59 packaged ELF files match the previous inventory by path and SHA-256.",
-  "distribution_qualification": "open"
+  "measurement": "Compared each APK library with its checksum-pinned SDK, Bare Kit or CameraX archive, the NDK runtime, or a twice-reproduced Desktop guest build. Replayed NDK stripping when the input differed from the APK. This accounts for incoming binary origins and packaging transformations. The upstream prebuilds were not independently rebuilt from their underlying native sources.",
+  "input_archive_sha256": {
+    "io.tether:qvac-sdk-android-speech:0.26.0": "1a3df2e468c0ce5e2c155532a4134b27d11d62833e19376fec7965ce41949169",
+    "com.github.holepunchto.bare-kit-kotlin:bare-kit-kotlin-android:v0.2.10": "100c3c75fe8a7975038e44f72aa9f00ca79a985dc58efe42205169b77c01b8a9"
+  }
 }

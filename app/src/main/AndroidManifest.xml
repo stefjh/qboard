@@ -1,7 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
-    <!-- Network and camera permissions belong to the SDK/workspace capability overlays. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Preview and barcode analysis do not use Media3 network playback. -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"
+        tools:node="remove" />
     <application
         android:name=".capture.CaptureApplication"
         android:allowBackup="false"
@@ -24,7 +28,7 @@
             android:targetActivity="org.example.qvackeyboard.settings.SettingsActivity"
             android:exported="true" />
         <service android:name=".capture.LocalSpeechInputMethodService"
-            android:enabled="${qvacDevelopmentEnabled}"
+            android:enabled="true"
             android:label="@string/speech_name"
             android:permission="android.permission.BIND_INPUT_METHOD"
             android:exported="true">

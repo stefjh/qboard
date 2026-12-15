@@ -13,6 +13,11 @@ android {
 kotlin { compilerOptions { jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17) } }
 
 dependencies {
+    constraints {
+        implementation(libs.guava.android) {
+            because("CameraX and Media3 require a Guava version patched for CVE-2026-102554")
+        }
+    }
     // Align CameraX lifecycle coroutines with the app at compile time.
     implementation(libs.coroutines.android)
     implementation(project(":platform-android"))

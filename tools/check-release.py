@@ -23,10 +23,12 @@ MODEL_ASSETS = 'runtime-qvac/src/main/assets/'
 PACKAGED_DOCUMENTS = (('LICENSE', 'assets/licenses/QBoard-LICENSE.txt'),
                       ('NOTICE', 'assets/licenses/QBoard-NOTICE.txt'),
                       ('docs/PRIVACY.md', 'assets/privacy.txt'))
+MPL_NOTICE_SOURCE = 'runtime-qvac/src/sdk/assets/licenses/QVAC-MPL-NOTICES.txt'
+MPL_NATIVE_LIBRARY = re.compile(r'lib(?:qvac__translation-nmtcpp|bare-tls)(?:\.[\w.-]+)?\.so')
 APK_NOTICE_FILES = (
     ('app/src/main/assets/licenses/Geist-OFL.txt', 'assets/licenses/Geist-OFL.txt'),
     ('runtime-qvac/src/sdk/assets/licenses/MPL-2.0.txt', 'assets/licenses/MPL-2.0.txt'),
-    ('runtime-qvac/src/sdk/assets/licenses/QVAC-MPL-NOTICES.txt', 'assets/licenses/QVAC-MPL-NOTICES.txt'),
+    (MPL_NOTICE_SOURCE, 'assets/licenses/QVAC-MPL-NOTICES.txt'),
 )
 
 # Members of the SHA-256 verified qvac-sdk-android-speech AAR.
@@ -50,6 +52,21 @@ def notice_inventory_ok(root):
     return (len(set(titles)) == len(titles) == len(paths) == len(required)
             and all(t and t.startswith('@string/') for t in titles)
             and {'assets/' + path for path in paths} == required)
+
+
+def mpl_native_notices_match(notice, native_hashes):
+    documented = {}
+    for line in notice.decode('utf-8').splitlines():
+        fields = line.split()
+        if not fields or not MPL_NATIVE_LIBRARY.fullmatch(fields[0]):
+            continue
+        member = 'lib/arm64-v8a/' + fields[0]
+        if member in documented or len(fields) != 2 or not re.fullmatch(r'[0-9a-f]{64}', fields[1]):
+            return False
+        documented[member] = fields[1]
+    actual = {name: digest for name, digest in native_hashes.items()
+              if MPL_NATIVE_LIBRARY.fullmatch(name.rsplit('/', 1)[-1])}
+    return documented == actual
 
 
 def distribution_assets_match(root, archive):
@@ -315,9 +332,9 @@ def guest_attributions_ok(root, archive):
                 return False
             if notice_identities(known) != notice_identities(package):
                 return False
-            if disposition['status'] == 'awaiting-copyright-review' and disposition.get('reason'):
+            if notice := known.get('attributionNotice'):
                 section = (f"===== {package['package']} {package['version']} / {package['licenseDeclared']} =====\n"
-                           f"{disposition['reason']}\n")
+                           f"{notice}\n")
                 if section.encode('utf-8') not in payload:
                     return False
             expected_refs = [row['sha256'] for row in canonical.values() if row['license'] == known.get('canonicalLicense')]
@@ -445,7 +462,7 @@ def audit(root, artifact=None, public_release=False):
               0 < len(read(root, 'fastlane/metadata/android/en-US/' + filename).decode().strip()) <= limit)
     check('qualified_model_catalogs', lambda: catalogs_ok(root))
     check('mpl_source_notices', lambda: b'277df452a2a8f6c2083899e3ac62056fb704836e' in read(
-        root, 'runtime-qvac/src/sdk/assets/licenses/QVAC-MPL-NOTICES.txt') and b'Mozilla Public License' in read(
+        root, MPL_NOTICE_SOURCE) and b'Mozilla Public License' in read(
         root, 'runtime-qvac/src/sdk/assets/licenses/MPL-2.0.txt'))
 
     artifact_result = None
@@ -454,11 +471,15 @@ def audit(root, artifact=None, public_release=False):
             artifact_result = apk_audit.inspect(artifact)
             with Path(artifact).open('rb') as stream:
                 artifact_result['sha256'] = hashlib.file_digest(stream, 'sha256').hexdigest()
+            native_hashes = apk_audit.native_hashes(artifact_result)
+
             def reviewed_native_payload():
-                diff = apk_audit.native_difference(reviewed_native_hashes(root), apk_audit.native_hashes(artifact_result))
+                diff = apk_audit.native_difference(reviewed_native_hashes(root), native_hashes)
                 artifact_result['native_inventory_comparison'] = diff
                 return diff['native_match']
             check('artifact_reviewed_native_payload', reviewed_native_payload)
+            check('artifact_mpl_native_notices_match', lambda: mpl_native_notices_match(
+                read(root, MPL_NOTICE_SOURCE), native_hashes))
             check('artifact_has_no_ffmpeg', lambda: not artifact_result['ffmpeg_files'])
             check('artifact_public_manifest', lambda: public_manifest_matches(root, artifact))
             with ZipFile(artifact) as archive:

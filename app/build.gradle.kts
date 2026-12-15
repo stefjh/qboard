@@ -11,13 +11,6 @@ dependencyLocking {
     lockAllConfigurations()
     lockFile.set(layout.projectDirectory.file("gradle/qvac-development-workspace.lockfile"))
 }
-extra["qboardBuildMetadata"] = mapOf(
-    "application_id" to qboardApplicationId,
-    "ime_component" to "$qboardApplicationId/org.example.qvackeyboard.capture.LocalSpeechInputMethodService",
-    "version_code" to qboardVersionCode,
-    "version_name" to qboardVersionName,
-    "capabilities" to listOf("local-inference", "workspace-agent"),
-)
 
 // Keep the font outside Git. Offline builds can supply the same
 // pinned input from a source checkout. Only the verified resource enters the APK.
@@ -41,7 +34,6 @@ val prepareGeist = tasks.register<PrepareGeist>("prepareGeist") {
 androidComponents {
     onVariants(selector().all()) { variant ->
         variant.sources.res?.addGeneratedSourceDirectory(prepareGeist, PrepareGeist::resources)
-        project.extra["qboardMergedManifest:${variant.buildType}"] = variant.artifacts.get(com.android.build.api.artifact.SingleArtifact.MERGED_MANIFEST)
     }
 }
 
@@ -67,12 +59,8 @@ android {
         ndk.abiFilters.add("arm64-v8a")
         versionCode = qboardVersionCode
         versionName = qboardVersionName
-        manifestPlaceholders["qvacDevelopmentEnabled"] = "true"
     }
     sourceSets["main"].kotlin.directories.add("src/mesh/kotlin")
-    for (buildType in listOf("debug", "release")) {
-        sourceSets.getByName(buildType).manifest.srcFile("src/sdk/AndroidManifest.xml")
-    }
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17

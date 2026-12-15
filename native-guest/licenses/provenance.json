@@ -203,10 +203,13 @@
       "upstreamNotices": [],
       "upstreamNoticeSearch": "No standalone LICENSE, COPYING or NOTICE, or copyright lines found in the exact published files and verified public source tree.",
       "derivedAttributions": [],
-      "canonicalLicense": null,
+      "canonicalLicense": "ISC",
+      "attributionNotice": "Copyright (c) 2025 holepunchto\n\nQBoard reconstructed this attribution from the repository owner and npm release year. Upstream confirmation is pending. See the canonical ISC terms in this notice.\nhttps://github.com/holepunchto/noise-curve-ed\nhttps://github.com/holepunchto/noise-curve-ed/issues/8",
       "reviewDisposition": {
-        "status": "awaiting-copyright-review",
-        "reason": "Copyright holder and year are unspecified by upstream.",
+        "status": "attribution-evidence-recorded",
+        "reviewer": "QBoard publisher",
+        "reviewedOn": "2026-12-15",
+        "reason": "Use the declared ISC terms and the reconstructed attribution for RC1. The source mapping is verified. Issue 8 requests the original copyright notice.",
         "legalApproval": false
       }
     },
@@ -458,6 +461,12 @@
       "file": "MIT.txt",
       "sha256": "508a77d2e7b51d98adeed32648ad124b7b30241a8e70b2e72c99f92d8e5874d1",
       "url": "https://opensource.org/license/mit"
+    },
+    {
+      "license": "ISC",
+      "file": "ISC.txt",
+      "sha256": "43e5f73970bb404afe803d95e333308ed3a2efcf83d0d47cf0f925efd6d802bb",
+      "url": "https://opensource.org/license/isc"
     }
   ],
   "derivedAttributions": [
