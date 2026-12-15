@@ -56,6 +56,7 @@ internal class VoiceSetupPanel(
     }
     private val title = ui.text("", true).apply { isAccessibilityHeading = true }
     private val detail = ui.text("").apply { accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE }
+    private val highlight = SetupHighlight()
     private val button = ui.button("") {}
     private val skip = ui.button(text(R.string.setup_skip)) {}
     private val manager = activity.getSystemService(InputMethodManager::class.java)
@@ -115,6 +116,7 @@ internal class VoiceSetupPanel(
         skip.visibility = View.GONE
         button.visibility = if (label == null) View.GONE else View.VISIBLE
         button.isEnabled = !saving
+        highlight.show(if (label == null || saving) null else button)
         button.text = label
         button.setOnClickListener { if (owner.isActive) action() }
     }
@@ -127,9 +129,9 @@ internal class VoiceSetupPanel(
         when (VoiceSetupStep.current(enabled, microphone, progress, problem, selected)) {
             VoiceSetupStep.ENABLE -> show(R.string.setup_step_enable, text(R.string.setup_enable_detail), false,
                 text(R.string.setup_enable)) { activity.startActivity(Intent(Settings.ACTION_INPUT_METHOD_SETTINGS)) }
-            VoiceSetupStep.MICROPHONE -> show(R.string.setup_step_microphone, text(R.string.setup_microphone_detail), true,
+            VoiceSetupStep.MICROPHONE -> show(R.string.setup_step_microphone, text(R.string.setup_microphone_detail), false,
                 text(permissionLabel()), requestPermission)
-            VoiceSetupStep.LANGUAGE -> show(R.string.setup_step_language, text(R.string.setup_language_detail), true,
+            VoiceSetupStep.LANGUAGE -> show(R.string.setup_step_language, text(R.string.setup_language_detail), false,
                 text(R.string.setup_choose_language), ::chooseLanguage)
             VoiceSetupStep.MODEL -> {
                 val missing = requireNotNull(problem)
@@ -144,7 +146,7 @@ internal class VoiceSetupPanel(
                             CompactSpeechReason.PROCESSOR_PROFILE -> R.string.setup_compact_reason_processor
                         }) }
                         show(R.string.setup_step_model, listOfNotNull(body, reason).joinToString("\n\n"),
-                            true, text(R.string.model_get_named, fix.model.name)) { repair(fix) }
+                            missing.installation != ModelInstallation.MISSING, text(R.string.model_get_named, fix.model.name)) { repair(fix) }
                         if (advice != null) offerCompactSpeech(advice.model)
                     }
                     is ReadinessFix.Settings -> show(R.string.setup_step_model, text(missing.message), missing.blocking,
@@ -166,6 +168,7 @@ internal class VoiceSetupPanel(
         skip.isEnabled = !saving
         val size = android.text.format.Formatter.formatShortFileSize(activity, alternative.bytes)
         skip.text = text(R.string.setup_recommend_compact, alternative.name, size)
+        highlight.show(skip)
         skip.setOnClickListener {
             if (owner.isActive) repair(ReadinessFix.Model(alternative))
         }
@@ -204,7 +207,9 @@ internal class VoiceSetupPanel(
         }
         skip.visibility = View.VISIBLE
         skip.isEnabled = !saving
-        skip.text = text(if (!translation && assessment.device.deferWriting)
+        val recommendSkip = !translation && assessment.device.deferWriting
+        if (recommendSkip || model == null) highlight.show(skip)
+        skip.text = text(if (recommendSkip)
             R.string.setup_recommend_skip_writing else R.string.setup_skip)
         skip.setOnClickListener { save { preferences.finishOffer(feature) } }
     }
@@ -212,6 +217,7 @@ internal class VoiceSetupPanel(
     private fun save(write: suspend () -> Unit) {
         if (saving) return
         saving = true
+        highlight.show(null)
         button.isEnabled = false
         skip.isEnabled = false
         owner.launch {

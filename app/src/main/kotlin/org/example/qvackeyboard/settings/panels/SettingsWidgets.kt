@@ -3,6 +3,8 @@ package org.example.qvackeyboard.settings.panels
 import org.example.qvackeyboard.R
 
 import android.content.Context
+import android.content.res.ColorStateList
+import android.graphics.Typeface
 import android.text.*
 import android.view.View
 import android.view.inputmethod.EditorInfo
@@ -13,6 +15,28 @@ internal fun TextView.showStatus(value: String, error: Boolean, normalColor: Int
     val color = context.getColor(if (error) R.color.status_error else normalColor)
     if (currentTextColor != color) setTextColor(color)
     if (text != value) text = value
+}
+
+/** Only the next setup action is emphasized. Restore the theme when the step changes. */
+internal class SetupHighlight {
+    private var restore: (() -> Unit)? = null
+
+    fun show(button: Button?) {
+        restore?.invoke()
+        restore = null
+        if (button == null) return
+        val background = button.backgroundTintList
+        val text = button.textColors
+        val font = button.typeface
+        restore = {
+            button.backgroundTintList = background
+            button.setTextColor(text)
+            button.typeface = font
+        }
+        button.backgroundTintList = ColorStateList.valueOf(button.context.getColor(R.color.keyboard_accent))
+        button.setTextColor(button.context.getColor(R.color.keyboard_on_accent))
+        button.typeface = Typeface.create(font, Typeface.BOLD)
+    }
 }
 
 /** Shared native controls. Configuration text must never enter Android saved view state. */

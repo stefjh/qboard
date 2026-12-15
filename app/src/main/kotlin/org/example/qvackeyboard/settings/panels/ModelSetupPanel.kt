@@ -60,6 +60,7 @@ internal class ModelSetupPanel(
     private val readiness = ui.text("")
     private val selection = ModelSelectionController(catalog) { checkNotNull(group.save)(it) }
     private val selector = Spinner(activity).apply { id = View.generateViewId() }
+    private val highlight = if (entry == ModelEntry.SETUP) SetupHighlight() else null
     private val use = ui.button(label(R.string.model_use)) { useVisible() }
     private val download = ui.button(label(R.string.model_download)) { confirmDownload() }
     private val import = ui.button(label(R.string.model_import)) {
@@ -180,6 +181,13 @@ internal class ModelSetupPanel(
         import.visibility = if (actions.acquire && model?.importOption != null) View.VISIBLE else View.GONE
         use.visibility = if (actions.select) View.VISIBLE else View.GONE
         done?.visibility = if (actions.returnToKeyboard) View.VISIBLE else View.GONE
+        highlight?.show(when {
+            actions.retryCheck -> retry
+            actions.acquire -> download
+            actions.returnToKeyboard -> done
+            actions.select -> use
+            else -> null
+        })
     }
 
     private fun showInstalled(model: LocalModelDescriptor) {
