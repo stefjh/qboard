@@ -20,6 +20,7 @@
     <string name="provider_protocol">Le format de réponse n’est pas pris en charge. Aucun texte de cette réponse n’a été inséré.</string>
     <string name="provider_request_unknown">Le résultat à distance n’est pas confirmé. La requête est peut-être encore en cours. Vérifiez la conversation dans Desktop avant de réessayer. Chaque nouvel essai envoie une autre requête.</string>
     <string name="app_name">QBoard</string>
+    <string name="interface_locale_tag">fr</string>
     <string name="speech_name">QBoard</string>
     <string name="speech_ready">Prêt</string>
     <string name="speech_inserted">Texte inséré</string>

@@ -20,6 +20,7 @@
     <string name="provider_protocol">Il formato della risposta non è supportato. Non è stato inserito nulla da questa risposta.</string>
     <string name="provider_request_unknown">Il risultato remoto non è confermato. La richiesta potrebbe essere ancora in corso. Controlla la chat in Desktop prima di riprovare. Ogni tentativo invia una nuova richiesta.</string>
     <string name="app_name">QBoard</string>
+    <string name="interface_locale_tag">it</string>
     <string name="speech_name">QBoard</string>
     <string name="speech_ready">Pronto</string>
     <string name="speech_inserted">Testo inserito</string>

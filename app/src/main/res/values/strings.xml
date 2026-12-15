@@ -20,6 +20,7 @@
     <string name="provider_protocol">The response format was unsupported. Nothing from that response was inserted.</string>
     <string name="provider_request_unknown">The remote result was not confirmed; work may still be running. Check the Desktop chat before retrying. A retry sends another request.</string>
     <string name="app_name">QBoard</string>
+    <string name="interface_locale_tag">en</string>
     <string name="speech_name">QBoard</string>
     <string name="speech_ready">Ready</string>
     <string name="speech_inserted">Inserted</string>

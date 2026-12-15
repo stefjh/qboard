@@ -20,6 +20,7 @@
     <string name="provider_protocol">Svarsformatet stöds inte. Inget från svaret infogades.</string>
     <string name="provider_request_unknown">Resultatet från Desktop har inte bekräftats. Förfrågan kan fortfarande pågå. Kontrollera chatten i Desktop innan du försöker igen. Ett nytt försök skickar en ny förfrågan.</string>
     <string name="app_name">QBoard</string>
+    <string name="interface_locale_tag">sv</string>
     <string name="speech_name">QBoard</string>
     <string name="speech_ready">Klar</string>
     <string name="speech_inserted">Text infogad</string>

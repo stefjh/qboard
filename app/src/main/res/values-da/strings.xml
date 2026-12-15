@@ -20,6 +20,7 @@
     <string name="provider_protocol">Svarformatet understøttes ikke. Intet fra svaret blev indsat.</string>
     <string name="provider_request_unknown">Resultatet fra Desktop er ikke bekræftet. Anmodningen kan stadig køre. Tjek chatten i Desktop, før du prøver igen. Et nyt forsøg sender endnu en anmodning.</string>
     <string name="app_name">QBoard</string>
+    <string name="interface_locale_tag">da</string>
     <string name="speech_name">QBoard</string>
     <string name="speech_ready">Klar</string>
     <string name="speech_inserted">Tekst indsat</string>

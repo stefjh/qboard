@@ -20,6 +20,7 @@
     <string name="provider_protocol">O formato da resposta não é compatível. Nenhum conteúdo dessa resposta foi inserido.</string>
     <string name="provider_request_unknown">O resultado remoto não foi confirmado. A solicitação pode continuar em andamento. Verifique o chat no Desktop antes de tentar novamente. Cada tentativa envia outra solicitação.</string>
     <string name="app_name">QBoard</string>
+    <string name="interface_locale_tag">pt-BR</string>
     <string name="speech_name">QBoard</string>
     <string name="speech_ready">Pronto</string>
     <string name="speech_inserted">Texto inserido</string>

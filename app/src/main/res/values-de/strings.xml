@@ -20,6 +20,7 @@
     <string name="provider_protocol">Das Antwortformat wird nicht unterstützt. Aus dieser Antwort wurde nichts eingefügt.</string>
     <string name="provider_request_unknown">Das Ergebnis von Desktop ist unbestätigt. Die Anfrage kann noch laufen. Prüfen Sie vor einem erneuten Versuch den Chat in Desktop. Jeder erneute Versuch sendet eine neue Anfrage.</string>
     <string name="app_name">QBoard</string>
+    <string name="interface_locale_tag">de</string>
     <string name="speech_name">QBoard</string>
     <string name="speech_ready">Bereit</string>
     <string name="speech_inserted">Text eingefügt</string>

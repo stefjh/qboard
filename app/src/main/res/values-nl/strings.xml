@@ -20,6 +20,7 @@
     <string name="provider_protocol">Het antwoordformaat wordt niet ondersteund. Er is niets uit het antwoord ingevoegd.</string>
     <string name="provider_request_unknown">Het resultaat van Desktop is niet bevestigd. Het verzoek kan nog lopen. Controleer de chat in Desktop voordat je het opnieuw probeert. Opnieuw proberen stuurt een nieuw verzoek.</string>
     <string name="app_name">QBoard</string>
+    <string name="interface_locale_tag">nl</string>
     <string name="speech_name">QBoard</string>
     <string name="speech_ready">Gereed</string>
     <string name="speech_inserted">Tekst ingevoegd</string>
